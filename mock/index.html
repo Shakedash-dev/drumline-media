@@ -1,0 +1,237 @@
+<meta charset="utf-8">
+<title>Drumline Instagram Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: an approval tool that looks exactly like the Instagram app
+   IDEA the real @drumline.app profile screen, plus a review strip under every post
+   PICTURE the phone-width profile itself: header, highlights, 3:4 grid, tabs
+   COLOUR Instagram neutrals (white/black, #0095f6 link blue), review green/red
+   TYPE system UI (what Instagram uses)
+   LAYOUT one centred 470px phone column; review list below the grid; viewers full-screen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#f5f5f5);--sub:light-dark(#737373,#a8a8a8);--line:light-dark(#dbdbdb,#262626);--chip:light-dark(#efefef,#262626);--blue:#0095f6;--link:light-dark(#00376b,#e0f1ff);--ok:#1f9d55;--no:#e0245e;--warn:#c98a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.phone{max-width:470px;margin:0 auto;padding-bottom:40px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;border-bottom:1px solid var(--line)}
+.top b{font-size:16px;flex:1;display:flex;align-items:center;gap:4px}
+.ico{width:24px;height:24px;flex:none}
+.hdr{display:grid;grid-template-columns:86px 1fr;gap:24px;align-items:center;padding:14px 16px 0}
+.av{width:86px;height:86px;border-radius:50%;overflow:hidden;background:var(--chip)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.stats{display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:16px}
+.bio{padding:10px 16px 0;white-space:pre-line}
+.bio .nm{font-weight:600}.bio .cat{color:var(--sub)}
+.bio a{color:var(--link);font-weight:600;text-decoration:none;display:flex;gap:4px;align-items:center;margin-top:2px}
+.btns{display:grid;grid-template-columns:1fr 1fr 34px;gap:6px;padding:12px 16px 0}
+.btn{height:32px;border-radius:8px;background:var(--chip);font-weight:600;display:grid;place-items:center}
+.btn.p{background:var(--blue);color:#fff}
+.hls{display:flex;gap:16px;overflow-x:auto;padding:16px 16px 6px;scrollbar-width:none}
+.hl{display:flex;flex-direction:column;align-items:center;gap:6px;width:66px;flex:none;font-size:12px}
+.hl span{width:66px;height:66px;border-radius:50%;padding:3px;border:1px solid var(--line);display:block}
+.hl img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.tabs{display:flex;border-top:1px solid var(--line);margin-top:10px}
+.tabs button{flex:1;height:44px;display:grid;place-items:center;color:var(--sub);border-top:1px solid transparent;margin-top:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-top-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--chip);display:block;width:100%}
+.grid.reels .tile{aspect-ratio:9/16}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .k{position:absolute;top:6px;right:6px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.tile .pin{right:28px}
+.tile .rv{position:absolute;left:4px;bottom:4px;right:4px;display:flex;justify-content:space-between;gap:4px;font-size:10.5px;font-weight:700;color:#fff}
+.tile .rv i{font-style:normal;background:rgba(0,0,0,.62);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.st-approved{background:var(--ok)!important}.st-rejected{background:var(--no)!important}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}
+.bar label{display:flex;gap:6px;align-items:center;color:var(--ink);white-space:nowrap}
+.sec{padding:22px 16px 0}
+.sec h2{font-size:17px;margin:0 0 4px}.sec p.s{color:var(--sub);margin:0 0 12px}
+.rl{display:grid;gap:10px}
+.ri{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;width:100%}
+.ri img{width:56px;height:74px;object-fit:cover;border-radius:6px;display:block}
+.ri .t{font-weight:600}.ri .m{color:var(--sub);font-size:12.5px;margin-top:2px}
+.ri .w{font-size:13px;margin-top:4px}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--chip);color:var(--ink);margin-left:6px;vertical-align:1px}
+.pill.approved{background:var(--ok);color:#fff}.pill.rejected{background:var(--no);color:#fff}
+.bios{display:grid;gap:8px}
+.bios label{display:grid;grid-template-columns:20px 1fr;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-line;font-size:13px}
+/* post viewer */
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto}
+.ov .inner{max-width:470px;margin:0 auto;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.ph img{width:32px;height:32px;border-radius:50%}
+.ph b{flex:1}
+.media{position:relative;background:#000}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car img{flex:none;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;display:block}
+.cnt{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:12px;padding:3px 9px;font-size:12px;font-weight:600}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);color:#000;display:grid;place-items:center;font-size:18px}
+.nav.l{left:8px}.nav.r{right:8px}
+.dots{display:flex;justify-content:center;gap:4px;padding:10px 0 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--blue)}
+video{width:100%;aspect-ratio:9/16;max-height:78svh;display:block;background:#000;object-fit:contain}
+.snd{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:16px;padding:6px 10px;font-size:12px;font-weight:600}
+.acts{display:flex;gap:16px;padding:10px 12px 4px}.acts .sp{flex:1}
+.cap{padding:4px 12px;white-space:pre-line;overflow-wrap:anywhere}
+.cap .tag{color:var(--link)}
+.cmt{padding:6px 12px;color:var(--ink)}
+.cmt .lbl{color:var(--sub);font-size:12px}
+.rev{margin:14px 12px 0;border:2px solid var(--line);border-radius:14px;padding:14px}
+.rev h3{margin:0 0 8px;font-size:15px}
+.rev dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:13px}
+.rev dt{color:var(--sub)}.rev dd{margin:0}
+.rev .ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rev .ch button{height:40px;border-radius:10px;font-weight:700;border:2px solid var(--line)}
+.rev .ch .a[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.rev .ch .r[aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.rev textarea{width:100%;margin-top:10px;min-height:60px;border:1px solid var(--line);border-radius:10px;padding:8px;font:16px/1.3 inherit;background:var(--bg);color:var(--ink)}
+.rev .who{font-size:12px;color:var(--sub);margin-top:6px}
+/* story viewer */
+.sv{position:fixed;inset:0;z-index:30;background:#111;display:grid;place-items:center}
+.sv .frame{position:relative;height:min(100svh,calc(100vw*16/9));aspect-ratio:9/16;max-width:100vw;background:#000;overflow:hidden}
+.sv img{width:100%;height:100%;object-fit:cover;display:block}
+.sv .pr{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;display:flex;gap:4px}
+.sv .pr i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}.sv .pr i b{display:block;height:100%;background:#fff;width:0}
+.sv .sh{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:13px}
+.sv .sh img{width:30px;height:30px;border-radius:50%}
+.sv .sh .x{margin-left:auto;font-size:26px;line-height:1;color:#fff}
+.sv .tapl,.sv .tapr{position:absolute;top:70px;bottom:90px;width:40%}.sv .tapl{left:0}.sv .tapr{right:0}
+.sv .meta{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.65);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px}
+.rev.mini{margin:6px 0 4px;padding:10px}.rev.mini h3{display:none}.rev.mini textarea{min-height:40px}
+.note{font-size:12px;color:var(--sub);padding:12px 16px}
+</style>
+
+<div class="phone" id="app">
+  <div class="top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><b id="un">drumline.app</b><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+  <div class="hdr"><div class="av"><img id="pfp" alt="Profile picture: three green and gold Brazilian drums"></div>
+    <div class="stats"><div><b id="np">6</b>posts</div><div><b>0</b>followers</div><div><b>0</b>following</div></div></div>
+  <div class="bio" id="bio"></div>
+  <div class="btns"><span class="btn p">Follow</span><span class="btn">Message</span><span class="btn">⌄</span></div>
+  <div class="hls" id="hls"></div>
+  <div class="tabs" role="tablist"><button id="tp" role="tab" aria-selected="true" aria-label="Posts"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button id="tr" role="tab" aria-selected="false" aria-label="Reels"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v6l5-3z" fill="currentColor"/></svg></button></div>
+  <div class="bar"><span id="sum">Loading drafts…</span><label><input type="checkbox" id="ovl" checked> Review labels</label></div>
+  <div class="grid" id="grid"></div>
+  <div class="sec"><h2>Review list</h2><p class="s">Tap a post to see it as Instagram shows it, then approve or reject it under the post. Decisions are saved with this page so Claude can read them.</p><div class="rl" id="rl"></div></div>
+  <div class="sec"><h2>Bio: pick one</h2><p class="s">The profile above previews the option you select.</p><div class="bios" id="bios"></div></div>
+  <div class="sec"><h2>Stories (seed the Highlights)</h2><p class="s">Tap a highlight above to play it. Planned times are UTC.</p><div class="rl" id="sl"></div></div>
+  <p class="note" id="mode"></p>
+</div>
+<div class="ov" id="ov" hidden></div>
+<div class="sv" id="sv" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,BASE='',reviews={},db=null,me=null,tab='posts';
+const BIOS={A:null,B:"Batucada & samba-reggae practice app 🥁🇧🇷\nGroove, breques & count-in in your pocket\nWorks offline · Android & iOS ⬇️",C:"Write your bateria's rhythms once. Your whole band practises them 🥁\nBatucada · samba · samba-reggae\nAndroid & iOS ⬇️"};
+const fmt=iso=>{const d=new Date(iso);return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC'};
+const short=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const src=p=>BASE+p;
+const thumb=p=>p.type==='REELS'?p.cover:p.images[0];
+const st=id=>(reviews[id]&&reviews[id].decision)||'draft';
+const ICON={CAROUSEL:'<svg class="k" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h11a3 3 0 013 3v11h-2V6a1 1 0 00-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',REELS:'<svg class="k" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm6 6v7l6-3.5z"/></svg>'};
+const PIN='<svg class="k pin" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-5-5 5-1-1 5-5-5-4 2-2 5 1 4-4z"/></svg>';
+
+async function pickBase(){ // raw GitHub first; inside a sandbox that blocks remote images, use the copies published with this page
+  const ok=await new Promise(r=>{const i=new Image();const t=setTimeout(()=>r(false),4000);i.onload=()=>{clearTimeout(t);r(true)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=D.raw+D.profile.picture+'?probe='+Date.now()});
+  BASE=ok?D.raw:(/\/mock\//.test(location.pathname)?'../':'');
+  $('#mode').textContent=ok?'Media is loading from raw.githubusercontent.com (the exact URLs Instagram will fetch).':'This viewer blocks outside images, so media is loading from identical copies published with this page. The Instagram URLs are the raw GitHub ones listed in each post.json.';
+}
+function order(){const ps=D.posts.slice();const pinned=ps.filter(p=>p.pin).sort((a,b)=>a.pin-b.pin);const rest=ps.filter(p=>!p.pin).sort((a,b)=>b.planned.localeCompare(a.planned));return pinned.concat(rest)}
+function renderProfile(){
+  const P=D.profile;$('#pfp').src=src(P.picture);$('#un').textContent=P.username;
+  const choice=(reviews._bio&&reviews._bio.choice)||'A';const bio=BIOS[choice]||P.bio;
+  $('#bio').innerHTML=`<div class="nm">${esc(P.name)}</div><div class="cat">${esc(P.category)}</div><div>${esc(bio)}</div><a href="${esc(P.links[0].url)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>play.google.com/store/apps/details?id=dev.drumline.drumline and 1 more</a>`;
+  $('#hls').innerHTML=D.highlights.map((h,i)=>`<button class="hl" data-h="${i}"><span><img src="${esc(src(h.cover))}" alt=""></span>${esc(h.name)}</button>`).join('');
+  $('#bios').innerHTML=['A','B','C'].map(k=>`<label><input type="radio" name="bio" value="${k}" ${k===choice?'checked':''}><span><b>${k}${k==='A'?' (recommended)':''}</b> · ${(BIOS[k]||P.bio).length} chars\n${esc(BIOS[k]||P.bio)}</span></label>`).join('');
+}
+function renderGrid(){
+  const ov=$('#ovl').checked;const list=tab==='posts'?order():order().filter(p=>p.type==='REELS');
+  const g=$('#grid');g.className='grid'+(tab==='reels'?' reels':'');
+  g.innerHTML=list.map(p=>`<button class="tile" data-p="${esc(p.id)}" aria-label="Open ${esc(p.id)}"><img src="${esc(src(thumb(p)))}" alt="${esc(Array.isArray(p.alt_text)?p.alt_text[0]:p.alt_text)}" loading="lazy">${tab==='posts'?ICON[p.type]:''}${p.pin&&tab==='posts'?PIN:''}${ov?`<span class="rv"><i>${short(p.planned)}</i><i class="st-${st(p.id)}">${st(p.id)}</i></span>`:''}</button>`).join('');
+  const n=D.posts.length,a=D.posts.filter(p=>st(p.id)==='approved').length,r=D.posts.filter(p=>st(p.id)==='rejected').length;
+  $('#sum').textContent=`${a} approved · ${r} rejected · ${n-a-r} to review`;
+  $('#rl').innerHTML=D.posts.map(p=>`<button class="ri" data-p="${esc(p.id)}"><img src="${esc(src(thumb(p)))}" alt=""><span><span class="t">${esc(p.id.slice(0,2))} · ${p.type==='REELS'?'Reel':'Carousel'}<span class="pill ${st(p.id)}">${st(p.id)}</span>${p.pin?'<span class="pill">📌 pin '+p.pin+'</span>':''}</span><span class="m" style="display:block">${fmt(p.planned)}</span><span class="w" style="display:block">${esc(p.why)}</span></span></button>`).join('');
+  $('#sl').innerHTML=D.stories.map((s,i)=>`<div><button class="ri" data-s="${i}"><img src="${esc(src(s.file))}" alt=""><span><span class="t">${esc(s.highlight)}<span class="pill ${st('story-'+i)}">${st('story-'+i)}</span></span><span class="m" style="display:block">${fmt(s.planned)}</span>${s.note?`<span class="w" style="display:block">${esc(s.note)}</span>`:''}</span></button>${reviewBox('story-'+i).replace('class="rev"','class="rev mini"')}</div>`).join('');
+}
+function capHTML(p){return esc(p.caption)+'\n\n'+p.hashtags.map(h=>`<span class="tag">${esc(h)}</span>`).join(' ')}
+function reviewBox(id,extra){
+  const r=reviews[id]||{};const d=r.decision||'draft';
+  return `<div class="rev" data-id="${esc(id)}"><h3>Review <span class="pill ${d}">${d}</span></h3>${extra||''}
+  <div class="ch"><button class="a" aria-pressed="${d==='approved'}">✓ Approve</button><button class="r" aria-pressed="${d==='rejected'}">✕ Reject</button></div>
+  <textarea placeholder="Note for Claude (optional): what to change">${esc(r.note||'')}</textarea>
+  <div class="who">${r.at?'Last saved '+esc(new Date(r.at).toLocaleString('en-GB'))+'.':'Not reviewed yet.'}${db?'':' Saving needs a signed-in claude.ai view. This view keeps it only in this browser.'}</div></div>`;
+}
+function openPost(id){
+  const p=D.posts.find(x=>x.id===id);if(!p)return;const P=D.profile;
+  let media='';
+  if(p.type==='REELS'){media=`<div class="media"><video id="vid" src="${esc(src(p.video))}" poster="${esc(src(p.cover))}" playsinline loop preload="metadata"></video><button class="snd" id="snd">🔊 Tap video to play / pause</button></div>`}
+  else{media=`<div class="media"><div class="car" id="car" tabindex="0">${p.images.map((u,i)=>`<img src="${esc(src(u))}" alt="${esc(p.alt_text[i]||'')}">`).join('')}</div><span class="cnt" id="cnt">1/${p.images.length}</span><button class="nav l" id="pv" aria-label="Previous">‹</button><button class="nav r" id="nx" aria-label="Next">›</button></div><div class="dots" id="dots">${p.images.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
+  const extra=`<dl><dt>Planned</dt><dd>${fmt(p.planned)}</dd><dt>Format</dt><dd>${p.type==='REELS'?'Reel (also shown in the grid)':'Carousel, '+p.images.length+' slides'}${p.pin?' · pin #'+p.pin:''}</dd><dt>Why</dt><dd>${esc(p.why)}</dd>${p.cover_note?`<dt>Cover</dt><dd>${esc(p.cover_note)}</dd>`:''}<dt>Alt text</dt><dd>${esc(Array.isArray(p.alt_text)?p.alt_text.join(' / '):p.alt_text)}</dd></dl>`;
+  const ov=$('#ov');ov.hidden=false;document.body.style.overflow='hidden';
+  ov.innerHTML=`<div class="inner"><div class="ph"><button id="cl" aria-label="Close" style="font-size:22px">←</button><img src="${esc(src(P.picture))}" alt=""><b>${esc(P.username)}</b><span>⋯</span></div>${media}
+  <div class="acts"><span>♡</span><span>💬</span><span>➤</span><span class="sp"></span><span>🔖</span></div>
+  <div class="cap"><b>${esc(P.username)}</b> ${capHTML(p)}</div>
+  ${p.first_comment?`<div class="cmt"><span class="lbl">First comment</span><br><b>${esc(P.username)}</b> ${esc(p.first_comment)}</div>`:''}
+  ${reviewBox(p.id,extra)}</div>`;
+  ov.scrollTop=0;
+  $('#cl').onclick=closePost;
+  if(p.type==='REELS'){const v=$('#vid');const tg=()=>{if(v.paused){v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause()};v.onclick=tg;$('#snd').onclick=tg;tg()}
+  else{const c=$('#car'),n=p.images.length;const go=d=>{const i=Math.round(c.scrollLeft/c.clientWidth);c.scrollTo({left:Math.max(0,Math.min(n-1,i+d))*c.clientWidth,behavior:'smooth'})};
+    $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);c.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+    c.onscroll=()=>{const i=Math.round(c.scrollLeft/c.clientWidth);$('#cnt').textContent=(i+1)+'/'+n;[...$('#dots').children].forEach((d,k)=>d.className=k===i?'on':'')}}
+}
+function closePost(){const v=$('#vid');if(v)v.pause();$('#ov').hidden=true;$('#ov').innerHTML='';document.body.style.overflow=''}
+let sTimer=null;
+function openStories(list,start=0,label){
+  const sv=$('#sv');sv.hidden=false;let i=start;const P=D.profile;
+  const show=()=>{clearInterval(sTimer);const s=list[i];const idx=D.stories.indexOf(s);
+    sv.innerHTML=`<div class="frame"><img src="${esc(src(s.file))}" alt="Story"><div class="pr">${list.map((_,k)=>`<i><b style="width:${k<i?100:0}%"></b></i>`).join('')}</div><div class="sh"><img src="${esc(src(P.picture))}" alt="">${esc(P.username)} · ${esc(label||s.highlight)}<button class="x" aria-label="Close">×</button></div><button class="tapl" aria-label="Previous story"></button><button class="tapr" aria-label="Next story"></button><div class="meta">Planned ${fmt(s.planned)} · <b>${st('story-'+idx)}</b>${s.note?'<br>'+esc(s.note):''}</div></div>`;
+    sv.querySelector('.x').onclick=close;sv.querySelector('.tapl').onclick=()=>{if(i>0){i--;show()}};sv.querySelector('.tapr').onclick=next;
+    const bar=sv.querySelectorAll('.pr b')[i];let t=0;sTimer=setInterval(()=>{t+=50;bar.style.width=Math.min(100,t/50)+'%';if(t>=5000)next()},50)};
+  const next=()=>{if(i<list.length-1){i++;show()}else close()};
+  const close=()=>{clearInterval(sTimer);sv.hidden=true;sv.innerHTML=''};
+  show();
+}
+async function save(id,patch){
+  reviews[id]=Object.assign({},reviews[id],patch,{at:Date.now()});
+  try{localStorage.setItem('dl-reviews',JSON.stringify(reviews))}catch(e){}
+  renderGrid();
+  if(db){try{await db.collection('reviews').doc(id).set(Object.assign({},reviews[id],me?{by:me}:{}))}catch(e){const w=document.querySelector(`.rev[data-id="${CSS.escape(id)}"] .who`);if(w)w.textContent='Could not save to the shared record ('+(e.code||'error')+'). Kept in this browser.'}}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-p]');if(t){openPost(t.dataset.p);return}
+  const h=e.target.closest('[data-h]');if(h){const name=D.highlights[+h.dataset.h].name;openStories(D.stories.filter(s=>s.highlight===name),0,name);return}
+  const s=e.target.closest('[data-s]');if(s){const st0=D.stories[+s.dataset.s];openStories([st0],0,st0.highlight+' (story review)');return}
+  const rv=e.target.closest('.rev button');if(rv){const box=rv.closest('.rev');const id=box.dataset.id;const dec=rv.classList.contains('a')?'approved':'rejected';const cur=st(id);
+    save(id,{decision:cur===dec?'draft':dec,note:box.querySelector('textarea').value});const p=D.posts.find(x=>x.id===id);if(p){const y=$('#ov').scrollTop;const v=$('#vid');const tm=v?v.currentTime:0;openPost(id);$('#ov').scrollTop=y;const v2=$('#vid');if(v2){v2.currentTime=tm}}}
+});
+document.addEventListener('change',e=>{
+  if(e.target.name==='bio'){save('_bio',{choice:e.target.value});renderProfile()}
+  if(e.target.id==='ovl')renderGrid();
+  if(e.target.matches('.rev textarea')){const id=e.target.closest('.rev').dataset.id;save(id,{note:e.target.value,decision:st(id)})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#sv').hidden){clearInterval(sTimer);$('#sv').hidden=true}else if(!$('#ov').hidden)closePost()}});
+$('#tp').onclick=()=>{tab='posts';$('#tp').setAttribute('aria-selected','true');$('#tr').setAttribute('aria-selected','false');renderGrid()};
+$('#tr').onclick=()=>{tab='reels';$('#tr').setAttribute('aria-selected','true');$('#tp').setAttribute('aria-selected','false');renderGrid()};
+
+
+(async()=>{
+  try{reviews=JSON.parse(localStorage.getItem('dl-reviews')||'{}')}catch(e){reviews={}}
+  D=await (await fetch('data.json')).json();
+  await pickBase();renderProfile();renderGrid();
+  try{
+    const c=window.claude;if(!c||!c.use)return;
+    const [d,u]=await Promise.all([c.use('db'),c.use('user')]);
+    if(u){try{me=await u.id()}catch(e){}}
+    if(d){db=d;const to=setTimeout(()=>{},10000);
+      db.collection('reviews').onSnapshot(snap=>{clearTimeout(to);snap.docs.forEach(x=>{reviews[x.id]=x.data()});try{localStorage.setItem('dl-reviews',JSON.stringify(reviews))}catch(e){}renderProfile();renderGrid()},()=>clearTimeout(to));}
+  }catch(e){}
+})();
+}
+</script>

@@ -1,0 +1,28 @@
+#stage{width:1080px;height:1920px}
+#gridHost{position:absolute;left:60px;right:60px;top:620px;--rowH:118px;--labW:250px}
+.status{position:absolute;left:60px;right:60px;top:1250px;display:flex;justify-content:space-between;align-items:center;font-size:34px}
+.status .chip{font-size:32px;text-transform:capitalize}
+.status .next{border-color:var(--gold);color:var(--goldL)}
+#countin{position:absolute;left:50%;top:900px;font-size:460px;font-weight:900;color:var(--goldL);text-shadow:0 20px 80px rgba(0,0,0,.6);pointer-events:none;letter-spacing:-.05em}
+.cue{position:absolute;left:70px;right:110px}
+.top{top:290px}
+.top .h1{font-size:112px}
+.sub{top:1345px;font-size:44px}
+.end{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 42%,#164030 0%,var(--g1) 50%,var(--g0) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;left:0;right:0;padding-bottom:180px}
+.end img{width:760px}
+.end .h1{font-size:120px;margin-top:30px}
+.end .body{font-size:44px;margin-top:22px}
+.end .chip{font-size:36px;margin-top:44px}
+
+#gridHost .lab{font-size:36px;gap:14px}#gridHost .ms{width:42px;height:42px;font-size:22px}#gridHost .row+.row{margin-top:14px}#gridHost .cell{font-size:18px;border-radius:11px}
+.panel{position:absolute;left:60px;right:60px;top:1250px;display:flex;flex-wrap:wrap;gap:16px}
+.panel .chip{font-size:32px;border:2px solid var(--outline);color:var(--gray);background:transparent;padding:.4em 1em;text-transform:capitalize}
+.panel .chip.sel{border-color:var(--gold);color:var(--goldL)}
+.panel .chip.hot{background:var(--gold);border-color:var(--gold);color:var(--g1);transform:scale(1.06)}
+.tempo{position:absolute;left:60px;right:60px;top:1240px}
+.tempo .num{font-size:150px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.tempo .num small{font-size:48px;font-weight:700;color:var(--gray);letter-spacing:0;margin-left:14px}
+.tempo .bar{height:14px;border-radius:7px;background:var(--stepOff);margin-top:26px;position:relative}
+.tempo .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--gold)}
+.tempo .knob{position:absolute;top:50%;width:46px;height:46px;border-radius:50%;background:var(--goldL);transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.tempo .scale{display:flex;justify-content:space-between;margin-top:22px;font-size:28px;color:var(--gray);font-weight:600}

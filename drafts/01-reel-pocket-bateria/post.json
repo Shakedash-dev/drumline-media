@@ -1,0 +1,25 @@
+{
+  "type": "REELS",
+  "pin": 1,
+  "video": "drafts/01-reel-pocket-bateria/reel.mp4",
+  "cover": "drafts/01-reel-pocket-bateria/cover.jpg",
+  "planned": "2026-12-03T18:30:00Z",
+  "why": "Hero Reel. The whole app in 16 s with real drum audio from frame 1: built to reach non-followers and to be pinned as the profile's first impression.",
+  "caption": "Your whole bateria, in your pocket 🥁🇧🇷\n\nDrumline is a practice app for batucada and samba-reggae bands. The leader writes the groove and the breaks; everyone practises them on their phone.\n\n🔁 Loop the groove\n📣 Fire a break with the whistle count-in\n🎚️ Mute your drum and play your part over the band\n\nSound on 🔊 Every hit you hear is the app's own drum sounds.\nAndroid & iOS · link in bio\n\n🇧🇷 Sua bateria inteira no bolso. O mestre escreve o groove e os breques, e todo mundo ensaia no celular. Android e iOS, link na bio.",
+  "hashtags": [
+    "#batucada",
+    "#sambareggae",
+    "#percussion",
+    "#bateria",
+    "#samba"
+  ],
+  "alt_text": "Animated step grid of a batucada groove (Repinique, Caixa, Dobrada, Fundu) lighting up in time with the drums, then a whistle count-in 1-2-3-4 and a break, ending on the Drumline logo.",
+  "first_comment": "Which instrument do you play? 👇 Repinique, caixa, surdo, timbal… we'll make the next one for you.",
+  "cover_note": "Custom cover (cover.jpg). Headline sits inside the centre 3:4 area so the profile grid crop keeps it.",
+  "status": "draft",
+  "media_urls": {
+    "video": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/01-reel-pocket-bateria/reel.mp4",
+    "cover": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/01-reel-pocket-bateria/cover.jpg"
+  },
+  "full_caption": "Your whole bateria, in your pocket 🥁🇧🇷\n\nDrumline is a practice app for batucada and samba-reggae bands. The leader writes the groove and the breaks; everyone practises them on their phone.\n\n🔁 Loop the groove\n📣 Fire a break with the whistle count-in\n🎚️ Mute your drum and play your part over the band\n\nSound on 🔊 Every hit you hear is the app's own drum sounds.\nAndroid & iOS · link in bio\n\n🇧🇷 Sua bateria inteira no bolso. O mestre escreve o groove e os breques, e todo mundo ensaia no celular. Android e iOS, link na bio.\n\n#batucada #sambareggae #percussion #bateria #samba"
+}

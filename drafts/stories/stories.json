@@ -1,0 +1,69 @@
+{
+  "status": "draft",
+  "stories": [
+    {
+      "file": "drafts/stories/01-start-1-what.jpg",
+      "highlight": "Start",
+      "planned": "2026-12-03T19:00:00Z"
+    },
+    {
+      "file": "drafts/stories/02-start-2-how.jpg",
+      "highlight": "Start",
+      "planned": "2026-12-03T19:00:00Z"
+    },
+    {
+      "file": "drafts/stories/03-start-3-offline.jpg",
+      "highlight": "Start",
+      "planned": "2026-12-03T19:00:00Z"
+    },
+    {
+      "file": "drafts/stories/09-getit-1-download.jpg",
+      "highlight": "Get it",
+      "planned": "2026-12-03T19:05:00Z",
+      "note": "Add the Play Store link sticker in the Instagram app (the API can't add link stickers). Post it a second time with the App Store link sticker."
+    },
+    {
+      "file": "drafts/stories/04-practice-1-tempo.jpg",
+      "highlight": "Practice",
+      "planned": "2026-12-05T11:00:00Z"
+    },
+    {
+      "file": "drafts/stories/05-practice-2-shuffle.jpg",
+      "highlight": "Practice",
+      "planned": "2026-12-05T11:00:00Z"
+    },
+    {
+      "file": "drafts/stories/06-practice-3-mixer.jpg",
+      "highlight": "Practice",
+      "planned": "2026-12-05T11:00:00Z"
+    },
+    {
+      "file": "drafts/stories/07-bands-1-share.jpg",
+      "highlight": "Bands",
+      "planned": "2026-12-09T18:30:00Z"
+    },
+    {
+      "file": "drafts/stories/08-bands-2-update.jpg",
+      "highlight": "Bands",
+      "planned": "2026-12-09T18:30:00Z"
+    }
+  ],
+  "highlights": [
+    {
+      "name": "Start",
+      "cover": "profile/highlight-covers/1-start.jpg"
+    },
+    {
+      "name": "Practice",
+      "cover": "profile/highlight-covers/2-practice.jpg"
+    },
+    {
+      "name": "Bands",
+      "cover": "profile/highlight-covers/3-bands.jpg"
+    },
+    {
+      "name": "Get it",
+      "cover": "profile/highlight-covers/4-get-it.jpg"
+    }
+  ]
+}

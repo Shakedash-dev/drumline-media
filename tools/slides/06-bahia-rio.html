@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="slides.css"></head>
+<body>
+<section class="slide stage grain">
+  <div class="kicker">Same drums · two names</div>
+  <div class="h1">Fundu or<br><span class="gold">Surdo 1?</span></div>
+  <div class="body">Bahia and Rio name the low drums differently. Here's the cheat sheet.</div>
+  <div class="vis drumrow" id="row1"></div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span class="swipe">Swipe →</span></div>
+</section>
+<section class="slide stage grain"><div class="num">2/6</div>
+  <div class="kicker">The lowest drum</div>
+  <div class="vs" style="margin-top:40px"><div class="side"><div class="kicker">Bahia</div><div class="nm">Fundu</div></div><div class="eq">=</div><div class="side"><div class="kicker">Rio</div><div class="nm gold">Surdo 1</div></div></div>
+  <div class="role" style="font-size:46px">Primeira / marcação<br><span class="muted">holds beats 2 &amp; 4</span></div>
+  <div class="vis drumrow" id="row2"></div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Bahia vs Rio</span></div>
+</section>
+<section class="slide stage grain"><div class="num">3/6</div>
+  <div class="kicker">The answer</div>
+  <div class="vs" style="margin-top:40px"><div class="side"><div class="kicker">Bahia</div><div class="nm">Dobrada 1</div></div><div class="eq">=</div><div class="side"><div class="kicker">Rio</div><div class="nm gold">Surdo 2</div></div></div>
+  <div class="role" style="font-size:46px">Segunda / resposta<br><span class="muted">answers on 1 &amp; 3</span></div>
+  <div class="vis drumrow" id="row3"></div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Bahia vs Rio</span></div>
+</section>
+<section class="slide stage grain"><div class="num">4/6</div>
+  <div class="kicker">The cutter</div>
+  <div class="vs" style="margin-top:40px"><div class="side"><div class="kicker">Bahia</div><div class="nm">Dobrada 2</div></div><div class="eq">=</div><div class="side"><div class="kicker">Rio</div><div class="nm gold">Surdo 3</div></div></div>
+  <div class="role" style="font-size:46px">Terceira / corte<br><span class="muted">the cutting drum</span></div>
+  <div class="vis drumrow" id="row4"></div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Bahia vs Rio</span></div>
+</section>
+<section class="slide stage grain"><div class="num">5/6</div>
+  <div class="kicker">In Drumline</div>
+  <div class="h2">Your band,<br><span class="gold">your names.</span></div>
+  <div class="body">Pick Bahia or Rio naming for each rhythm. The notes stay the same; only the labels change, in the editor, the mixer and the PDF.</div>
+  <div class="vis"><div class="card">
+    <div class="kicker" style="font-size:24px;margin-bottom:22px">Instrument names</div>
+    <div style="display:flex;gap:16px"><span class="btn">Bahia</span><span class="btn hot">Rio</span></div>
+    <div style="margin-top:26px;font-size:32px;line-height:1.7;color:#DCD6C4">Fundu → <b class="goldL">Surdo 1</b><br>Dobrada 1 → <b class="goldL">Surdo 2</b><br>Dobrada 2 → <b class="goldL">Surdo 3</b></div>
+  </div></div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Rhythm → Instruments</span></div>
+</section>
+<section class="slide stage grain" style="justify-content:center;padding-bottom:140px;text-align:center;align-items:center"><div class="num">6/6</div>
+  <div class="kicker">Your turn</div>
+  <div class="h1">What does<br><span class="gold">your band say?</span></div>
+  <div class="body" style="margin-top:36px">Comment <b class="goldL">B</b> for Bahia names, <b class="goldL">R</b> for Rio.<br>Send this to your section leader. 👀</div>
+  <div style="margin-top:60px" class="drumrow" id="row6"></div>
+</section>
+<script src="lib.js"></script>
+<script>
+const row=(id,hl,big)=>{const sizes=big?[300,262,228]:[230,200,175];const labels=['Fundu<br><span class="muted" style="font-size:24px">Surdo 1</span>','Dobrada 1<br><span class="muted" style="font-size:24px">Surdo 2</span>','Dobrada 2<br><span class="muted" style="font-size:24px">Surdo 3</span>'];
+ document.getElementById(id).innerHTML=sizes.map((s,i)=>`<div class="d ${hl==null?'':(hl===i?'hl':'lo')}" style="text-align:center">${surdo(s)}<div style="font-size:${big?34:30}px">${labels[i]}</div></div>`).join('')};
+row('row1',null,1);row('row2',0,1);row('row3',1,1);row('row4',2,1);row('row6');
+</script>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="slides.css"><link rel="stylesheet" href="tall.css"></head>
+<body>
+<!-- Reel covers: 1080x1920; everything that matters sits inside the centre 1080x1440 (profile grid 3:4 crop) -->
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">Batucada practice app</div>
+  <div class="h1">Your whole<br>bateria.<br><span class="gold">In your<br>pocket.</span></div>
+  <div class="vis" id="g1"></div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">Shuffle mode</div>
+  <div class="h1">Random<br>breaks.<br><span class="gold">Can you<br>catch them?</span></div>
+  <div class="vis btns" style="gap:18px">
+    <span class="btn" style="font-size:40px">Funky</span><span class="btn hot" style="font-size:40px">Explosion</span><span class="btn" style="font-size:40px">Chicken</span><span class="btn" style="font-size:40px">Break One</span><span class="btn" style="font-size:40px">Fadida</span>
+  </div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">Practice tip</div>
+  <div class="h1">Learn it<br>at <span class="gold">70.</span><br>Play it<br>at <span class="gold">112.</span></div>
+  <div class="vis"><div class="mix"><div class="r" style="height:70px"><div class="sl" style="height:16px"><i style="width:37%"></i><b style="left:37%;width:56px;height:56px"></b></div></div></div>
+  <div style="display:flex;justify-content:space-between;font-size:32px;color:var(--gray);font-weight:700;margin-top:10px"><span>60</span><span>BPM</span><span>200</span></div></div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">Practise your part</div>
+  <div class="h1">Mute<br>yours.<br><span class="gold">Play over<br>the band.</span></div>
+  <div class="vis" id="g4"></div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<script src="groove.js"></script><script src="lib.js"></script>
+<script>staticGrid(document.getElementById('g1'),{ph:5});staticGrid(document.getElementById('g4'),{mute:['snare']});</script>
+</body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
+<body><div id="stage" class="stage grain">
+<div id="gridHost"></div>
+<div class="status"><span id="sect" class="chip line">Groove</span><span id="bpm" class="muted" style="font-weight:700"></span></div>
+<div id="countin" style="display:none"></div>
+</div>
+<script>
+const B=60/110*4; // bar length
+window.REEL={cues:[
+ {from:0,to:B,in:0.001,cls:'top',html:'<div class="h1">Your whole<br><span class="gold">bateria.</span></div>'},
+ {from:B,to:2*B,cls:'top',html:'<div class="h1">In your<br><span class="gold">pocket.</span></div>'},
+ {from:0.6,to:2*B,cls:'sub body',html:'Real samples. Real grooves. Loop it and play along.'},
+ {from:2*B,to:3*B,cls:'top',html:'<div class="h1">Whistle.<br><span class="gold">Count-in.</span></div>'},
+ {from:2*B,to:3*B,cls:'sub body',html:'Fire a break, just like at rehearsal'},
+ {from:3*B,to:5*B,cls:'top',html:'<div class="h1">Break<br><span class="gold">on cue.</span></div>'},
+ {from:3*B,to:5*B,cls:'sub body',html:'Every instrument, locked together.'},
+ {from:5*B,to:6*B,cls:'top',html:'<div class="h1">Back to<br><span class="gold">the groove.</span></div>'},
+ {from:6*B,in:0.35,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Drumline</div><div class="body">Batucada &amp; samba practice app</div><span class="chip gold">Android · iOS — link in bio</span>'}
+]};
+</script><script src="../templates/reel.js"></script></body></html>
