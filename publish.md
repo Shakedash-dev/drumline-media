@@ -45,6 +45,7 @@ This sends `POST /{ig-user}/media` with `media_type=STORIES` and `image_url=…`
 - Reply to comments for the first hour.
 
 ## Notes
+- **MP4 content type:** raw.githubusercontent.com serves `.mp4` as `application/octet-stream`. JPEGs were already tested and work. If a Reel container ends in `ERROR` because of the media type, upload the file directly with Instagram's resumable upload instead of a URL: create the container with `upload_type=resumable`, `POST` the bytes to the `uri` it returns (on `rupload.facebook.com`, with an `offset: 0` header and a `file_size` header), then poll and publish as above.
 - **Trial Reels**: the API supports `trial_params` on Reels in recent versions. It isn't used here; see the owner notes in STRATEGY.md for why.
 - **Re-rendering media**: `tools/render_audio.py` and `tools/render_video.js` regenerate the Reels; `tools/posts.py` regenerates every `post.json` and `mock/data.json` from one file.
 - **Never** call `graph.instagram.com`: this token doesn't work there.
