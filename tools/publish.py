@@ -87,7 +87,11 @@ def publish_story(path, dry):
     url = "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/" + path
     cid = call("POST", f"{IG_USER}/media", {"media_type": "STORIES", "image_url": url}, dry)["id"]
     wait_ready(cid, dry)
-    print("  story id:", call("POST", f"{IG_USER}/media_publish", {"creation_id": cid}, dry)["id"])
+    sid = call("POST", f"{IG_USER}/media_publish", {"creation_id": cid}, dry)["id"]
+    print("  story id:", sid)
+    if not dry:
+        entry["status"] = "published"; entry["media_id"] = sid
+        json.dump(st, open(os.path.join(ROOT, "drafts", "stories", "stories.json"), "w"), indent=2, ensure_ascii=False)
     print("  manual: add it to highlight", entry["highlight"], entry.get("note", ""))
 
 def check():
