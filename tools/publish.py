@@ -73,6 +73,11 @@ def publish_post(pid, dry):
         json.dump(post, open(os.path.join(ROOT, "drafts", pid, "post.json"), "w"), indent=2, ensure_ascii=False)
         print("  permalink:", call("GET", media, {"fields": "permalink"}).get("permalink"))
     print("  manual: pin it if post.json says pin; add link sticker / share to story in the app.")
+    published = [d for d in sorted(os.listdir(os.path.join(ROOT, "drafts"))) if os.path.exists(os.path.join(ROOT, "drafts", d, "post.json"))
+                 and json.load(open(os.path.join(ROOT, "drafts", d, "post.json"))).get("status") == "published"]
+    if len(published) >= 3 and not dry:
+        print("\n  *** REMINDER for the owner: 3+ posts are live. Do the manual setup now (see publish.md section 3):")
+        print("      pin 01, 02, 03 · link stickers on the 'Get it' story · create the 4 Highlights with their covers ***")
 
 def publish_story(path, dry):
     st = json.load(open(os.path.join(ROOT, "drafts", "stories", "stories.json")))

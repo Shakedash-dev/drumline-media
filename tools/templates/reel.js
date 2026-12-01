@@ -12,9 +12,10 @@ function buildGrid(host){
   gridEl=el('div','grid');host.appendChild(gridEl);
   for(const i of insts()){
     const r=el('div','row');const lab=el('div','lab');
-    const m=el('div','ms','M');lab.appendChild(m);lab.appendChild(el('span','',(REEL.names||{})[i]||NAMES[i]));
+    const m=el('div','ms','M');lab.appendChild(m);let so=null;if(REEL.showSolo){so=el('div','ms','S');lab.appendChild(so)}
+    lab.appendChild(el('span','',(REEL.names||{})[i]||NAMES[i]));
     const cells=el('div','cells');r.appendChild(lab);r.appendChild(cells);gridEl.appendChild(r);
-    rows[i]={r,m,cells};
+    rows[i]={r,m,so,cells};
   }
 }
 function markerAt(t){let m=TL.markers[0];for(const x of TL.markers){if(x.t<=t+1e-6)m=x}return m}
@@ -36,8 +37,10 @@ function paintGrid(t){
   const BD=m.bd||TL.beat;const pos=(t-t0)/BD;const be=Math.floor(pos);
   for(const i of insts()){const R=rows[i];const n=(R.subs||[4,4,4,4])[clamp(be,0,3)];const s=Math.floor((pos-be)*n);
     for(const k in R.map){const ce=R.map[k];ce.classList.toggle('ph',k===be+':'+s&&t>=TL.markers[0].t);ce.style.transform='';ce.style.boxShadow=''}
-    const muted=(REEL.mutes||[]).some(x=>x.inst===i&&t>=x.from&&t<(x.to||1e9));
-    R.r.classList.toggle('dim',muted);R.m.classList.toggle('on',muted);
+    const act=x=>t>=x.from&&t<(x.to||1e9);
+    const soloOn=(REEL.solos||[]).filter(act);const soloed=soloOn.some(x=>x.inst===i);
+    const muted=(REEL.mutes||[]).some(x=>x.inst===i&&act(x))||(soloOn.length>0&&!soloed);
+    R.r.classList.toggle('dim',muted);R.m.classList.toggle('on',(REEL.mutes||[]).some(x=>x.inst===i&&act(x)));if(R.so)R.so.classList.toggle('on',soloed);
     if(muted)continue;
     for(const h of hits){if(h.inst!==i)continue;const dt=t-h.t;if(dt>=0&&dt<0.18){const ce=R.map[h.beat+':'+h.sub];if(!ce)continue;const k=1-dt/0.18;
       ce.style.transform=`scale(${1+0.12*k})`;ce.style.boxShadow=`0 0 ${30*k}px ${8*k}px rgba(232,201,123,${0.55*k})`}}

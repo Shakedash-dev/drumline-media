@@ -6,16 +6,18 @@
 <div id="countin" style="display:none"></div>
 </div>
 <script>
-const B=60/110*4; // bar length
+// Base Rhythm @110: groove [0,2B] · count-in [2B,3B] · "chicken" break [3B,7B] (triplets in its last bar) · groove [7B,8B]
+const B=60/110*4;
 window.REEL={cues:[
  {from:0,to:B,in:0.001,cls:'top',html:'<div class="h1">Your whole<br><span class="gold">bateria.</span></div>'},
  {from:B,to:2*B,cls:'top',html:'<div class="h1">In your<br><span class="gold">pocket.</span></div>'},
- {from:0.6,to:2*B,cls:'sub body',html:'Real samples. Real grooves. Loop it and play along.'},
+ {from:0.6,to:2*B,cls:'sub body',html:'Loop the groove and play along.'},
  {from:2*B,to:3*B,cls:'top',html:'<div class="h1">Whistle.<br><span class="gold">Count-in.</span></div>'},
  {from:2*B,to:3*B,cls:'sub body',html:'Fire a break, just like at rehearsal'},
  {from:3*B,to:5*B,cls:'top',html:'<div class="h1">Break<br><span class="gold">on cue.</span></div>'},
- {from:3*B,to:5*B,cls:'sub body',html:'Every instrument, locked together.'},
- {from:5*B,to:6*B,cls:'top',html:'<div class="h1">Back to<br><span class="gold">the groove.</span></div>'},
- {from:6*B,in:0.35,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Drumline</div><div class="body">Batucada &amp; samba practice app</div><span class="chip gold">Android · iOS — link in bio</span>'}
+ {from:3*B,to:5*B,cls:'sub body',html:'Every drum, every hit, together.'},
+ {from:5*B,to:7*B,cls:'top',html:'<div class="h1">Rolls.<br><span class="gold">Triplets.</span></div>'},
+ {from:5*B,to:7*B,cls:'sub body',html:'Written once by your leader. Played by everyone.'},
+ {from:7*B,in:0.35,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Drumline</div><div class="body">Write it. Share it. Play it.</div><span class="chip gold">Batucada &amp; samba · link in bio</span>'}
 ]};
 </script><script src="../templates/reel.js"></script></body></html>

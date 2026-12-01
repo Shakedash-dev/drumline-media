@@ -26,3 +26,12 @@
 .tempo .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--gold)}
 .tempo .knob{position:absolute;top:50%;width:46px;height:46px;border-radius:50%;background:var(--goldL);transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .tempo .scale{display:flex;justify-content:space-between;margin-top:22px;font-size:28px;color:var(--gray);font-weight:600}
+.nextcard{position:absolute;left:60px;right:60px;top:1240px;height:200px;border-radius:28px;border:2px solid var(--outline);background:rgba(13,40,24,.92);display:flex;align-items:center;gap:34px;padding:0 40px}
+.nextcard .lbl{font-size:30px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);width:190px;line-height:1.15}
+.nextcard .val{font-size:96px;font-weight:900;letter-spacing:-.03em;flex:1;white-space:nowrap}
+.nextcard .st{font-size:32px;font-weight:700;color:var(--goldL);text-align:right;white-space:nowrap}
+.nextcard.live{background:var(--gold);border-color:var(--gold)}
+.nextcard.live .lbl,.nextcard.live .val,.nextcard.live .st{color:var(--g1)}
+.nextcard.ready{border-color:var(--gold)}
+.tapbtn{position:absolute;right:60px;top:1240px;width:150px;height:150px;border-radius:50%;border:3px solid var(--outline);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--gray)}
+.tapbtn.on{border-color:var(--goldL);color:var(--goldL);box-shadow:0 0 50px rgba(232,201,123,.5)}

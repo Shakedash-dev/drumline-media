@@ -1,186 +1,206 @@
 #!/usr/bin/env python3
 """Single source of truth for the first content batch.
 Writes drafts/NN-slug/post.json, drafts/stories/stories.json and mock/data.json.
-Run: python3 tools/posts.py
+
+    python3 tools/posts.py                    # schedule starts on START below
+    python3 tools/posts.py --start 2026-12-03 # shift the whole schedule to a new start day
+
+Planned times are UTC. An owner's "approved"/"published" status in an existing post.json is kept.
 """
-import json, os
+import datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/"
 PLAY = "https://play.google.com/store/apps/details?id=dev.drumline.drumline"
-APPSTORE = "https://apps.apple.com/app/id6807770152"
+APPSTORE = "https://apps.apple.com/us/app/drumline-batucada/id6807770152"
+START = "2026-12-01"   # day 0 = the day the owner approves the first posts
+
+def when(day, hhmm):
+    d = dt.date.fromisoformat(START) + dt.timedelta(days=day)
+    return f"{d.isoformat()}T{hhmm}:00Z"
 
 def slides(folder, n):
     return [f"drafts/{folder}/slide-{i:02d}.jpg" for i in range(1, n + 1)]
 
-POSTS = [
+def build_posts():
+    return [
  {
   "id": "01-reel-pocket-bateria", "type": "REELS", "pin": 1,
   "video": "drafts/01-reel-pocket-bateria/reel.mp4", "cover": "drafts/01-reel-pocket-bateria/cover.jpg",
-  "planned": "2026-12-03T18:30:00Z",
-  "why": "Hero Reel. The whole app in 16 s with real drum audio from frame 1: built to reach non-followers and to be pinned as the profile's first impression.",
+  "planned": when(0, "18:30"),
+  "why": "Hero Reel: the whole app in 18 s with real drum audio from frame 1 (groove, whistle count-in, the 'chicken' break with its triplets). Built to reach non-followers, then pinned as the profile's first impression.",
   "caption": """Your whole bateria, in your pocket 🥁🇧🇷
 
-Drumline is a practice app for batucada and samba-reggae bands. The leader writes the groove and the breaks; everyone practises them on their phone.
+Drumline is the practice app for batucada and samba-reggae bands. The leader writes the groove and the breaks; everyone practices them on their phone.
 
-🔁 Loop the groove
+🔁 Loop the groove and play along
 📣 Fire a break with the whistle count-in
-🎚️ Mute your drum and play your part over the band
+🎚️ Solo your drum to hear exactly what you play
 
 Sound on 🔊 Every hit you hear is the app's own drum sounds.
-Android & iOS · link in bio
+Write it. Share it. Play it. Link in bio.
 
-🇧🇷 Sua bateria inteira no bolso. O mestre escreve o groove e os breques, e todo mundo ensaia no celular. Android e iOS, link na bio.""",
+🇧🇷 Sua bateria inteira no bolso. O mestre escreve o groove e os breques, e todo mundo ensaia no celular. Link na bio.""",
   "hashtags": ["#batucada", "#sambareggae", "#percussion", "#bateria", "#samba"],
-  "alt_text": "Animated step grid of a batucada groove (Repinique, Caixa, Dobrada, Fundu) lighting up in time with the drums, then a whistle count-in 1-2-3-4 and a break, ending on the Drumline logo.",
-  "first_comment": "Which instrument do you play? 👇 Repinique, caixa, surdo, timbal… we'll make the next one for you.",
+  "alt_text": "Animated step grid of a batucada groove (Repinique, Caixa, Dobrada, Fundu) lighting up in time with the drums, then a whistle count-in 1-2-3-4 and a break with rolls and triplets, ending on the Drumline logo and 'Write it. Share it. Play it.'",
+  "first_comment": "Which drum do you play? 👇 Repinique, caixa, surdo, timbal… we'll make the next one for you.",
   "cover_note": "Custom cover (cover.jpg). Headline sits inside the centre 3:4 area so the profile grid crop keeps it."
  },
  {
   "id": "02-carousel-what-is-drumline", "type": "CAROUSEL", "pin": 2,
   "images": slides("02-carousel-what-is-drumline", 7),
-  "planned": "2026-12-03T18:45:00Z",
+  "planned": when(0, "18:45"),
   "why": "Explainer carousel built to be saved and sent. Posted 15 min after the hero Reel, so anyone who taps through to the profile understands the app in one swipe.",
   "caption": """Save this for your next rehearsal 🔖 How Drumline works for a batucada band, in 5 steps:
 
 1️⃣ The leader writes the groove + breaks in a step grid (rolls, flams, ghost notes, triplets)
-2️⃣ Send the rhythm on WhatsApp as one .drumline file, with recorded calls included
+2️⃣ Share the rhythm with the band as one .drumline file, recorded calls included
 3️⃣ Everyone loops the groove and fires breaks with the whistle count-in
-4️⃣ Mute your drum, solo a part, set any tempo from 60 to 200 BPM
-5️⃣ Shuffle mode fires breaks at random so you react like on the street
+4️⃣ Solo your drum to hear only your part, and adjust the tempo
+5️⃣ Shuffle fires breaks at random, so you react like on the street
 
-Works offline. Android & iOS, link in bio.
+Write it. Share it. Play it. Link in bio.
 Send this to your mestre 👀
 
-🇧🇷 Como o Drumline funciona: o mestre escreve o groove e os breques, manda pelo WhatsApp, e a bateria toda ensaia no celular, mesmo sem internet.""",
+🇧🇷 Como o Drumline funciona: o mestre escreve o groove e os breques, compartilha com a bateria, e todo mundo ensaia no celular.""",
   "hashtags": ["#batucada", "#sambareggae", "#percussion", "#bateria", "#samba"],
   "alt_text": [
     "Cover: 'Your band's rhythms. On every phone.' above a step grid of a batucada groove.",
     "Step 1: the leader writes the groove and breaks in a step grid for every drum.",
-    "Step 2: a WhatsApp message with a 'Samba Reggae.drumline' file and a reply 'Got it. Practising tonight'.",
+    "Step 2: a band group chat where Ana shares 'Samba Reggae.drumline' and members reply.",
     "Step 3: break buttons (Opening, Break One, Funky, Chicken, Fadida, Closing) with Break One highlighted.",
-    "Step 4: mixer with volume sliders and Mute/Solo buttons; Caixa is muted.",
+    "Step 4: mixer with Caixa on Solo; the other drums are dimmed.",
     "Step 5: Shuffle playlist with bars between breaks set to a 2 to 6 range.",
-    "Drumline logo: works offline, Android and iOS, link in bio."],
+    "Drumline logo: Write it. Share it. Play it. Practice anywhere, anytime."],
   "first_comment": None
  },
  {
   "id": "03-reel-random-breaks", "type": "REELS", "pin": 3,
   "video": "drafts/03-reel-random-breaks/reel.mp4", "cover": "drafts/03-reel-random-breaks/cover.jpg",
-  "planned": "2026-12-06T18:30:00Z",
-  "why": "A challenge Reel ('did you catch both?') that viewers rewatch and answer in the comments, which is what pushes it to new people. It shows Shuffle mode with a real recorded call.",
+  "planned": when(2, "18:30"),
+  "why": "Challenge Reel: a 'Next break: ?' card, then the recorded call reveals which break is coming. Viewers rewatch to catch it, and the comments push it to new people. Shows Shuffle mode with real calls.",
   "caption": """Random breaks: did you catch both? 👀🥁
 
-This is Drumline's Shuffle mode. Breaks fire in random order with random gaps, so you train your reaction to the call, not your memory of the arrangement.
+This is Drumline's Shuffle mode. The app picks the next break and when it comes. You hear the call, the whistle counts you in, and you hit it.
 
 Set the breaks, set how many bars between them, press Start, and play along.
 
 Comment 2/2 if you caught both 👇
-Android & iOS · link in bio
+Link in bio
 
-🇧🇷 Breques aleatórios: você pegou os dois? O modo Shuffle dispara os breques em ordem aleatória, como no ensaio de verdade.""",
+🇧🇷 Breques aleatórios: você pegou os dois? O modo Shuffle escolhe o próximo breque. Você escuta a chamada e entra.""",
   "hashtags": ["#batucada", "#sambareggae", "#percussionist", "#bateria", "#drumpractice"],
-  "alt_text": "Batucada groove plays on an animated step grid while a row of break names shuffles; a voice call and whistle count-in trigger the 'Explosion' break, then 'Break Four'.",
+  "alt_text": "A groove plays on an animated step grid under a 'Next break: ?' card. A voice call reveals 'Break 5', the whistle counts in and the band plays it; then the same happens with 'Break 3'.",
   "first_comment": None,
   "cover_note": "Custom cover (cover.jpg)."
  },
  {
   "id": "04-carousel-bahia-rio", "type": "CAROUSEL", "pin": None,
-  "images": slides("04-carousel-bahia-rio", 6),
-  "planned": "2026-12-08T22:00:00Z",
-  "why": "A culture post for both Brazil and Europe. 'Fundu or Surdo 1?' starts friendly debates in the comments and gets shared between band members. Posted in Brazil's evening.",
-  "caption": """Fundu or Surdo 1? 🤔 Same drums, two names. A quick Bahia vs Rio cheat sheet:
+  "images": slides("04-carousel-bahia-rio", 4),
+  "planned": when(4, "22:00"),
+  "why": "Culture post for Brazil and Europe. 'Fundu or Surdo 1?' invites every bloco to say what they call their drums (comments + shares between members). Posted in Brazil's evening.",
+  "caption": """Fundu or Surdo 1? 🤔 Same drums, different names, depending on your bloco.
 
-🥁 Fundu = Surdo 1 (primeira / marcação)
-🥁 Dobrada 1 = Surdo 2 (segunda / resposta)
-🥁 Dobrada 2 = Surdo 3 (terceira / corte)
+🥁 Fundu = Surdo 1
+🥁 Dobrada 1 = Surdo 2
+🥁 Dobrada 2 = Surdo 3
 
 In Drumline you choose Bahia or Rio names for each rhythm. The notes stay the same; only the labels change.
 
-What does your band say? Comment B for Bahia, R for Rio 👇
+What does your bloco call them? Tell us in the comments, with your bloco and city 👇
 
-🇧🇷 Fundu ou Surdo 1? Mesmos tambores, nomes diferentes. Na sua bateria é Bahia ou Rio? Comenta B ou R 👇""",
-  "hashtags": ["#surdo", "#batucada", "#sambareggae", "#escoladesamba", "#percussao"],
+🇧🇷 Fundu ou Surdo 1? Como o seu bloco chama os surdos? Conta aqui nos comentários, com o nome do bloco e a cidade 👇""",
+  "hashtags": ["#surdo", "#batucada", "#sambareggae", "#bloco", "#percussao"],
   "alt_text": [
     "Cover: 'Fundu or Surdo 1?' with three green and gold surdo drums.",
-    "Fundu (Bahia) equals Surdo 1 (Rio): primeira / marcação, holds beats 2 and 4.",
-    "Dobrada 1 (Bahia) equals Surdo 2 (Rio): segunda / resposta, answers on 1 and 3.",
-    "Dobrada 2 (Bahia) equals Surdo 3 (Rio): terceira / corte.",
+    "Cheat sheet: Fundu equals Surdo 1, Dobrada 1 equals Surdo 2, Dobrada 2 equals Surdo 3.",
     "In Drumline, pick Bahia or Rio instrument names per rhythm.",
-    "What does your band say? Comment B for Bahia, R for Rio."],
+    "What does your bloco call them? Tell us in the comments, with your bloco and city."],
   "first_comment": None
  },
  {
   "id": "05-reel-learn-slow", "type": "REELS", "pin": None,
   "video": "drafts/05-reel-learn-slow/reel.mp4", "cover": "drafts/05-reel-learn-slow/cover.jpg",
-  "planned": "2026-12-10T18:30:00Z",
-  "why": "A practice tip people can use with or without the app. The jump from 70 to 112 BPM is a payoff that makes people watch again and save.",
-  "caption": """Learn it at 70. Play it at 112. 🐢➡️🐆
+  "planned": when(6, "18:30"),
+  "why": "Practice tip with a real payoff: a hard 5-bar break (rolls, sextuplets) at 85 BPM, then the same break at 125. Useful even without the app, so it gets saved.",
+  "caption": """Learn it at 85. Play it at 125. 🐢➡️🐆
 
-The fastest way to nail a break: play it slow until it's boring, then bring it up to tempo.
+The fastest way to nail a hard break: play it slow until it's boring, then bring it up to tempo. This one has rolls and sextuplets.
 
-In Drumline the tempo slider goes from 60 to 200 BPM, or you can tap the beat with the hand button. Same break, your speed.
+In Drumline you pick the BPM, or tap it in. Same break, your speed.
 
 Save this for the break you keep missing 🔖
-Android & iOS · link in bio
+Link in bio
 
-🇧🇷 Aprende devagar, toca no andamento. No Drumline o andamento vai de 60 a 200 BPM.""",
+🇧🇷 Aprende devagar, toca no andamento. No Drumline você escolhe o BPM, ou marca no toque.""",
   "hashtags": ["#batucada", "#samba", "#percussion", "#drumpractice", "#sambareggae"],
-  "alt_text": "The same batucada break plays first at 70 BPM, then at 112 BPM, on an animated step grid with a tempo slider moving from 70 to 112.",
+  "alt_text": "A complex break with rolls and sextuplets plays on an animated step grid at 85 BPM, then again at 125 BPM, with a tempo slider and a TAP button.",
   "first_comment": None,
   "cover_note": "Custom cover (cover.jpg)."
  },
  {
-  "id": "06-reel-mute-your-part", "type": "REELS", "pin": None,
-  "video": "drafts/06-reel-mute-your-part/reel.mp4", "cover": "drafts/06-reel-mute-your-part/cover.jpg",
-  "planned": "2026-12-13T18:30:00Z",
-  "why": "Speaks directly to caixa players (the biggest section in most bands). The muted row leaves a gap the viewer wants to fill, and it loops cleanly.",
-  "caption": """Caixa players, this one's for you 🥁
+  "id": "06-reel-solo-your-part", "type": "REELS", "pin": None,
+  "video": "drafts/06-reel-solo-your-part/reel.mp4", "cover": "drafts/06-reel-solo-your-part/cover.jpg",
+  "planned": when(8, "18:30"),
+  "why": "Speaks to caixa players (the biggest section in most bands): full band, then Caixa on Solo so you hear exactly your part, then the band comes back. The learning use case in 14 s.",
+  "caption": """Can't hear your part in the full band? Solo it 🥁
 
-Full band, then mute your drum and play your part over everyone else. The groove keeps going; the gap is yours to fill.
+Full band, then Caixa on Solo: now you hear exactly what you're supposed to play. Learn it, then bring the band back in and play along.
 
-Drumline's mixer lets you mute your instrument, solo any part to learn it, and set each drum's volume (saved with the rhythm).
+Drumline's mixer lets you solo any drum, mute one, and set each drum's volume (saved with the rhythm).
 
 Tag your caixa section 👇
-Android & iOS · link in bio
+Link in bio
 
-🇧🇷 Caixa, essa é pra você: silencia o seu tambor e toca junto com a bateria inteira.""",
+🇧🇷 Não escuta a sua parte no meio da bateria? Coloca a caixa no Solo e escuta só o que você tem que tocar.""",
   "hashtags": ["#batucada", "#caixa", "#sambareggae", "#bateria", "#percussion"],
-  "alt_text": "A batucada groove plays on an animated step grid; the Caixa row gets muted (its M button turns gold and the row dims) while the other drums keep playing.",
+  "alt_text": "A batucada groove plays on an animated step grid; the S button on Caixa turns gold and the other drums dim and go silent, so only the caixa part is heard; then the full band returns.",
   "first_comment": None,
   "cover_note": "Custom cover (cover.jpg)."
  },
 ]
 
-STORIES = [
- {"file": "drafts/stories/01-start-1-what.jpg", "highlight": "Start", "planned": "2026-12-03T19:00:00Z"},
- {"file": "drafts/stories/02-start-2-how.jpg", "highlight": "Start", "planned": "2026-12-03T19:00:00Z"},
- {"file": "drafts/stories/03-start-3-offline.jpg", "highlight": "Start", "planned": "2026-12-03T19:00:00Z"},
- {"file": "drafts/stories/09-getit-1-download.jpg", "highlight": "Get it", "planned": "2026-12-03T19:05:00Z",
+def build_stories():
+    return [
+ {"file": "drafts/stories/01-start-1-what.jpg", "highlight": "Start", "planned": when(0, "19:00")},
+ {"file": "drafts/stories/02-start-2-how.jpg", "highlight": "Start", "planned": when(0, "19:00")},
+ {"file": "drafts/stories/03-start-3-anywhere.jpg", "highlight": "Start", "planned": when(0, "19:00")},
+ {"file": "drafts/stories/09-getit-1-download.jpg", "highlight": "Get it", "planned": when(0, "19:05"),
   "note": "Add the Play Store link sticker in the Instagram app (the API can't add link stickers). Post it a second time with the App Store link sticker."},
- {"file": "drafts/stories/04-practice-1-tempo.jpg", "highlight": "Practice", "planned": "2026-12-05T11:00:00Z"},
- {"file": "drafts/stories/05-practice-2-shuffle.jpg", "highlight": "Practice", "planned": "2026-12-05T11:00:00Z"},
- {"file": "drafts/stories/06-practice-3-mixer.jpg", "highlight": "Practice", "planned": "2026-12-05T11:00:00Z"},
- {"file": "drafts/stories/07-bands-1-share.jpg", "highlight": "Bands", "planned": "2026-12-09T18:30:00Z"},
- {"file": "drafts/stories/08-bands-2-update.jpg", "highlight": "Bands", "planned": "2026-12-09T18:30:00Z"},
-]
+ {"file": "drafts/stories/04-practice-1-tempo.jpg", "highlight": "Practice", "planned": when(1, "18:30")},
+ {"file": "drafts/stories/05-practice-2-shuffle.jpg", "highlight": "Practice", "planned": when(1, "18:30")},
+ {"file": "drafts/stories/06-practice-3-mixer.jpg", "highlight": "Practice", "planned": when(1, "18:30")},
+ {"file": "drafts/stories/07-bands-1-share.jpg", "highlight": "Bands", "planned": when(3, "18:30")},
+ {"file": "drafts/stories/08-bands-2-update.jpg", "highlight": "Bands", "planned": when(3, "18:30")},
+    ]
+
 HIGHLIGHTS = [
  {"name": "Start", "cover": "profile/highlight-covers/1-start.jpg"},
  {"name": "Practice", "cover": "profile/highlight-covers/2-practice.jpg"},
  {"name": "Bands", "cover": "profile/highlight-covers/3-bands.jpg"},
  {"name": "Get it", "cover": "profile/highlight-covers/4-get-it.jpg"},
 ]
+BIOS = {
+ "A": "Practice app for batucada & samba bands 🥁🇧🇷\nWrite breaks, practice with playlists,\nshare with your band ⬇️",
+ "B": "Write it. Share it. Play it. 🥁🇧🇷\nThe practice app for batucada & samba bands:\nbreaks, playlists, the whole bateria on every phone",
+ "C": "Practice app for batucada & samba bands 🥁🇧🇷\nEdit breaks, practice with playlists, share with your band",
+}
 PROFILE = {
  "username": "drumline.app",
- "name": "Drumline · Batucada & Samba",
+ "name": "Drumline · Batucada",
  "category": "App page",
- "bio": "Practice app for batucada & samba bands 🥁🇧🇷\nLoop the groove, fire breaks, mute your part\nAndroid & iOS ⬇️",
+ "bio": BIOS["A"], "bios": BIOS, "bio_recommended": "A",
  "links": [{"title": "Android · Google Play", "url": PLAY}, {"title": "iPhone · App Store", "url": APPSTORE}],
  "picture": "profile/profile-picture-1080.jpg",
 }
 
 def main():
-    for p in POSTS:
+    global START
+    if "--start" in sys.argv: START = sys.argv[sys.argv.index("--start") + 1]
+    posts, stories = build_posts(), build_stories()
+    for b in BIOS.values(): assert len(b) <= 150, (len(b), b)
+    assert len(PROFILE["name"]) <= 30
+    for p in posts:
         d = {k: v for k, v in p.items() if k not in ("id",)}
         prev = os.path.join(ROOT, "drafts", p["id"], "post.json")
         d["status"] = json.load(open(prev)).get("status", "draft") if os.path.exists(prev) else "draft"  # keep owner's approval
@@ -189,15 +209,15 @@ def main():
         d["full_caption"] = p["caption"] + "\n\n" + " ".join(p["hashtags"])
         assert len(p["hashtags"]) <= 5, p["id"]
         assert len(d["full_caption"]) <= 2200, p["id"]
-        for bad in ("free", "subscription", "marching", " pro ", "price", "€", "$"):
-            assert bad not in d["full_caption"].lower(), (p["id"], bad)
-        json.dump(d, open(os.path.join(ROOT, "drafts", p["id"], "post.json"), "w"), indent=2, ensure_ascii=False)
-    json.dump({"status": "draft", "stories": STORIES, "highlights": HIGHLIGHTS},
-              open(os.path.join(ROOT, "drafts", "stories", "stories.json"), "w"), indent=2, ensure_ascii=False)
-    os.makedirs(os.path.join(ROOT, "mock"), exist_ok=True)
-    json.dump({"raw": RAW, "profile": PROFILE, "posts": POSTS, "stories": STORIES, "highlights": HIGHLIGHTS},
+        assert "whatsapp" not in d["full_caption"].lower(), p["id"]
+        json.dump(d, open(prev, "w"), indent=2, ensure_ascii=False)
+    prev_st = os.path.join(ROOT, "drafts", "stories", "stories.json")
+    old = {s["file"]: s.get("status") for s in json.load(open(prev_st))["stories"]} if os.path.exists(prev_st) else {}
+    for s in stories: s["status"] = old.get(s["file"]) or "draft"
+    json.dump({"stories": stories, "highlights": HIGHLIGHTS}, open(prev_st, "w"), indent=2, ensure_ascii=False)
+    json.dump({"raw": RAW, "profile": PROFILE, "posts": posts, "stories": stories, "highlights": HIGHLIGHTS},
               open(os.path.join(ROOT, "mock", "data.json"), "w"), indent=2, ensure_ascii=False)
-    print("ok", len(PROFILE["bio"]), "bio chars;", len(PROFILE["name"]), "name chars")
+    print("ok · start", START, "· bios", {k: len(v) for k, v in BIOS.items()}, "· name", len(PROFILE["name"]))
 
 if __name__ == "__main__":
     main()

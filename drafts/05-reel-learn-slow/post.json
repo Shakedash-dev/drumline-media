@@ -3,9 +3,9 @@
   "pin": null,
   "video": "drafts/05-reel-learn-slow/reel.mp4",
   "cover": "drafts/05-reel-learn-slow/cover.jpg",
-  "planned": "2026-12-10T18:30:00Z",
-  "why": "A practice tip people can use with or without the app. The jump from 70 to 112 BPM is a payoff that makes people watch again and save.",
-  "caption": "Learn it at 70. Play it at 112. 🐢➡️🐆\n\nThe fastest way to nail a break: play it slow until it's boring, then bring it up to tempo.\n\nIn Drumline the tempo slider goes from 60 to 200 BPM, or you can tap the beat with the hand button. Same break, your speed.\n\nSave this for the break you keep missing 🔖\nAndroid & iOS · link in bio\n\n🇧🇷 Aprende devagar, toca no andamento. No Drumline o andamento vai de 60 a 200 BPM.",
+  "planned": "2026-12-07T18:30:00Z",
+  "why": "Practice tip with a real payoff: a hard 5-bar break (rolls, sextuplets) at 85 BPM, then the same break at 125. Useful even without the app, so it gets saved.",
+  "caption": "Learn it at 85. Play it at 125. 🐢➡️🐆\n\nThe fastest way to nail a hard break: play it slow until it's boring, then bring it up to tempo. This one has rolls and sextuplets.\n\nIn Drumline you pick the BPM, or tap it in. Same break, your speed.\n\nSave this for the break you keep missing 🔖\nLink in bio\n\n🇧🇷 Aprende devagar, toca no andamento. No Drumline você escolhe o BPM, ou marca no toque.",
   "hashtags": [
     "#batucada",
     "#samba",
@@ -13,7 +13,7 @@
     "#drumpractice",
     "#sambareggae"
   ],
-  "alt_text": "The same batucada break plays first at 70 BPM, then at 112 BPM, on an animated step grid with a tempo slider moving from 70 to 112.",
+  "alt_text": "A complex break with rolls and sextuplets plays on an animated step grid at 85 BPM, then again at 125 BPM, with a tempo slider and a TAP button.",
   "first_comment": null,
   "cover_note": "Custom cover (cover.jpg).",
   "status": "draft",
@@ -21,5 +21,5 @@
     "video": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/05-reel-learn-slow/reel.mp4",
     "cover": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/05-reel-learn-slow/cover.jpg"
   },
-  "full_caption": "Learn it at 70. Play it at 112. 🐢➡️🐆\n\nThe fastest way to nail a break: play it slow until it's boring, then bring it up to tempo.\n\nIn Drumline the tempo slider goes from 60 to 200 BPM, or you can tap the beat with the hand button. Same break, your speed.\n\nSave this for the break you keep missing 🔖\nAndroid & iOS · link in bio\n\n🇧🇷 Aprende devagar, toca no andamento. No Drumline o andamento vai de 60 a 200 BPM.\n\n#batucada #samba #percussion #drumpractice #sambareggae"
+  "full_caption": "Learn it at 85. Play it at 125. 🐢➡️🐆\n\nThe fastest way to nail a hard break: play it slow until it's boring, then bring it up to tempo. This one has rolls and sextuplets.\n\nIn Drumline you pick the BPM, or tap it in. Same break, your speed.\n\nSave this for the break you keep missing 🔖\nLink in bio\n\n🇧🇷 Aprende devagar, toca no andamento. No Drumline você escolhe o BPM, ou marca no toque.\n\n#batucada #samba #percussion #drumpractice #sambareggae"
 }

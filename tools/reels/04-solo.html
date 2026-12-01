@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"><style>#gridHost{--labW:340px}</style></head>
+<body><div id="stage" class="stage grain">
+<div id="gridHost"></div>
+<div class="status"><span id="sect" class="chip line">Groove</span><span id="bpm" class="muted" style="font-weight:700"></span></div>
+<div id="tap" style="position:absolute;width:120px;height:120px;border-radius:50%;border:6px solid var(--goldL);display:none"></div>
+</div>
+<script>
+// Base Rhythm @104: full band [0,2B] · Caixa solo [2B,4B] · full band [4B,5B] · end card [5B,6B]
+const B=60/104*4;
+window.REEL={showSolo:true,solos:[{inst:'snare',from:2*B,to:4*B}],cues:[
+ {from:0,to:2*B,in:0.001,cls:'top',html:'<div class="h1">Can\'t hear<br><span class="gold">your part?</span></div>'},
+ {from:0.5,to:2*B,cls:'sub body',html:'Full band: every drum at once.'},
+ {from:2*B,to:4*B,cls:'top',html:'<div class="h1">Solo it.</div>'},
+ {from:2*B,to:4*B,cls:'sub body',html:'Caixa only. Hear exactly what you play.'},
+ {from:4*B,to:5*B,cls:'top',html:'<div class="h1">Now play it<br><span class="gold">with the band.</span></div>'},
+ {from:5*B,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Solo. Learn.<br>Play.</div><div class="body">Solo any drum to hear its part alone,<br>then bring the band back in.</div><span class="chip gold">Drumline · link in bio</span>'}
+],
+onFrame(t){ // tap ripple on Caixa's S button when solo goes on and off
+  const tap=document.getElementById('tap');let shown=false;
+  for(const t0 of [2*B-0.25,4*B-0.25]){const k=(t-t0)/0.6;if(k>=0&&k<1){const so=document.querySelectorAll('.lab')[1].querySelectorAll('.ms')[1].getBoundingClientRect();
+    tap.style.display='';tap.style.left=(so.left+so.width/2-60)+'px';tap.style.top=(so.top+so.height/2-60)+'px';tap.style.opacity=1-k;tap.style.transform=`scale(${0.4+0.9*k})`;shown=true}}
+  if(!shown)tap.style.display='none';
+}};
+</script><script src="../templates/reel.js"></script></body></html>

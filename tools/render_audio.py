@@ -35,6 +35,9 @@ INST = {
  "timbao": {"default": ("audio/new_samples/Timbao1.wav", 1.0), "slap": ("audio/new_samples/TimbaoSlap1.wav", 1.0), "ghost": ("audio/new_samples/Timbao1.wav", .25), "ghost_slap": ("audio/new_samples/TimbaoSlap1.wav", .25)},
  "whistle": {"default": ("audio/samples/Whistle.wav", 1.0)},
 }
+# Marketing mix (owner feedback: repinique too loud). Multiplies the app's own gains.
+DEFAULT_MIX = {"repiki": 0.55, "snare": 1.15, "fundu": 1.25, "dobrada1": 1.0}
+DEFAULT_CALLING_GAIN = 1.6
 _cache = {}
 
 def load(path):
@@ -100,7 +103,7 @@ def render(spec):
             if s.get("calling") and b.get("callingAudioPath"):
                 h, d = pattern_hits(base, t, beat, "calling", mute)
                 markers.append(dict(type="calling", t=t, dur=d, name=b["name"], bd=beat)); hits += h
-                extra.append((t, b["callingAudioPath"], s.get("callingGain", 1.0))); t += d
+                extra.append((t, b["callingAudioPath"], s.get("callingGain", DEFAULT_CALLING_GAIN))); t += d
             if s.get("countin", b["breakType"] == "regular"):
                 h, d = pattern_hits(base, t, beat, "countin", mute)
                 markers.append(dict(type="countin", t=t, dur=d, name=b["name"], bd=beat)); hits += h
@@ -116,7 +119,7 @@ def render(spec):
     out = np.zeros((int(total * SR) + SR, 2), np.float32)
     for hgt in hits:
         path, gain = INST[hgt["inst"]].get(hgt["art"], INST[hgt["inst"]]["default"])
-        x = load(path); g = gain * vols.get(hgt["inst"], 1.0) * hgt["vel"] * spec.get("instGain", {}).get(hgt["inst"], 1.0)
+        x = load(path); g = gain * vols.get(hgt["inst"], 1.0) * hgt["vel"] * {**DEFAULT_MIX, **spec.get("instGain", {})}.get(hgt["inst"], 1.0)
         i = max(0, int(round(hgt["t"] * SR)))
         n = min(len(x), len(out) - i)
         out[i:i + n] += x[:n] * g
@@ -124,6 +127,8 @@ def render(spec):
         x = load(path); i = int(ct * SR); n = min(len(x), len(out) - i); out[i:i + n] += x[:n] * g
     out = out[: int(total * SR)]
     # gentle soft-clip + normalise to -1 dBFS
+    if spec.get("raw"):
+        return out, None
     out = np.tanh(out * 0.9)
     out *= (10 ** (-1 / 20)) / max(1e-9, np.abs(out).max())
     fade = int(spec.get("fadeOut", 0.6) * SR)

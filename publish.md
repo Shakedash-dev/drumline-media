@@ -13,6 +13,7 @@ python3 tools/publish.py check
 This confirms every raw URL serves `image/jpeg` or `video/mp4`, shows the account, and shows the 24-hour quota (100 posts).
 
 ## 2. Publish at the planned time (UTC, in each post.json)
+If the start day moves, run `python3 tools/posts.py --start YYYY-MM-DD`; every planned date shifts and approvals are kept.
 The API can't schedule, so run each command at the time in `planned`, or put it in cron.
 ```bash
 python3 tools/publish.py plan 01-reel-pocket-bateria                    # dry run: shows each request
@@ -43,6 +44,7 @@ This sends `POST /{ig-user}/media` with `media_type=STORIES` and `image_url=…`
 - **Highlights**: add each story to its highlight (Start, Practice, Bands, Get it) and set the covers from `profile/highlight-covers/`.
 - **Share each Reel to your Story** within 10 minutes of posting.
 - Reply to comments for the first hour.
+- `publish.py` prints a reminder to do the pinning, stickers and Highlights as soon as 3 posts are live.
 
 ## Notes
 - **MP4 content type:** raw.githubusercontent.com serves `.mp4` as `application/octet-stream`. JPEGs were already tested and work. If a Reel container ends in `ERROR` because of the media type, upload the file directly with Instagram's resumable upload instead of a URL: create the container with `upload_type=resumable`, `POST` the bytes to the `uri` it returns (on `rupload.facebook.com`, with an `offset: 0` header and a `file_size` header), then poll and publish as above.

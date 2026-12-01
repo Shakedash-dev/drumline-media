@@ -3,9 +3,9 @@
   "pin": 3,
   "video": "drafts/03-reel-random-breaks/reel.mp4",
   "cover": "drafts/03-reel-random-breaks/cover.jpg",
-  "planned": "2026-12-06T18:30:00Z",
-  "why": "A challenge Reel ('did you catch both?') that viewers rewatch and answer in the comments, which is what pushes it to new people. It shows Shuffle mode with a real recorded call.",
-  "caption": "Random breaks: did you catch both? 👀🥁\n\nThis is Drumline's Shuffle mode. Breaks fire in random order with random gaps, so you train your reaction to the call, not your memory of the arrangement.\n\nSet the breaks, set how many bars between them, press Start, and play along.\n\nComment 2/2 if you caught both 👇\nAndroid & iOS · link in bio\n\n🇧🇷 Breques aleatórios: você pegou os dois? O modo Shuffle dispara os breques em ordem aleatória, como no ensaio de verdade.",
+  "planned": "2026-12-03T18:30:00Z",
+  "why": "Challenge Reel: a 'Next break: ?' card, then the recorded call reveals which break is coming. Viewers rewatch to catch it, and the comments push it to new people. Shows Shuffle mode with real calls.",
+  "caption": "Random breaks: did you catch both? 👀🥁\n\nThis is Drumline's Shuffle mode. The app picks the next break and when it comes. You hear the call, the whistle counts you in, and you hit it.\n\nSet the breaks, set how many bars between them, press Start, and play along.\n\nComment 2/2 if you caught both 👇\nLink in bio\n\n🇧🇷 Breques aleatórios: você pegou os dois? O modo Shuffle escolhe o próximo breque. Você escuta a chamada e entra.",
   "hashtags": [
     "#batucada",
     "#sambareggae",
@@ -13,7 +13,7 @@
     "#bateria",
     "#drumpractice"
   ],
-  "alt_text": "Batucada groove plays on an animated step grid while a row of break names shuffles; a voice call and whistle count-in trigger the 'Explosion' break, then 'Break Four'.",
+  "alt_text": "A groove plays on an animated step grid under a 'Next break: ?' card. A voice call reveals 'Break 5', the whistle counts in and the band plays it; then the same happens with 'Break 3'.",
   "first_comment": null,
   "cover_note": "Custom cover (cover.jpg).",
   "status": "draft",
@@ -21,5 +21,5 @@
     "video": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/03-reel-random-breaks/reel.mp4",
     "cover": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/03-reel-random-breaks/cover.jpg"
   },
-  "full_caption": "Random breaks: did you catch both? 👀🥁\n\nThis is Drumline's Shuffle mode. Breaks fire in random order with random gaps, so you train your reaction to the call, not your memory of the arrangement.\n\nSet the breaks, set how many bars between them, press Start, and play along.\n\nComment 2/2 if you caught both 👇\nAndroid & iOS · link in bio\n\n🇧🇷 Breques aleatórios: você pegou os dois? O modo Shuffle dispara os breques em ordem aleatória, como no ensaio de verdade.\n\n#batucada #sambareggae #percussionist #bateria #drumpractice"
+  "full_caption": "Random breaks: did you catch both? 👀🥁\n\nThis is Drumline's Shuffle mode. The app picks the next break and when it comes. You hear the call, the whistle counts you in, and you hit it.\n\nSet the breaks, set how many bars between them, press Start, and play along.\n\nComment 2/2 if you caught both 👇\nLink in bio\n\n🇧🇷 Breques aleatórios: você pegou os dois? O modo Shuffle escolhe o próximo breque. Você escuta a chamada e entra.\n\n#batucada #sambareggae #percussionist #bateria #drumpractice"
 }

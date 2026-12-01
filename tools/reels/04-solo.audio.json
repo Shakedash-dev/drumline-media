@@ -1,0 +1,1 @@
+{"rhythm": "/home/user/Drumline/assets/rhythms/Base Rhythm.drumline", "tempo": 104, "sections": [{"type": "groove", "bars": 2}, {"type": "groove", "bars": 2, "mute": ["repiki", "dobrada1", "fundu"]}, {"type": "groove", "bars": 2}], "tail": 0.6, "fadeOut": 1.0}

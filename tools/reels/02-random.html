@@ -2,28 +2,27 @@
 <link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
 <body><div id="stage" class="stage grain">
 <div id="gridHost"></div>
-<div class="panel" id="panel"></div>
+<div class="nextcard" id="card"><div class="lbl" id="lbl">Next<br>break</div><div class="val" id="val">?</div><div class="st" id="st"></div></div>
 <div id="countin" style="display:none"></div>
 </div>
 <script>
-const B=60/120*4;
-const BRK=['opening','funky','break four','explosion','chicken','fadida','break one','closing'];
+// merengue @115: groove · [call · count-in · Break 5] · groove · [call · count-in · Break 3 (2 bars)] · groove(end card)
+const B=60/115*4;
 window.REEL={cues:[
- {from:0,to:1*B,in:0.001,cls:'top',html:'<div class="h1">Random breaks.<br><span class="gold">Ready?</span></div>'},
- {from:1*B,to:4*B,cls:'top',html:'<div class="h1">Listen for<br><span class="gold">the call…</span></div>'},
- {from:4*B,to:5*B,cls:'top',html:'<div class="h1">Back in<br><span class="gold">the groove.</span></div>'},
- {from:5*B,to:8*B,cls:'top',html:'<div class="h1">Again.<br><span class="gold">No warning.</span></div>'},
- {from:8*B,to:8.9*B,cls:'top',html:'<div class="h1">Did you<br><span class="gold">catch both?</span></div>'},
- {from:8.9*B,in:0.35,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Shuffle mode</div><div class="body">Random breaks, random gaps.<br>Train your reaction, not your memory.</div><span class="chip gold">Drumline · link in bio</span>'}
+ {from:0,to:B,in:0.001,cls:'top',html:'<div class="h1">Random<br><span class="gold">breaks.</span></div>'},
+ {from:B,to:3*B,cls:'top',html:'<div class="h1">Listen for<br><span class="gold">the call…</span></div>'},
+ {from:3*B,to:4*B,cls:'top',pop:true,dy:0,in:0.08,html:'<div class="h1">Hit<br><span class="gold">it!</span></div>'},
+ {from:4*B,to:5*B,cls:'top',html:'<div class="h1">Which one<br><span class="gold">comes next?</span></div>'},
+ {from:5*B,to:7*B,cls:'top',html:'<div class="h1">Listen…</div>'},
+ {from:7*B,to:9*B,cls:'top',pop:true,dy:0,in:0.08,html:'<div class="h1">Hit<br><span class="gold">it!</span></div>'},
+ {from:9*B,in:0.35,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Shuffle mode</div><div class="body">Random breaks, random gaps.<br>React to the call, not the arrangement.</div><span class="chip gold">Drumline · link in bio</span>'}
 ],
 onFrame(t,m){
-  const p=document.getElementById('panel');
-  if(!p.children.length){BRK.forEach(n=>{const c=document.createElement('span');c.className='chip sel';c.textContent=n;p.appendChild(c)})}
-  let hot=-1;
-  const target={'break explosion':3,'break four':2}[m.name];
-  if(m.type==='groove'){ // shuffle flicker while waiting
-    hot=Math.floor(t*9)%BRK.length;
-  } else hot=target;
-  [...p.children].forEach((c,i)=>c.classList.toggle('hot',i===hot));
+  const card=document.getElementById('card'),val=document.getElementById('val'),st=document.getElementById('st'),lbl=document.getElementById('lbl');
+  let cls='nextcard',v='?',s='Shuffle',l='Next<br>break';
+  if(m.type==='calling'){cls+=' ready';v=m.name;s='calling…'}
+  else if(m.type==='countin'){cls+=' ready';v=m.name;s='count-in'}
+  else if(m.type==='break'){cls+=' live';v=m.name;s='playing';l='Now'}
+  card.className=cls;val.textContent=v;st.textContent=s;lbl.innerHTML=l;
 }};
 </script><script src="../templates/reel.js"></script></body></html>

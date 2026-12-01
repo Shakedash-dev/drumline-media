@@ -1,8 +1,9 @@
 # @drumline.app: launch strategy (first month)
 
 ## Positioning
-**"Your whole bateria, in your pocket."** Drumline is the practice app for batucada, samba and samba-reggae bands: the leader writes the groove and breaks, and every member practises them on their phone, offline.
-*Why:* that one sentence explains the app to a percussionist in about 3 seconds, and no other app owns it.
+**"Write it. Share it. Play it."** Drumline is the app batucada, samba and samba-reggae bands use to write their rhythms and breaks, share them with the band, and practice them on their phones.
+*Why:* Drumline is more than a practice tool. The leader writes, the band gets the file, and everyone plays. Three verbs cover all of it, and they still read in 1 second on a Reel's end card.
+Supporting line for Reels: *"Your whole bateria, in your pocket."*
 
 **Audience (in priority order):**
 1. Band members (caixa, repinique, surdo/fundu players) in blocos, baterias and community samba bands.
@@ -15,9 +16,9 @@ Markets: Brazil, the UK, DE, NL, FR, ES, PT, and Israel.
 | Pillar | What | Format | Why |
 |---|---|---|---|
 | **1. Hear it** | The app playing real grooves and breaks with real drum audio | Reels | Sound-on demos are what stop a percussionist's thumb. |
-| **2. Practise better** | Tips that work even without the app (slow then fast, react to calls, play over a muted part) | Reels and carousels | Useful content gets saved and sent, and those signals drive reach. |
-| **3. Bateria culture** | Bahia vs Rio names, instrument roles, break vocabulary | Carousels | Starts friendly debates in the comments and gets shared between band members. |
-| **4. For bands** | Sharing a rhythm on WhatsApp, updating it, recorded calls | Carousels and Stories | Convinces the leader, who brings the whole band. |
+| **2. Practice better** | Tips that work even without the app (slow then fast, react to calls, solo your part) | Reels and carousels | Useful content gets saved and sent, and those signals drive reach. |
+| **3. Bateria culture** | Drum names across blocos, instrument roles, break vocabulary | Carousels | Starts friendly debates in the comments and gets shared between band members. |
+| **4. For bands** | Sharing a rhythm with the band, updating it, recorded calls | Carousels and Stories | Convinces the leader, who brings the whole band. |
 
 ## Format mix
 - **Reels: about 60%.** They are the only format Instagram actively shows to people who don't follow you, and with 0 followers that's all of our reach.
@@ -26,38 +27,39 @@ Markets: Brazil, the UK, DE, NL, FR, ES, PT, and Israel.
 - **Stories: 3–5 a week.** They only reach existing followers, so they are for keeping people, not finding them. We use them to fill the Highlights, which act as the profile's FAQ.
 
 ## Schedule
-**Cadence:** 3 grid posts a week (2 Reels and 1 carousel) plus Stories. *Why:* consistency matters more than volume for a new account, and 3 a week is something you can keep up.
+**Cadence:** a grid post every ~2 days for the first 9 days (6 posts), then 3 a week. *Why:* the account starts empty, so a fuller grid early on converts profile visitors. After that, consistency matters more than volume.
 
 **Times:** **18:30 UTC** by default (19:30 CET, 20:30 Israel, 15:30 Brasília). Brazil-first posts go at **22:00 UTC** (19:00 Brasília). *Why:* 18:30 UTC hits the evening in Europe and Israel, and Brazil after work. Brazil's own prime time needs its own slot.
 
-**First batch** (planned dates are in each `post.json`):
-| # | When (UTC) | Post | Pin |
+**First batch.** Day 0 is the day you approve; `python3 tools/posts.py --start YYYY-MM-DD` shifts everything.
+| Day | UTC | Post | Pin |
 |---|---|---|---|
-| 01 | Thu 3 Dec 18:30 | Reel: *Your whole bateria, in your pocket* (hero) | 📌 1 |
-| 02 | Thu 3 Dec 18:45 | Carousel: *How Drumline works* | 📌 2 |
-| S | Thu 3 Dec 19:00 | Stories: Start ×3 + Get it | |
-| S | Sat 5 Dec 11:00 | Stories: Practice ×3 | |
-| 03 | Sun 6 Dec 18:30 | Reel: *Random breaks: did you catch both?* | 📌 3 |
-| 04 | Tue 8 Dec 22:00 | Carousel: *Fundu or Surdo 1?* (Brazil slot) | |
-| S | Wed 9 Dec 18:30 | Stories: Bands ×2 | |
-| 05 | Thu 10 Dec 18:30 | Reel: *Learn it at 70, play it at 112* | |
-| 06 | Sun 13 Dec 18:30 | Reel: *Caixa players: mute your part* | |
+| 0 | 18:30 | 01 Reel: *Your whole bateria, in your pocket* (hero) | 📌 1 |
+| 0 | 18:45 | 02 Carousel: *How Drumline works* | 📌 2 |
+| 0 | 19:00 | Stories: Start ×3 + Get it | |
+| 1 | 18:30 | Stories: Practice ×3 | |
+| 2 | 18:30 | 03 Reel: *Random breaks: did you catch both?* | 📌 3 |
+| 3 | 18:30 | Stories: Bands ×2 | |
+| 4 | 22:00 | 04 Carousel: *Fundu or Surdo 1?* (Brazil slot) | |
+| 6 | 18:30 | 05 Reel: *Learn it at 85, play it at 125* | |
+| 8 | 18:30 | 06 Reel: *Can't hear your part? Solo it* | |
 
-Posts 01 and 02 go out together on day 1 so that the first profile visitors see a grid that explains the app, not a single lonely post.
+Posts 01 and 02 go out together on day 0 so that the first profile visitors see a grid that explains the app, not a single lonely post.
+**Next app release:** the next batch is planned around it. This batch builds the audience before it lands.
 
 ## Language
 **English first, followed by a short Portuguese (pt-BR) paragraph in every caption. On-screen text in English only.**
-*Why:* English covers Europe and Israel. The Portuguese reaches Brazil and Portugal and is indexed by Instagram search. Keeping it short means it doesn't push the English hook below "…more". We can test a Portuguese-only Reel once Brazil shows up in the audience stats.
+*Why:* English covers Europe and Israel. The Portuguese reaches Brazil and Portugal and is indexed by Instagram search. Keeping it short means it doesn't push the English hook below "…more".
 
 ## Hashtags and keywords
 - **5 hashtags maximum per post** (Instagram is rolling out a 5-hashtag cap). All go in the caption, none in a comment.
-- **Keywords matter more than hashtags now.** Instagram search reads the profile Name field, the bio and the first line of each caption. So every caption opens with plain words: *batucada, samba-reggae, bateria, caixa, surdo, breaks*.
+- **Keywords matter more than hashtags now.** Instagram search reads the Name field ("Drumline · Batucada"), the bio and the first line of each caption. So every caption opens with plain words: *batucada, samba-reggae, bateria, caixa, surdo, breaks*.
 - **Sets:**
   - Core: `#batucada #sambareggae #percussion #bateria #samba`
   - Practice: `#drumpractice #percussionist`
-  - Brazil and culture: `#surdo #escoladesamba #percussao`
+  - Brazil and culture: `#surdo #bloco #percussao`
   - Instrument call-outs: `#caixa #repinique`
-- **Never use `#drumline`.** That hashtag belongs to US marching-band content, which is the wrong audience for us.
+- **Skip `#drumline` for now.** That hashtag is mostly US marching-band content and pulls the wrong audience for batucada posts.
 
 ## What success looks like after 4 weeks
 | Metric | Target | Why it matters |
@@ -79,4 +81,3 @@ Check Insights weekly. For each new Reel, compare it with the best one so far, t
 - If a post flops, archive it instead of deleting it. Archiving is reversible, and one weak post doesn't hurt the account.
 - The API can't add link stickers, music or collabs. Do those in the Instagram app, in the 2 minutes after a post goes out.
 - One real clip of a band rehearsing (see `SHOT-LIST.md`) will beat every animation here. Real people win on Instagram.
-- Keep pricing, Pro and subscriptions out of every caption and comment reply until the announcement.

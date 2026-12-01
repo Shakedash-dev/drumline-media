@@ -102,6 +102,7 @@ video{width:100%;aspect-ratio:9/16;max-height:78svh;display:block;background:#00
 .sv .tapl,.sv .tapr{position:absolute;top:70px;bottom:90px;width:40%}.sv .tapl{left:0}.sv .tapr{right:0}
 .sv .meta{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.65);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px}
 .rev.mini{margin:6px 0 4px;padding:10px}.rev.mini h3{display:none}.rev.mini textarea{min-height:40px}
+.chg{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px}
 .note{font-size:12px;color:var(--sub);padding:12px 16px}
 </style>
 
@@ -115,6 +116,17 @@ video{width:100%;aspect-ratio:9/16;max-height:78svh;display:block;background:#00
   <div class="tabs" role="tablist"><button id="tp" role="tab" aria-selected="true" aria-label="Posts"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button id="tr" role="tab" aria-selected="false" aria-label="Reels"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v6l5-3z" fill="currentColor"/></svg></button></div>
   <div class="bar"><span id="sum">Loading drafts…</span><label><input type="checkbox" id="ovl" checked> Review labels</label></div>
   <div class="grid" id="grid"></div>
+  <div class="sec"><h2>Round 2: what changed after your notes</h2><ul class="chg">
+    <li>Sound rebalanced in every Reel: repinique −5 dB, caixa +1 dB, fundu +2 dB, recorded calls +4 dB.</li>
+    <li>01 Reel now uses the “chicken” break (rolls + triplets) instead of break four; new end line “Write it. Share it. Play it.”</li>
+    <li>02 Carousel: no playhead marker on the cover, a real group-chat look with no app named, Solo + “adjust the tempo” on slide 5, new slogan on slide 7.</li>
+    <li>03 Reel redone with merengue breaks and one clear “Next break: ?” card that the call reveals.</li>
+    <li>04 Carousel cut to 4 slides: only the naming map (no rhythm-role claims), “bloco” instead of section leader, and a comment ask for your bloco and city.</li>
+    <li>05 Reel uses merengue “Break 2” (rolls + sextuplets) at 85, then 125 BPM.</li>
+    <li>06 Reel is now about Solo, not Mute.</li>
+    <li>Stories: Shuffle simplified, the share story filled with a chat, and the update story copies the real import screen. No app names, no “offline” focus.</li>
+    <li>Profile: name “Drumline · Batucada”, new bio options, the working App Store link. The schedule starts today.</li>
+  </ul></div>
   <div class="sec"><h2>Review list</h2><p class="s">Tap a post to see it as Instagram shows it, then approve or reject it under the post. Decisions are saved with this page so Claude can read them.</p><div class="rl" id="rl"></div></div>
   <div class="sec"><h2>Bio: pick one</h2><p class="s">The profile above previews the option you select.</p><div class="bios" id="bios"></div></div>
   <div class="sec"><h2>Stories (seed the Highlights)</h2><p class="s">Tap a highlight above to play it. Planned times are UTC.</p><div class="rl" id="sl"></div></div>
@@ -128,7 +140,7 @@ video{width:100%;aspect-ratio:9/16;max-height:78svh;display:block;background:#00
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D=null,BASE='',reviews={},db=null,me=null,tab='posts';
-const BIOS={A:null,B:"Batucada & samba-reggae practice app 🥁🇧🇷\nGroove, breques & count-in in your pocket\nWorks offline · Android & iOS ⬇️",C:"Write your bateria's rhythms once. Your whole band practises them 🥁\nBatucada · samba · samba-reggae\nAndroid & iOS ⬇️"};
+let BIOS={};
 const fmt=iso=>{const d=new Date(iso);return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC'};
 const short=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 const src=p=>BASE+p;
@@ -148,7 +160,7 @@ function renderProfile(){
   const choice=(reviews._bio&&reviews._bio.choice)||'A';const bio=BIOS[choice]||P.bio;
   $('#bio').innerHTML=`<div class="nm">${esc(P.name)}</div><div class="cat">${esc(P.category)}</div><div>${esc(bio)}</div><a href="${esc(P.links[0].url)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>play.google.com/store/apps/details?id=dev.drumline.drumline and 1 more</a>`;
   $('#hls').innerHTML=D.highlights.map((h,i)=>`<button class="hl" data-h="${i}"><span><img src="${esc(src(h.cover))}" alt=""></span>${esc(h.name)}</button>`).join('');
-  $('#bios').innerHTML=['A','B','C'].map(k=>`<label><input type="radio" name="bio" value="${k}" ${k===choice?'checked':''}><span><b>${k}${k==='A'?' (recommended)':''}</b> · ${(BIOS[k]||P.bio).length} chars\n${esc(BIOS[k]||P.bio)}</span></label>`).join('');
+  $('#bios').innerHTML=['A','B','C'].map(k=>`<label><input type="radio" name="bio" value="${k}" ${k===choice?'checked':''}><span><b>${k}${k===D.profile.bio_recommended?' (recommended)':''}</b> · ${(BIOS[k]||P.bio).length} chars\n${esc(BIOS[k]||P.bio)}</span></label>`).join('');
 }
 function renderGrid(){
   const ov=$('#ovl').checked;const list=tab==='posts'?order():order().filter(p=>p.type==='REELS');
@@ -223,7 +235,7 @@ $('#tr').onclick=()=>{tab='reels';$('#tr').setAttribute('aria-selected','true');
 
 (async()=>{
   try{reviews=JSON.parse(localStorage.getItem('dl-reviews')||'{}')}catch(e){reviews={}}
-  D=await (await fetch('data.json')).json();
+  D=await (await fetch('data.json')).json();BIOS=D.profile.bios||{A:D.profile.bio};
   await pickBase();renderProfile();renderGrid();
   try{
     const c=window.claude;if(!c||!c.use)return;

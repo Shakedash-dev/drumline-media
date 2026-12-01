@@ -10,9 +10,9 @@
     "drafts/02-carousel-what-is-drumline/slide-06.jpg",
     "drafts/02-carousel-what-is-drumline/slide-07.jpg"
   ],
-  "planned": "2026-12-03T18:45:00Z",
+  "planned": "2026-12-01T18:45:00Z",
   "why": "Explainer carousel built to be saved and sent. Posted 15 min after the hero Reel, so anyone who taps through to the profile understands the app in one swipe.",
-  "caption": "Save this for your next rehearsal 🔖 How Drumline works for a batucada band, in 5 steps:\n\n1️⃣ The leader writes the groove + breaks in a step grid (rolls, flams, ghost notes, triplets)\n2️⃣ Send the rhythm on WhatsApp as one .drumline file, with recorded calls included\n3️⃣ Everyone loops the groove and fires breaks with the whistle count-in\n4️⃣ Mute your drum, solo a part, set any tempo from 60 to 200 BPM\n5️⃣ Shuffle mode fires breaks at random so you react like on the street\n\nWorks offline. Android & iOS, link in bio.\nSend this to your mestre 👀\n\n🇧🇷 Como o Drumline funciona: o mestre escreve o groove e os breques, manda pelo WhatsApp, e a bateria toda ensaia no celular, mesmo sem internet.",
+  "caption": "Save this for your next rehearsal 🔖 How Drumline works for a batucada band, in 5 steps:\n\n1️⃣ The leader writes the groove + breaks in a step grid (rolls, flams, ghost notes, triplets)\n2️⃣ Share the rhythm with the band as one .drumline file, recorded calls included\n3️⃣ Everyone loops the groove and fires breaks with the whistle count-in\n4️⃣ Solo your drum to hear only your part, and adjust the tempo\n5️⃣ Shuffle fires breaks at random, so you react like on the street\n\nWrite it. Share it. Play it. Link in bio.\nSend this to your mestre 👀\n\n🇧🇷 Como o Drumline funciona: o mestre escreve o groove e os breques, compartilha com a bateria, e todo mundo ensaia no celular.",
   "hashtags": [
     "#batucada",
     "#sambareggae",
@@ -23,11 +23,11 @@
   "alt_text": [
     "Cover: 'Your band's rhythms. On every phone.' above a step grid of a batucada groove.",
     "Step 1: the leader writes the groove and breaks in a step grid for every drum.",
-    "Step 2: a WhatsApp message with a 'Samba Reggae.drumline' file and a reply 'Got it. Practising tonight'.",
+    "Step 2: a band group chat where Ana shares 'Samba Reggae.drumline' and members reply.",
     "Step 3: break buttons (Opening, Break One, Funky, Chicken, Fadida, Closing) with Break One highlighted.",
-    "Step 4: mixer with volume sliders and Mute/Solo buttons; Caixa is muted.",
+    "Step 4: mixer with Caixa on Solo; the other drums are dimmed.",
     "Step 5: Shuffle playlist with bars between breaks set to a 2 to 6 range.",
-    "Drumline logo: works offline, Android and iOS, link in bio."
+    "Drumline logo: Write it. Share it. Play it. Practice anywhere, anytime."
   ],
   "first_comment": null,
   "status": "draft",
@@ -42,5 +42,5 @@
       "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/02-carousel-what-is-drumline/slide-07.jpg"
     ]
   },
-  "full_caption": "Save this for your next rehearsal 🔖 How Drumline works for a batucada band, in 5 steps:\n\n1️⃣ The leader writes the groove + breaks in a step grid (rolls, flams, ghost notes, triplets)\n2️⃣ Send the rhythm on WhatsApp as one .drumline file, with recorded calls included\n3️⃣ Everyone loops the groove and fires breaks with the whistle count-in\n4️⃣ Mute your drum, solo a part, set any tempo from 60 to 200 BPM\n5️⃣ Shuffle mode fires breaks at random so you react like on the street\n\nWorks offline. Android & iOS, link in bio.\nSend this to your mestre 👀\n\n🇧🇷 Como o Drumline funciona: o mestre escreve o groove e os breques, manda pelo WhatsApp, e a bateria toda ensaia no celular, mesmo sem internet.\n\n#batucada #sambareggae #percussion #bateria #samba"
+  "full_caption": "Save this for your next rehearsal 🔖 How Drumline works for a batucada band, in 5 steps:\n\n1️⃣ The leader writes the groove + breaks in a step grid (rolls, flams, ghost notes, triplets)\n2️⃣ Share the rhythm with the band as one .drumline file, recorded calls included\n3️⃣ Everyone loops the groove and fires breaks with the whistle count-in\n4️⃣ Solo your drum to hear only your part, and adjust the tempo\n5️⃣ Shuffle fires breaks at random, so you react like on the street\n\nWrite it. Share it. Play it. Link in bio.\nSend this to your mestre 👀\n\n🇧🇷 Como o Drumline funciona: o mestre escreve o groove e os breques, compartilha com a bateria, e todo mundo ensaia no celular.\n\n#batucada #sambareggae #percussion #bateria #samba"
 }

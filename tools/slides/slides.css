@@ -35,3 +35,15 @@ body{background:#000}
 .drumrow{display:flex;justify-content:center;align-items:flex-end;gap:36px}
 .drumrow .d{display:flex;flex-direction:column;align-items:center;gap:16px;font-size:30px;font-weight:700}
 .drumrow .d.hl{color:var(--goldL)} .drumrow .d.lo{opacity:.35}
+.chat{background:#0b1d14;border:1px solid rgba(61,90,77,.6);border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.chathead{display:flex;align-items:center;gap:18px;padding:20px 26px;background:#12291d;border-bottom:1px solid rgba(61,90,77,.5)}
+.chathead .gav{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:34px}
+.chathead b{display:block;font-size:32px}.chathead span{font-size:24px;color:var(--gray)}
+.msgs{padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.msg.me{align-items:flex-end}
+.msg i{font-style:normal;font-size:24px;font-weight:700;color:var(--goldL);margin-left:8px}
+.msg s{text-decoration:none;font-size:20px;color:var(--gray);margin:0 8px}
+.msg .bubble{font-size:32px;font-weight:600;padding:18px 24px;max-width:780px}
+.msg .bubble.me{background:#2a4a38;margin-left:0}
+.fn{font-size:32px;font-weight:800}.fs{font-size:26px;margin-top:4px}

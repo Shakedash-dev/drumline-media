@@ -2,18 +2,22 @@
 <link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
 <body><div id="stage" class="stage grain">
 <div id="gridHost"></div>
-<div class="tempo"><div class="num"><span id="n">70</span><small>BPM</small></div><div class="bar"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div><div class="scale"><span>60</span><span>tempo</span><span>200</span></div></div>
+<div class="tempo" style="right:240px"><div class="num"><span id="n">85</span><small>BPM</small></div><div class="bar"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div></div>
+<div class="tapbtn" id="tap">TAP</div>
 </div>
 <script>
-const A=60/70*4*2, Bk=60/112*4*2;
+// merengue "Break 2" (5 bars: rolls + sextuplets) at 85, then at 125, then one groove bar under the end card
+const A=60/85*4*5, F=60/125*4*5;
 window.REEL={cues:[
- {from:0,to:A,in:0.001,cls:'top',html:'<div class="h1">Learn it<br><span class="gold">at 70.</span></div>'},
- {from:A,to:A+Bk,in:0.12,cls:'top',pop:true,dy:0,html:'<div class="h1">Play it<br><span class="gold">at 112.</span></div>'},
- {from:A+Bk,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Any tempo</div><div class="body">Slider from 60 to 200 BPM, or tap it in.<br>Same break, your speed.</div><span class="chip gold">Drumline · link in bio</span>'}
+ {from:0,to:A,in:0.001,cls:'top',html:'<div class="h1">Learn it<br><span class="gold">at 85.</span></div>'},
+ {from:0.8,to:A,cls:'sub body',html:'Rolls, sextuplets, every hit visible.',css:'top:1450px'},
+ {from:A,to:A+F,in:0.12,cls:'top',pop:true,dy:0,html:'<div class="h1">Play it<br><span class="gold">at 125.</span></div>'},
+ {from:A+F,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Your speed</div><div class="body">Pick the BPM, or tap it in.<br>Same break, your speed.</div><span class="chip gold">Drumline · link in bio</span>'}
 ],
 onFrame(t,m){
   const bpm=Math.round(60/m.bd);const k=(bpm-60)/140;
   document.getElementById('n').textContent=bpm;
   document.getElementById('fill').style.width=(k*100)+'%';document.getElementById('knob').style.left=(k*100)+'%';
+  const near=Math.abs(t-A)<0.5; document.getElementById('tap').className='tapbtn'+(near?' on':'');
 }};
 </script><script src="../templates/reel.js"></script></body></html>
