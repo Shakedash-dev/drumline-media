@@ -205,7 +205,10 @@ def main():
     for p in posts:
         d = {k: v for k, v in p.items() if k not in ("id",)}
         prev = os.path.join(ROOT, "drafts", p["id"], "post.json")
-        d["status"] = json.load(open(prev)).get("status", "draft") if os.path.exists(prev) else "draft"  # keep owner's approval
+        old = json.load(open(prev)) if os.path.exists(prev) else {}
+        d["status"] = old.get("status", "draft")  # keep owner's approval / published state
+        for k in ("media_id", "permalink"):
+            if k in old: d[k] = old[k]
         d["media_urls"] = {k: (RAW + v if isinstance(v, str) else [RAW + x for x in v])
                            for k, v in p.items() if k in ("video", "cover", "images")}
         d["full_caption"] = p["caption"] + "\n\n" + " ".join(p["hashtags"])
@@ -215,7 +218,10 @@ def main():
         json.dump(d, open(prev, "w"), indent=2, ensure_ascii=False)
     prev_st = os.path.join(ROOT, "drafts", "stories", "stories.json")
     old = {s["file"]: s.get("status") for s in json.load(open(prev_st))["stories"]} if os.path.exists(prev_st) else {}
-    for s in stories: s["status"] = old.get(s["file"]) or "draft"
+    olds = {s["file"]: s for s in json.load(open(prev_st))["stories"]} if os.path.exists(prev_st) else {}
+    for s in stories:
+        s["status"] = old.get(s["file"]) or "draft"
+        if "media_id" in olds.get(s["file"], {}): s["media_id"] = olds[s["file"]]["media_id"]
     json.dump({"stories": stories, "highlights": HIGHLIGHTS}, open(prev_st, "w"), indent=2, ensure_ascii=False)
     json.dump({"raw": RAW, "profile": PROFILE, "posts": posts, "stories": stories, "highlights": HIGHLIGHTS},
               open(os.path.join(ROOT, "mock", "data.json"), "w"), indent=2, ensure_ascii=False)
