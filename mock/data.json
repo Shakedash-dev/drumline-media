@@ -172,26 +172,33 @@
       "file": "drafts/stories/01-start-1-what.jpg",
       "highlight": "Start",
       "planned": "2026-12-01T19:00:00Z",
-      "status": "approved"
+      "status": "published"
     },
     {
       "file": "drafts/stories/02-start-2-how.jpg",
       "highlight": "Start",
       "planned": "2026-12-01T19:00:00Z",
-      "status": "approved"
+      "status": "published"
     },
     {
       "file": "drafts/stories/03-start-3-anywhere.jpg",
       "highlight": "Start",
       "planned": "2026-12-01T19:00:00Z",
-      "status": "approved"
+      "status": "published"
     },
     {
-      "file": "drafts/stories/09-getit-1-download.jpg",
+      "file": "drafts/stories/09-getit-1-android.jpg",
       "highlight": "Get it",
       "planned": "2026-12-01T19:05:00Z",
-      "note": "Add the Play Store link sticker in the Instagram app (the API can't add link stickers). Post it a second time with the App Store link sticker.",
-      "status": "approved"
+      "note": "Owner posts this from the app with the Play Store link sticker next to the icon (the API can't add link stickers).",
+      "status": "draft"
+    },
+    {
+      "file": "drafts/stories/10-getit-2-iphone.jpg",
+      "highlight": "Get it",
+      "planned": "2026-12-01T19:05:00Z",
+      "note": "Owner posts this from the app with the App Store link sticker next to the icon.",
+      "status": "draft"
     },
     {
       "file": "drafts/stories/04-practice-1-tempo.jpg",
