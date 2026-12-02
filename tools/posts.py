@@ -165,9 +165,9 @@ def build_stories():
  {"file": "drafts/stories/01-start-1-what.jpg", "highlight": "Start", "planned": when(0, "19:00")},
  {"file": "drafts/stories/02-start-2-how.jpg", "highlight": "Start", "planned": when(0, "19:00")},
  {"file": "drafts/stories/03-start-3-anywhere.jpg", "highlight": "Start", "planned": when(0, "19:00")},
- {"file": "drafts/stories/09-getit-1-android.jpg", "highlight": "Get it", "planned": when(0, "19:05"),
+ {"file": "drafts/stories/09-getit-1-android.jpg", "highlight": "Download", "planned": when(0, "19:05"),
   "note": "Owner posts this from the app with the Play Store link sticker next to the icon (the API can't add link stickers)."},
- {"file": "drafts/stories/10-getit-2-iphone.jpg", "highlight": "Get it", "planned": when(0, "19:05"),
+ {"file": "drafts/stories/10-getit-2-iphone.jpg", "highlight": "Download", "planned": when(0, "19:05"),
   "note": "Owner posts this from the app with the App Store link sticker next to the icon."},
  {"file": "drafts/stories/04-practice-1-tempo.jpg", "highlight": "Practice", "planned": when(1, "18:30")},
  {"file": "drafts/stories/05-practice-2-shuffle.jpg", "highlight": "Practice", "planned": when(1, "18:30")},
@@ -180,7 +180,7 @@ HIGHLIGHTS = [
  {"name": "Start", "cover": "profile/highlight-covers/1-start.jpg"},
  {"name": "Practice", "cover": "profile/highlight-covers/2-practice.jpg"},
  {"name": "Bands", "cover": "profile/highlight-covers/3-bands.jpg"},
- {"name": "Get it", "cover": "profile/highlight-covers/4-get-it.jpg"},
+ {"name": "Download", "cover": "profile/highlight-covers/4-get-it.jpg"},
 ]
 BIOS = {
  "A": "Practice app for batucada & samba bands 🥁🇧🇷\nWrite breaks, practice with playlists,\nshare with your band ⬇️",

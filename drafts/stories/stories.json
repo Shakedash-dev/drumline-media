@@ -23,14 +23,14 @@
     },
     {
       "file": "drafts/stories/09-getit-1-android.jpg",
-      "highlight": "Get it",
+      "highlight": "Download",
       "planned": "2026-12-01T19:05:00Z",
       "note": "Owner posts this from the app with the Play Store link sticker next to the icon (the API can't add link stickers).",
       "status": "draft"
     },
     {
       "file": "drafts/stories/10-getit-2-iphone.jpg",
-      "highlight": "Get it",
+      "highlight": "Download",
       "planned": "2026-12-01T19:05:00Z",
       "note": "Owner posts this from the app with the App Store link sticker next to the icon.",
       "status": "draft"
@@ -80,7 +80,7 @@
       "cover": "profile/highlight-covers/3-bands.jpg"
     },
     {
-      "name": "Get it",
+      "name": "Download",
       "cover": "profile/highlight-covers/4-get-it.jpg"
     }
   ]

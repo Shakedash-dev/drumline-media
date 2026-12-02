@@ -55,6 +55,6 @@ Covers are in `highlight-covers/`: gold icon on a green circle, all the same sty
 | **Start** | ▶ | 01 What is Drumline · 02 How it works · 03 Practice anywhere |
 | **Practice** | waveform bars | 04 Tempo 60–200 · 05 Random breaks · 06 Mute / solo |
 | **Bands** | two people | 07 Share with the band · 08 Update a rhythm (the real import screen) |
-| **Get it** | ⬇ | 09 Android & iOS (add the link sticker in the app; post twice, once per store) |
+| **Download** | ⬇ | 09 On Android (Play Store link sticker) · 10 On iPhone (App Store link sticker) |
 
-Order on the profile: Start · Practice · Bands · Get it. The Highlights appear once each story has been posted, and you add each story to its highlight from the story's ⋯ menu. Add your first Reels to *Start* too, by sharing them to your Story.
+Order on the profile: Start · Practice · Bands · Download. The Highlights appear once each story has been posted, and you add each story to its highlight from the story's ⋯ menu. Add your first Reels to *Start* too, by sharing them to your Story.
