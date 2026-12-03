@@ -13,12 +13,8 @@
     "bio_recommended": "A",
     "links": [
       {
-        "title": "Android · Google Play",
-        "url": "https://play.google.com/store/apps/details?id=dev.drumline.drumline"
-      },
-      {
-        "title": "iPhone · App Store",
-        "url": "https://apps.apple.com/us/app/drumline-batucada/id6807770152"
+        "title": "Get Drumline",
+        "url": "https://shakedash-dev.github.io/drumline-media/"
       }
     ],
     "picture": "profile/profile-picture-1080.jpg"
@@ -207,19 +203,22 @@
       "file": "drafts/stories/04-practice-1-tempo.jpg",
       "highlight": "Practice",
       "planned": "2026-12-02T18:30:00Z",
-      "status": "approved"
+      "status": "published",
+      "media_id": "18137727580825756"
     },
     {
       "file": "drafts/stories/05-practice-2-shuffle.jpg",
       "highlight": "Practice",
       "planned": "2026-12-02T18:30:00Z",
-      "status": "approved"
+      "status": "published",
+      "media_id": "18107007161638142"
     },
     {
       "file": "drafts/stories/06-practice-3-mixer.jpg",
       "highlight": "Practice",
       "planned": "2026-12-02T18:30:00Z",
-      "status": "approved"
+      "status": "published",
+      "media_id": "18066958187795833"
     },
     {
       "file": "drafts/stories/07-bands-1-share.jpg",

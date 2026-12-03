@@ -41,12 +41,11 @@ Following your notes: no small features, no platforms, and lead with what the ap
 - Contact: email `drumline.app@gmail.com` (already public in the store listings). Don't add a phone number.
 - No booking or ordering buttons. They don't fit an app.
 
-## Links (Instagram allows up to 5)
-1. **Android · Google Play**: `https://play.google.com/store/apps/details?id=dev.drumline.drumline`
-2. **iPhone · App Store**: `https://apps.apple.com/us/app/drumline-batucada/id6807770152`
-
-*Why only two:* every extra link is one more choice before an install. Add a 3rd later only for a real need (e.g. a "send this to your band" page).
-Optional: add `?utm_source=instagram` style tracking. Play Console shows `utm_source` in acquisition reports; Apple uses Campaign links (add `?pt=…&ct=instagram` to the App Store link), which need your provider token.
+## Links
+**One link: `https://shakedash-dev.github.io/drumline-media/`** (the download page, served from `docs/`).
+It sends Android visitors to the Play Store app and iPhone visitors to the App Store, and shows both store badges on a computer. Add `?stay` to the address to see the page without the redirect.
+*Why one link:* Instagram's own browser on Android wouldn't open the Play Store link. The page opens the store app directly, and a single link is simpler for visitors.
+Store links behind it: `https://play.google.com/store/apps/details?id=dev.drumline.drumline` · `https://apps.apple.com/us/app/drumline-batucada/id6807770152`
 
 ## Story Highlights
 Covers are in `highlight-covers/`: gold icon on a green circle, all the same style. Upload the cover when you create each highlight.

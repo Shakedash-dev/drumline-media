@@ -192,7 +192,7 @@ PROFILE = {
  "name": "Drumline · Batucada",
  "category": "App page",
  "bio": BIOS["A"], "bios": BIOS, "bio_recommended": "A",
- "links": [{"title": "Android · Google Play", "url": PLAY}, {"title": "iPhone · App Store", "url": APPSTORE}],
+ "links": [{"title": "Get Drumline", "url": "https://shakedash-dev.github.io/drumline-media/"}],
  "picture": "profile/profile-picture-1080.jpg",
 }
 

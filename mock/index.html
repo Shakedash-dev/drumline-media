@@ -158,7 +158,7 @@ function order(){const ps=D.posts.slice();const pinned=ps.filter(p=>p.pin).sort(
 function renderProfile(){
   const P=D.profile;$('#pfp').src=src(P.picture);$('#un').textContent=P.username;
   const choice=(reviews._bio&&reviews._bio.choice)||'A';const bio=BIOS[choice]||P.bio;
-  $('#bio').innerHTML=`<div class="nm">${esc(P.name)}</div><div class="cat">${esc(P.category)}</div><div>${esc(bio)}</div><a href="${esc(P.links[0].url)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>play.google.com/store/apps/details?id=dev.drumline.drumline and 1 more</a>`;
+  $('#bio').innerHTML=`<div class="nm">${esc(P.name)}</div><div class="cat">${esc(P.category)}</div><div>${esc(bio)}</div><a href="${esc(P.links[0].url)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>shakedash-dev.github.io/drumline-media</a>`;
   $('#hls').innerHTML=D.highlights.map((h,i)=>`<button class="hl" data-h="${i}"><span><img src="${esc(src(h.cover))}" alt=""></span>${esc(h.name)}</button>`).join('');
   $('#bios').innerHTML=['A','B','C'].map(k=>`<label><input type="radio" name="bio" value="${k}" ${k===choice?'checked':''}><span><b>${k}${k===D.profile.bio_recommended?' (recommended)':''}</b> · ${(BIOS[k]||P.bio).length} chars\n${esc(BIOS[k]||P.bio)}</span></label>`).join('');
 }
