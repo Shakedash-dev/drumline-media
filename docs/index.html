@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get Drumline · Batucada &amp; samba practice app</title>
+<meta name="description" content="Drumline: write it, share it, play it. The app for batucada and samba bands. Get it on Google Play and the App Store.">
+<meta name="theme-color" content="#0D2818">
+<meta property="og:title" content="Get Drumline">
+<meta property="og:description" content="Write it. Share it. Play it. The app for batucada & samba bands.">
+<meta property="og:image" content="https://shakedash-dev.github.io/drumline-media/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g0:#071510;--g1:#0D2818;--g2:#1B4D3E;--gold:#D4A553;--goldL:#E8C97B;--cream:#F5F0E1;--sub:#B9B4A5;--line:rgba(61,90,77,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{min-height:100svh;background:radial-gradient(120% 75% at 50% 30%,#164030 0%,var(--g1) 48%,var(--g0) 100%) fixed,var(--g0);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+main{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(36px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 28px max(22px,env(safe-area-inset-left))}
+.hero{width:min(88%,400px);height:auto;margin:clamp(8px,4vh,40px) 0 6px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.45));animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+h1{font-weight:900;font-size:clamp(46px,13vw,64px);letter-spacing:-.04em;line-height:1;margin-top:14px}
+.tag{font-weight:800;font-size:clamp(20px,5.6vw,26px);letter-spacing:-.02em;margin-top:12px}
+.tag span{color:var(--gold)}
+.sub{color:var(--sub);font-weight:500;font-size:16.5px;line-height:1.45;margin-top:10px;max-width:340px}
+.status{margin-top:26px;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--goldL);border:1px solid rgba(212,165,83,.45);border-radius:999px;padding:8px 16px;min-height:36px}
+.status[hidden]{display:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1s ease-in-out infinite}
+.stores{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px;width:100%}
+.store{display:block;border-radius:14px;transition:transform .12s ease,box-shadow .12s ease;box-shadow:0 10px 30px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+.store:active{transform:scale(.97)}
+.store img{display:block;height:64px;width:auto}
+.store.primary img{height:76px}
+.store.primary{box-shadow:0 0 0 3px rgba(232,201,123,.55),0 14px 40px rgba(0,0,0,.45)}
+.alt{margin-top:6px;font-size:14px;color:var(--sub)}
+.alt a{color:var(--goldL);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(232,201,123,.4)}
+.feats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:34px}
+.feats li{border:1px solid var(--line);background:rgba(13,40,24,.6);border-radius:16px;padding:14px 8px;font-size:13px;font-weight:600;color:var(--cream);line-height:1.3}
+.feats b{display:block;font-size:22px;margin-bottom:6px}
+footer{width:100%;max-width:520px;text-align:center;padding:18px 22px calc(22px + env(safe-area-inset-bottom));font-size:13px;color:var(--sub)}
+footer a{color:var(--goldL);text-decoration:none;font-weight:600}
+@media(min-width:760px){.stores{flex-direction:row;justify-content:center}.store img,.store.primary img{height:64px}.store.primary{box-shadow:0 10px 30px rgba(0,0,0,.35)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.hero,.dot{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="img/drums.webp" width="720" height="335" alt="Three green and gold Brazilian drums with a whistle">
+  <h1>Drumline</h1>
+  <p class="tag">Write it. Share it. <span>Play it.</span></p>
+  <p class="sub">The app for batucada &amp; samba bands. Your band's grooves and breaks, on every&nbsp;phone.</p>
+  <p class="status" id="status" hidden><span class="dot"></span><span id="statusText">Opening the store…</span></p>
+  <div class="stores" id="stores">
+    <a class="store" id="play" href="https://play.google.com/store/apps/details?id=dev.drumline.drumline" aria-label="Get it on Google Play"><img src="img/google-play-badge.svg" alt="Get it on Google Play"></a>
+    <a class="store" id="ios" href="https://apps.apple.com/app/id6807770152" aria-label="Download on the App Store"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a>
+  </div>
+  <p class="alt" id="alt" hidden></p>
+  <ul class="feats">
+    <li><b>✍️</b>Write grooves &amp; breaks</li>
+    <li><b>📲</b>Share with your band</li>
+    <li><b>🥁</b>Practice with playlists</li>
+  </ul>
+</main>
+<footer>Follow <a href="https://www.instagram.com/drumline.app/">@drumline.app</a> on Instagram</footer>
+<script>
+(function(){
+  var PKG='dev.drumline.drumline';
+  var PLAY='https://play.google.com/store/apps/details?id='+PKG;
+  // Android: an intent link opens the Play Store app directly, also from Instagram's in-app browser,
+  // and falls back to the Play web page if the Play Store app isn't there.
+  var INTENT='intent://details?id='+PKG+'#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
+  var IOS='https://apps.apple.com/app/id6807770152';
+  var ua=navigator.userAgent||'';
+  var isAndroid=/android/i.test(ua);
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var stay=/[?&]stay\b/.test(location.search);
+  var play=document.getElementById('play'), ios=document.getElementById('ios'), stores=document.getElementById('stores');
+  var alt=document.getElementById('alt'), status=document.getElementById('status'), statusText=document.getElementById('statusText');
+  function focus(primary, other, otherName){
+    primary.classList.add('primary'); stores.insertBefore(primary, stores.firstChild);
+    other.hidden=true; alt.hidden=false;
+    alt.innerHTML='On '+otherName+'? <a href="'+other.href+'">Get it here</a>';
+  }
+  if(isAndroid){
+    play.href=INTENT; focus(play, ios, 'iPhone');
+    if(!stay){status.hidden=false; statusText.textContent='Opening Google Play…'; setTimeout(function(){location.href=INTENT},350);
+      setTimeout(function(){statusText.textContent='Tap the button if the store didn’t open'},2200);}
+  } else if(isIOS){
+    focus(ios, play, 'Android');
+    if(!stay){status.hidden=false; statusText.textContent='Opening the App Store…'; setTimeout(function(){location.href=IOS},350);
+      setTimeout(function(){statusText.textContent='Tap the button if the store didn’t open'},2200);}
+  }
+})();
+</script>
+</body>
+</html>
