@@ -42,7 +42,7 @@ Following your notes: no small features, no platforms, and lead with what the ap
 - No booking or ordering buttons. They don't fit an app.
 
 ## Links
-**One link: `https://shakedash-dev.github.io/drumline-media/`** (the download page, served from `docs/`).
+**One link: `https://drumline-app.github.io`** (the download page, repo `Drumline-app/drumline-app.github.io`; the old `shakedash-dev.github.io/drumline-media` address forwards to it).
 It sends Android visitors to the Play Store app and iPhone visitors to the App Store, and shows both store badges on a computer. Add `?stay` to the address to see the page without the redirect.
 *Why one link:* Instagram's own browser on Android wouldn't open the Play Store link. The page opens the store app directly, and a single link is simpler for visitors.
 Store links behind it: `https://play.google.com/store/apps/details?id=dev.drumline.drumline` · `https://apps.apple.com/us/app/drumline-batucada/id6807770152`
