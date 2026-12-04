@@ -60,13 +60,15 @@
       "file": "drafts/stories/07-bands-1-share.jpg",
       "highlight": "Bands",
       "planned": "2026-12-04T18:30:00Z",
-      "status": "approved"
+      "status": "published",
+      "media_id": "17919037287506989"
     },
     {
       "file": "drafts/stories/08-bands-2-update.jpg",
       "highlight": "Bands",
       "planned": "2026-12-04T18:30:00Z",
-      "status": "approved"
+      "status": "published",
+      "media_id": "18119695619034443"
     }
   ],
   "highlights": [
