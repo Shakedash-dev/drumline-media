@@ -102,6 +102,7 @@ video{width:100%;aspect-ratio:9/16;max-height:78svh;display:block;background:#00
 .sv .tapl,.sv .tapr{position:absolute;top:70px;bottom:90px;width:40%}.sv .tapl{left:0}.sv .tapr{right:0}
 .sv .meta{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.65);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px}
 .rev.mini{margin:6px 0 4px;padding:10px}.rev.mini h3{display:none}.rev.mini textarea{min-height:40px}
+.prevnote{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:10px}
 .chg{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px}
 .note{font-size:12px;color:var(--sub);padding:12px 16px}
 </style>
@@ -116,7 +117,7 @@ video{width:100%;aspect-ratio:9/16;max-height:78svh;display:block;background:#00
   <div class="tabs" role="tablist"><button id="tp" role="tab" aria-selected="true" aria-label="Posts"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button id="tr" role="tab" aria-selected="false" aria-label="Reels"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v6l5-3z" fill="currentColor"/></svg></button></div>
   <div class="bar"><span id="sum">Loading drafts…</span><label><input type="checkbox" id="ovl" checked> Review labels</label></div>
   <div class="grid" id="grid"></div>
-  <div class="sec"><h2>Batch 2: six new drafts (07–12)</h2><p class="s">Posts 01–05 are live (blue “published”). The six new ones are drafts: open each, then approve or reject. Planned dates run 11–21 Dec.</p></div>
+  <div class="sec"><h2>Batch 2: six new drafts (07–12)</h2><p class="s">Revised after your notes. 07–10 now use three of your testing rhythms (Avenida, Mare Alta, Ladeira); 11 and 12 have the slides you flagged fixed. Each post shows your earlier note so you can check the fix. Planned dates run 11–21 Dec.</p></div>
   <div class="sec"><h2>Review list</h2><p class="s">Tap a post to see it as Instagram shows it, then approve or reject it under the post. Decisions are saved with this page so Claude can read them.</p><div class="rl" id="rl"></div></div>
   <div class="sec"><h2>Bio: pick one</h2><p class="s">The profile above previews the option you select.</p><div class="bios" id="bios"></div></div>
   <div class="sec"><h2>Stories (seed the Highlights)</h2><p class="s">Tap a highlight above to play it. Planned times are UTC.</p><div class="rl" id="sl"></div></div>
@@ -164,7 +165,8 @@ function renderGrid(){
 function capHTML(p){return esc(p.caption)+'\n\n'+p.hashtags.map(h=>`<span class="tag">${esc(h)}</span>`).join(' ')}
 function reviewBox(id,extra){
   const r=reviews[id]||{};const d=r.decision||'draft';
-  return `<div class="rev" data-id="${esc(id)}"><h3>Review <span class="pill ${d}">${d}</span></h3>${extra||''}
+  const prev=r.revised?`<div class="prevnote"><b>Revised after your ${esc(r.previous_decision||'')} note</b>${r.previous_note?'<br>“'+esc(r.previous_note.trim())+'”':''}</div>`:'';
+  return `<div class="rev" data-id="${esc(id)}"><h3>Review <span class="pill ${d}">${d}</span></h3>${prev}${extra||''}
   <div class="ch"><button class="a" aria-pressed="${d==='approved'}">✓ Approve</button><button class="r" aria-pressed="${d==='rejected'}">✕ Reject</button></div>
   <textarea placeholder="Note for Claude (optional): what to change">${esc(r.note||'')}</textarea>
   <div class="who">${r.at?'Last saved '+esc(new Date(r.at).toLocaleString('en-GB'))+'.':'Not reviewed yet.'}${db?'':' Saving needs a signed-in claude.ai view. This view keeps it only in this browser.'}</div></div>`;
