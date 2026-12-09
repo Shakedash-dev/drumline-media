@@ -184,7 +184,7 @@ In Drumline you can Solo any drum to learn exactly what it plays. Link in bio.
  {
   "id": "08-reel-one-drum-at-a-time", "type": "REELS", "pin": None,
   "video": "drafts/08-reel-one-drum-at-a-time/reel.mp4", "cover": "drafts/08-reel-one-drum-at-a-time/cover.jpg",
-  "planned": when(12, "18:30"),
+  "planned": when(9, "18:30"),
   "why": "An escola-style groove (Avenida) built layer by layer: surdos, + caixa, + repinique, + tamborim, then agogô and shaker. Each new drum is a small payoff and the full bateria is the big one. A new rhythm, so the grid looks and sounds different from the earlier posts.",
   "caption": """A samba bateria, one drum at a time 🥁
 
@@ -206,7 +206,7 @@ Link in bio
  {
   "id": "09-reel-ghost-notes", "type": "REELS", "pin": None,
   "video": "drafts/09-reel-ghost-notes/reel.mp4", "cover": "drafts/09-reel-ghost-notes/cover.jpg",
-  "planned": when(16, "18:30"),
+  "planned": when(12, "18:30"),
   "why": "An A/B you can hear in seconds: a samba reggae caixa (Ladeira) without ghost notes, then with them, then with the band and timbal. 'Something's missing' opens a question the sound answers. New rhythm, as you asked.",
   "caption": """Something's missing… hear it? 👻🥁
 
@@ -228,7 +228,7 @@ Link in bio
  {
   "id": "10-reel-tap-by-tap", "type": "REELS", "pin": None,
   "video": "drafts/10-reel-tap-by-tap/reel.mp4", "cover": "drafts/10-reel-tap-by-tap/cover.jpg",
-  "planned": when(18, "18:30"),
+  "planned": when(14, "18:30"),
   "why": "Shows the 'Write it' part of the slogan: an empty grid fills note by note (each tap sounds) with a unison 3-3-4 bossa for the whole bateria, then the whistle counts in and the break plays. A new rhythm (Avenida) with 8 instruments.",
   "caption": """From an empty grid to a break 🥁✍️
 
@@ -247,7 +247,7 @@ Write it. Share it. Play it. Link in bio.
  {
   "id": "11-carousel-missing-the-break", "type": "CAROUSEL", "pin": None,
   "images": slides("11-carousel-missing-the-break", 7),
-  "planned": when(14, "22:00"),
+  "planned": when(11, "22:00"),
   "why": "Useful to any percussionist, with or without the app: 5 practice mistakes and their fixes. The last slide asks people to send it to 'the one who always misses it', which is the share trigger. Built for saves and sends.",
   "caption": """Still missing that break? It's usually one of these 5 👇
 
@@ -276,7 +276,7 @@ All five are built into Drumline. Link in bio.
  {
   "id": "12-carousel-teach-a-break", "type": "CAROUSEL", "pin": None,
   "images": slides("12-carousel-teach-a-break", 7),
-  "planned": when(20, "18:30"),
+  "planned": when(13, "18:30"),
   "why": "Aimed at band leaders, who bring the whole band with them. Shows the 5 things a leader can send for a new break (pattern, recorded call, words, PDF, one file), ending with 'know a band leader? send them this'.",
   "caption": """Band leaders: teaching a new break this week? 🥁
 
