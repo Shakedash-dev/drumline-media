@@ -9,7 +9,7 @@
 <div id="tapdot"></div>
 </div>
 <script>
-// Avenida @112: bar 1 of "Bossa da Bateria" (unison 3-3-4) is tapped in note by note, column by column (4.6 s + 0.4 s hold),
+// Avenida @112: bar 1 of "Bossa da Bateria" (unison 3-3-4) is tapped in note by note, one instrument row at a time, top to bottom (5.2 s + 0.4 s hold),
 // then whistle count-in · the break (2 bars) · groove, end card on its 2nd bar
 const mk=l=>TL.markers.filter(m=>m.label===l||m.type===l);
 const P=mk('place')[0], CI=mk('countin')[0].t, BR=mk('break')[0].t, G=mk('groove'), GT=G[0].t, END=G[G.length-1].t;

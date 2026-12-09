@@ -232,7 +232,7 @@ Link in bio
   "why": "Shows the 'Write it' part of the slogan: an empty grid fills note by note (each tap sounds) with a unison 3-3-4 bossa for the whole bateria, then the whistle counts in and the break plays. A new rhythm (Avenida) with 8 instruments.",
   "caption": """From an empty grid to a break 🥁✍️
 
-Tap a step, hear the note. Hit by hit, the whole bateria lands on the same 3-3-4. Then press play: the whistle counts in and everyone hits it together.
+Tap a step, hear the note. One drum at a time, every row gets the same 3-3-4. Then press play: the whistle counts in and the whole bateria hits it together.
 
 Mestres: this is how your break gets from your head to every phone in the band.
 
@@ -240,7 +240,7 @@ Write it. Share it. Play it. Link in bio.
 
 🇧🇷 De uma grade vazia a um breque: toque por toque. Depois é só compartilhar com a bateria.""",
   "hashtags": ["#batucada", "#sambareggae", "#mestredebateria", "#bateria", "#percussion"],
-  "alt_text": "An empty eight-row step grid fills in note by note, column by column, each tap sounding its drum, until a unison 3-3-4 break is written. A whistle counts 1-2-3-4 and the break plays, followed by the groove.",
+  "alt_text": "An empty eight-row step grid fills in note by note, one instrument row at a time from repinique down to fundu, each tap sounding its drum, until a unison 3-3-4 break is written. A whistle counts 1-2-3-4 and the break plays, followed by the groove.",
   "first_comment": "What's the name of your band's hardest break? 👇",
   "cover_note": "Custom cover (cover.jpg). The writing is sped up; the notes are the 'Bossa da Bateria' break from the Avenida test rhythm."
  },
