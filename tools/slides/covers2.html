@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="slides.css"><link rel="stylesheet" href="tall.css"><link rel="stylesheet" href="batch2.css">
+<style>.q2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.q2 div{border:3px solid var(--outline);border-radius:24px;padding:30px;font-size:44px;font-weight:800;background:rgba(13,40,24,.9)}.q2 div.ok{background:var(--gold);border-color:var(--gold);color:var(--g1)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.pg div{border-radius:18px;border:2px solid var(--outline);padding:24px 6px;text-align:center;font-size:30px;font-weight:800;color:var(--gray)}.pg div.on{background:var(--gold);border-color:var(--gold);color:var(--g1)}
+.tg{display:inline-flex;border:3px solid var(--outline);border-radius:999px;overflow:hidden;font-size:54px;font-weight:900}.tg span{padding:.35em 1.1em;color:var(--gray)}.tg span.on{background:var(--gold);color:var(--g1)}</style></head>
+<body>
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">Ear test</div>
+  <div class="h1">Can you<br>name<br><span class="gold">the drum?</span></div>
+  <div class="vis q2"><div>Repinique</div><div>Caixa</div><div class="ok">Fundu ?</div><div>Dobrada</div></div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">How a groove is built</div>
+  <div class="h1">One drum<br><span class="gold">at a time.</span></div>
+  <div class="vis"><div id="g2"></div><div class="pg" style="margin-top:22px"><div class="on">Fundu</div><div class="on">Dobrada</div><div>Caixa</div><div>Repinique</div></div></div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">Hear the difference</div>
+  <div class="h1">Ghost<br>notes:<br><span class="gold">off / on.</span></div>
+  <div class="vis"><span class="tg"><span>OFF</span><span class="on">ON</span></span><div id="g3" style="margin-top:26px"></div></div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<section class="slide stage grain cover">
+  <div class="kicker" style="font-size:34px">From empty grid to break</div>
+  <div class="h1">Write a<br>break.<br><span class="gold">Tap by tap.</span></div>
+  <div class="vis" id="g4"></div>
+  <div class="tagline"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>▶ with sound</span></div>
+</section>
+<script src="groove.js"></script><script src="lib.js"></script>
+<script>staticGrid(document.getElementById('g3'),{mute:['repiki','dobrada1','fundu']});staticGrid(document.getElementById('g2'),{mute:['repiki','snare']});
+// half-written grid for the "tap by tap" cover
+const keep=GROOVE;window.GROOVE=keep.filter(e=>e.instrumentId==='fundu'||e.instrumentId==='dobrada1'||(e.instrumentId==='snare'&&e.beat<2));staticGrid(document.getElementById('g4'));window.GROOVE=keep;</script>
+</body></html>

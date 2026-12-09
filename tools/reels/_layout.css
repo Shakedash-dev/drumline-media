@@ -35,3 +35,23 @@
 .nextcard.ready{border-color:var(--gold)}
 .tapbtn{position:absolute;right:60px;top:1240px;width:150px;height:150px;border-radius:50%;border:3px solid var(--outline);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--gray)}
 .tapbtn.on{border-color:var(--goldL);color:var(--goldL);box-shadow:0 0 50px rgba(232,201,123,.5)}
+/* batch 2 */
+.pill2{position:absolute;left:60px;top:1250px;display:flex;align-items:center;gap:22px;font-size:34px;font-weight:700;color:var(--gray)}
+.tog{display:flex;border:2px solid var(--outline);border-radius:999px;overflow:hidden;font-size:32px;font-weight:800}
+.tog span{padding:.35em 1em;color:var(--gray)}
+.tog span.on{background:var(--gold);color:var(--g1)}
+.count{position:absolute;right:60px;top:1250px;font-size:34px;font-weight:700;color:var(--gray)}
+.qnum{position:absolute;left:70px;top:200px;font-size:34px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+#tapdot{position:absolute;width:90px;height:90px;border-radius:50%;border:6px solid var(--cream);display:none;pointer-events:none}
+.quiz #gridHost{top:760px;--rowH:200px}
+.quiz #gridHost .lab{font-size:44px}
+.quiz #gridHost .ms{display:none}
+.opts{position:absolute;left:60px;right:60px;top:1040px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.opts div{border:3px solid var(--outline);border-radius:26px;padding:34px 30px;font-size:46px;font-weight:800;color:var(--cream);background:rgba(13,40,24,.9);display:flex;align-items:center;gap:18px}
+.opts div i{font-style:normal;font-size:30px;font-weight:800;color:var(--gray);width:44px;height:44px;border:2px solid var(--outline);border-radius:50%;display:grid;place-items:center;flex:none}
+.opts div.ok{background:var(--gold);border-color:var(--gold);color:var(--g1)}
+.opts div.ok i{color:var(--g1);border-color:var(--g1)}
+.opts div.no{opacity:.35}
+.prog{position:absolute;left:60px;right:60px;top:1250px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.prog div{border-radius:20px;border:2px solid var(--outline);padding:22px 10px;text-align:center;font-size:30px;font-weight:800;color:var(--gray)}
+.prog div.on{background:var(--gold);border-color:var(--gold);color:var(--g1)}

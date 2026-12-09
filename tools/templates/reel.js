@@ -20,8 +20,27 @@ function buildGrid(host){
 }
 function markerAt(t){let m=TL.markers[0];for(const x of TL.markers){if(x.t<=t+1e-6)m=x}return m}
 function barOf(m,t){const num=4;const barDur=(m.bd||TL.beat)*num;const b=Math.floor((t-m.t)/barDur);return {b:Math.max(0,b),t0:m.t+Math.max(0,b)*barDur,barDur}}
+function paintPlace(t,m){ // "writing" mode: notes appear as they are tapped in
+  const key='place:'+m.t;
+  if(key!==curKey){curKey=key;const subs=[4,4,4,4];m.events.forEach(h=>{subs[h.beat]=Math.max(subs[h.beat],h.subs)});
+    for(const i of insts()){const c=rows[i].cells;c.innerHTML='';rows[i].map={};rows[i].r.classList.remove('dim');rows[i].m.classList.remove('on');
+      for(let be=0;be<4;be++){const bd=el('div','beat');c.appendChild(bd);
+        for(let s=0;s<subs[be];s++){const ce=el('div','cell'+(s===0?' bs':''));bd.appendChild(ce);rows[i].map[be+':'+s]=ce}}
+      rows[i].subs=subs}}
+  let last=null;
+  for(const h of m.events){const ce=rows[h.inst]&&rows[h.inst].map[h.beat+':'+h.sub];if(!ce)continue;
+    const on=t>=h.tp;const base='cell'+(h.sub===0?' bs':'');
+    ce.className=on?('cell '+(h.roll?'roll':h.art!=='default'?'alt':'on')):base;ce.style.opacity=on?0.5+0.5*h.vel:'';ce.textContent=on&&h.art!=='default'?TAG(h.art):'';
+    ce.style.transform='';ce.style.boxShadow='';
+    if(on){const dt=t-h.tp;if(dt<0.22){const k=1-dt/0.22;ce.style.transform=`scale(${1+0.3*k})`;ce.style.boxShadow=`0 0 ${40*k}px ${10*k}px rgba(232,201,123,${0.6*k})`}last={h,ce}}}
+  const tap=document.getElementById('tapdot');
+  if(tap){if(last&&t-last.h.tp<0.2){const r=last.ce.getBoundingClientRect();const k=(t-last.h.tp)/0.2;tap.style.display='';tap.style.left=(r.left+r.width/2-45)+'px';tap.style.top=(r.top+r.height/2-45)+'px';tap.style.opacity=1-k;tap.style.transform=`scale(${0.5+0.8*k})`}else tap.style.display='none'}
+  return m;
+}
 function paintGrid(t){
-  const m=markerAt(t);const {b,t0,barDur}=barOf(m,t);const key=m.t+':'+b;
+  const m=markerAt(t);
+  if(m.type==='place')return paintPlace(t,m);
+  {const tap=document.getElementById('tapdot');if(tap)tap.style.display='none'}const {b,t0,barDur}=barOf(m,t);const key=m.t+':'+b;
   const hits=TL.hits.filter(h=>h.inst!=='whistle'&&!h.grace&&!h.roll&&h.t>=t0-0.002&&h.t<t0+barDur-0.002);
   if(key!==curKey){curKey=key;
     const subs=[4,4,4,4];hits.forEach(h=>{subs[h.beat]=Math.max(subs[h.beat]||4,h.subs)});

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">\n<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
+<body><div id="stage" class="stage grain">
+<div id="gridHost"></div>
+<div class="status"><span id="sect" class="chip line">New break</span><span id="bpm" class="muted" style="font-weight:700"></span></div>
+<div class="count" id="count" style="top:1330px;left:60px;right:auto"></div>
+<div id="countin" style="display:none"></div>
+<div id="tapdot"></div>
+</div>
+<script>
+// Base Rhythm @110: the 1-bar "explosion" break is tapped in note by note (5.2 s + 0.4 s hold), then: count-in · break · groove · end card
+const B=60/110*4, P=5.6;
+window.REEL={chipName:(m,txt)=>m.type==='place'?'New break':(m.type==='break'?'Your break':(m.type==='countin'?'Count-in':txt)),cues:[
+ {from:0,to:P,in:0.001,cls:'top',html:'<div class="h1">Write a break.<br><span class="gold">Tap by tap.</span></div>'},
+ {from:P,to:P+B,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Press<br><span class="gold">play.</span></div>'},
+ {from:P+B,to:P+2*B,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">That\'s<br><span class="gold">your break.</span></div>'},
+ {from:P+2*B,to:P+3*B,cls:'top',html:'<div class="h1">Now share it<br><span class="gold">with the band.</span></div>'},
+ {from:P+3*B,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Drumline</div><div class="body">Write it. Share it. Play it.</div><span class="chip gold">Batucada &amp; samba · link in bio</span>'}
+],onFrame(t,m){const c=document.getElementById('count');
+  if(m.type==='place'){const n=m.events.filter(e=>t>=e.tp).length;c.style.display='';c.textContent=n+' / '+m.events.length+' notes'}else c.style.display='none'}};
+</script><script src="../templates/reel.js"></script></body></html>

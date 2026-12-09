@@ -158,6 +158,151 @@ Link in bio
   "first_comment": None,
   "cover_note": "Custom cover (cover.jpg)."
  },
+ # ---------------- batch 2 ----------------
+ {
+  "id": "07-reel-name-the-drum", "type": "REELS", "pin": None,
+  "video": "drafts/07-reel-name-the-drum/reel.mp4", "cover": "drafts/07-reel-name-the-drum/cover.jpg",
+  "planned": when(10, "18:30"),
+  "why": "An ear quiz: four drums played solo, four answer options, reveal after each. People watch to the end to check their score and comment it. Quizzes are the most reliable comment-starter for a small account.",
+  "caption": """Can you name all 4 drums by ear? 👂🥁
+
+Four parts of the same batucada groove, played one at a time. Pick A, B, C or D before the answer shows.
+
+The last one catches most people.
+
+Comment your score: 4/4, 3/4…? 👇
+In Drumline you can Solo any drum to learn exactly what it plays. Link in bio.
+
+🇧🇷 Você reconhece os 4 tambores só de ouvido? Comenta quantos acertou 👇""",
+  "hashtags": ["#batucada", "#sambareggae", "#percussion", "#bateria", "#eartraining"],
+  "alt_text": "An ear quiz. One row of a step grid plays a drum part with the name hidden and four options (Repinique, Caixa, Fundu, Dobrada); the right answer lights up. Four rounds, then the whole groove together.",
+  "first_comment": "Be honest: did you get the last one? 😅",
+  "cover_note": "Custom cover (cover.jpg)."
+ },
+ {
+  "id": "08-reel-one-drum-at-a-time", "type": "REELS", "pin": None,
+  "video": "drafts/08-reel-one-drum-at-a-time/reel.mp4", "cover": "drafts/08-reel-one-drum-at-a-time/cover.jpg",
+  "planned": when(12, "18:30"),
+  "why": "The groove built layer by layer: fundu, + dobrada, + caixa, + repinique. Each new drum is a small payoff that keeps people watching, and the full band at the end is the big one. Makes sense to non-drummers too, so it gets shared.",
+  "caption": """A batucada groove, one drum at a time 🥁
+
+Fundu. Add the dobrada. Add the caixa. Add the repinique. That's a bateria.
+
+This is the fastest way to understand a groove: hear each part come in, then hear what it does to the whole.
+
+In Drumline you can mute and unmute any drum while the groove plays.
+
+Which drum would you miss most? 👇
+Link in bio
+
+🇧🇷 Um groove de batucada, um tambor de cada vez. Qual deles faria mais falta? 👇""",
+  "hashtags": ["#batucada", "#samba", "#percussion", "#bateria", "#sambareggae"],
+  "alt_text": "A step grid starts with only the Fundu playing; Dobrada, Caixa and Repinique are added one after another until the full groove plays.",
+  "first_comment": "Team fundu, caixa or repinique? 🥁",
+  "cover_note": "Custom cover (cover.jpg)."
+ },
+ {
+  "id": "09-reel-ghost-notes", "type": "REELS", "pin": None,
+  "video": "drafts/09-reel-ghost-notes/reel.mp4", "cover": "drafts/09-reel-ghost-notes/cover.jpg",
+  "planned": when(16, "18:30"),
+  "why": "An A/B you can hear in seconds: the same caixa part without ghost notes, then with them, then with the band. 'Something's missing' opens a question the sound answers, and caixa players will send it to each other.",
+  "caption": """Something's missing… hear it? 👻🥁
+
+Same caixa groove, twice. First with only the main hits. Then with the ghost notes: the soft notes in between.
+
+They're the quietest notes in the bar, and the groove doesn't swing without them.
+
+In Drumline: long-press an empty step and choose "Fill ghosts to end of bar".
+
+Caixa players, tag the one who plays every note at full volume 😅
+Link in bio
+
+🇧🇷 Mesma levada de caixa, com e sem as notas fantasma. Dá pra ouvir a diferença?""",
+  "hashtags": ["#caixa", "#batucada", "#ghostnotes", "#sambareggae", "#percussion"],
+  "alt_text": "A caixa part plays alone without ghost notes, then the ghost notes appear on the step grid and the part sounds fuller, then the full band joins.",
+  "first_comment": "Ghost notes: do you count them or feel them? 👇",
+  "cover_note": "Custom cover (cover.jpg)."
+ },
+ {
+  "id": "10-reel-tap-by-tap", "type": "REELS", "pin": None,
+  "video": "drafts/10-reel-tap-by-tap/reel.mp4", "cover": "drafts/10-reel-tap-by-tap/cover.jpg",
+  "planned": when(18, "18:30"),
+  "why": "Shows the 'Write it' part of the slogan, which no post has shown yet: an empty grid fills note by note (each tap sounds), then the whistle counts in and the finished break plays. Watching something get built holds attention to the payoff.",
+  "caption": """From an empty grid to a break 🥁✍️
+
+Tap a step, hear the note. Row by row until the break is written. Then press play: the whistle counts in and the whole band hits it.
+
+Mestres: this is how your break gets from your head to every phone in the band.
+
+Write it. Share it. Play it. Link in bio.
+
+🇧🇷 De uma grade vazia a um breque: toque por toque. Depois é só compartilhar com a bateria.""",
+  "hashtags": ["#batucada", "#sambareggae", "#mestredebateria", "#bateria", "#percussion"],
+  "alt_text": "An empty step grid fills in note by note, each tap sounding its drum, until a one-bar break is written. A whistle counts 1-2-3-4 and the break plays, followed by the groove.",
+  "first_comment": "What's the name of your band's hardest break? 👇",
+  "cover_note": "Custom cover (cover.jpg). The writing is sped up; the notes are a real break from the app's bundled rhythm."
+ },
+ {
+  "id": "11-carousel-missing-the-break", "type": "CAROUSEL", "pin": None,
+  "images": slides("11-carousel-missing-the-break", 7),
+  "planned": when(14, "22:00"),
+  "why": "Useful to any percussionist, with or without the app: 5 practice mistakes and their fixes. The last slide asks people to send it to 'the one who always misses it', which is the share trigger. Built for saves and sends.",
+  "caption": """Still missing that break? It's usually one of these 5 👇
+
+1️⃣ You practice at full speed → slow it down until it's easy
+2️⃣ You can't hear your part → solo your drum
+3️⃣ You only know the breaks in order → shuffle them
+4️⃣ You come in late → practice with the count-in
+5️⃣ You only play at rehearsal → five minutes a day
+
+Save this for your next practice 🔖 and send it to the one who always misses it 😅
+
+All five are built into Drumline. Link in bio.
+
+🇧🇷 Ainda errando aquele breque? 5 erros de estudo e como resolver. Salva e manda pra quem sempre erra 😅""",
+  "hashtags": ["#batucada", "#drumpractice", "#percussion", "#sambareggae", "#bateria"],
+  "alt_text": [
+    "Cover: 'Still missing that break?' with a count 1, 2, 3, 4 and a red X: you came in late again.",
+    "Mistake 1: practicing at full speed. Fix: slow it down until it's easy, 85 to 125 BPM.",
+    "Mistake 2: you can't hear your own part. Fix: solo your drum in the mixer.",
+    "Mistake 3: you only know the breaks in order. Fix: shuffle them, next break unknown.",
+    "Mistake 4: you come in a beat late. Fix: practice with the count-in, 1 2 3 4 go.",
+    "Mistake 5: you only play at rehearsal. Fix: five minutes every day.",
+    "Send this to the one who always misses it, then save it."],
+  "first_comment": "Which number is you? Be honest 👇"
+ },
+ {
+  "id": "12-carousel-teach-a-break", "type": "CAROUSEL", "pin": None,
+  "images": slides("12-carousel-teach-a-break", 7),
+  "planned": when(20, "18:30"),
+  "why": "Aimed at band leaders, who bring the whole band with them. Shows the 5 things a leader can send for a new break (pattern, recorded call, words, PDF, one file), ending with 'know a band leader? send them this'.",
+  "caption": """Band leaders: teaching a new break this week? 🥁
+
+Send your band everything they need to learn it before rehearsal:
+
+1️⃣ The pattern: every drum, every hit
+2️⃣ Your call, recorded in your own voice
+3️⃣ The words, shown on screen while it plays
+4️⃣ Notation as a PDF, for the ones who like paper
+5️⃣ One file to share. Change something, send it again, everyone updates
+
+Less time re-explaining, more time playing.
+
+Know a mestre? Send them this 👀
+Write it. Share it. Play it. Link in bio.
+
+🇧🇷 Mestres: vai ensinar um breque novo? Mande pra bateria o padrão, a chamada gravada, a letra e a partitura, num arquivo só.""",
+  "hashtags": ["#mestredebateria", "#batucada", "#sambareggae", "#bateria", "#bloco"],
+  "alt_text": [
+    "Cover: 'Teaching a new break? Send this.' with a list: the pattern, your call, the words, notation, one file.",
+    "1. The pattern: a step grid with a row for every drum.",
+    "2. Your call, recorded: a record button and a voice waveform labelled 'Break One!'.",
+    "3. The words on screen: the break name with its words shown underneath.",
+    "4. Notation to print: a PDF-style sheet with dots for hits, circles for ghost notes and dashes for rests.",
+    "5. One file for the whole band: a group chat with a .drumline file shared.",
+    "Drumline: Write it. Share it. Play it. Know a band leader? Send them this."],
+  "first_comment": None
+ },
 ]
 
 def build_stories():
@@ -223,6 +368,7 @@ def main():
         s["status"] = old.get(s["file"]) or "draft"
         if "media_id" in olds.get(s["file"], {}): s["media_id"] = olds[s["file"]]["media_id"]
     json.dump({"stories": stories, "highlights": HIGHLIGHTS}, open(prev_st, "w"), indent=2, ensure_ascii=False)
+    for p in posts: p["status"] = json.load(open(os.path.join(ROOT, "drafts", p["id"], "post.json")))["status"]
     json.dump({"raw": RAW, "profile": PROFILE, "posts": posts, "stories": stories, "highlights": HIGHLIGHTS},
               open(os.path.join(ROOT, "mock", "data.json"), "w"), indent=2, ensure_ascii=False)
     print("ok · start", START, "· bios", {k: len(v) for k, v in BIOS.items()}, "· name", len(PROFILE["name"]))

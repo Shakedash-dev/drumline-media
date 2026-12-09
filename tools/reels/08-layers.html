@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">\n<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
+<body><div id="stage" class="stage grain">
+<div id="gridHost"></div>
+<div class="prog" id="prog"><div>Fundu</div><div>Dobrada</div><div>Caixa</div><div>Repinique</div></div>
+</div>
+<script>
+// Base Rhythm @110: fundu (1 bar) · + dobrada (1) · + caixa (2) · + repinique (2) · full band keeps going (1) · end card (1)
+const B=60/110*4;const T=[0,1,2,4,6].map(x=>x*B);
+window.REEL={mutes:[{inst:'dobrada1',from:0,to:T[1]},{inst:'snare',from:0,to:T[2]},{inst:'repiki',from:0,to:T[3]}],cues:[
+ {from:0,to:T[1],in:0.001,cls:'top',html:'<div class="h1">One drum<br><span class="gold">at a time.</span></div>'},
+ {from:T[1],to:T[2],in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">dobrada.</span></div>'},
+ {from:T[2],to:T[3],in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">caixa.</span></div>'},
+ {from:T[3],to:T[4],in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">repinique.</span></div>'},
+ {from:T[4],to:T[4]+B,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">That\'s a<br><span class="gold">bateria.</span></div>'},
+ {from:T[4]+B,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Hear how it\'s<br>built.</div><div class="body">Mute and unmute any drum in Drumline.<br>Which one would you miss most?</div><span class="chip gold">Drumline · link in bio</span>'}
+],onFrame(t){let i=0;for(let k=1;k<4;k++)if(t>=T[k])i=k;
+  [...document.getElementById('prog').children].forEach((d,k)=>d.className=k<=i?'on':'')}};
+</script><script src="../templates/reel.js"></script></body></html>

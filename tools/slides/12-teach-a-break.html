@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="slides.css"><link rel="stylesheet" href="batch2.css"></head>
+<body>
+<section class="slide stage grain">
+  <div class="kicker">For band leaders</div>
+  <div class="h1" style="font-size:108px">Teaching a<br>new break?<br><span class="gold">Send this.</span></div>
+  <div class="vis kit"><div><i>1</i>The pattern<span>every hit</span></div><div><i>2</i>Your call<span>recorded</span></div><div><i>3</i>The words<span>on screen</span></div><div><i>4</i>Notation<span>to print</span></div><div><i>5</i>One file<span>for the whole band</span></div></div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span class="swipe">Swipe →</span></div>
+</section>
+
+<section class="slide stage grain"><div class="num">1/5</div>
+  <div class="step">1</div>
+  <div class="h2">The pattern.<br><span class="gold">Every hit.</span></div>
+  <div class="body">Each drum on its own row, so nobody has to guess their part from a voice note.</div>
+  <div class="vis" id="g2"></div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Step grid</span></div>
+</section>
+
+<section class="slide stage grain"><div class="num">2/5</div>
+  <div class="step">2</div>
+  <div class="h2">Your call,<br><span class="gold">recorded.</span></div>
+  <div class="body">Record the call in your own voice. It plays before the whistle count-in, like at rehearsal.</div>
+  <div class="vis card callrec">
+    <div class="mic">●</div>
+    <div class="wave" id="wave"></div>
+    <div class="lbl2">“Break One!”</div>
+  </div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Calling audio</span></div>
+</section>
+
+<section class="slide stage grain"><div class="num">3/5</div>
+  <div class="step">3</div>
+  <div class="h2">The words,<br><span class="gold">on screen.</span></div>
+  <div class="body">Add the words the band sings or shouts. They show under the break while it plays.</div>
+  <div class="vis card">
+    <span class="btn hot" style="display:inline-block">Break One</span>
+    <div class="words">“Olê, olê, olê, olá!”</div>
+    <div class="muted" style="font-size:28px;margin-top:14px">Details: starts with the fundu, caixa answers</div>
+  </div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Words &amp; details</span></div>
+</section>
+
+<section class="slide stage grain"><div class="num">4/5</div>
+  <div class="step">4</div>
+  <div class="h2">Notation<br><span class="gold">to print.</span></div>
+  <div class="body">Export the rhythm as a PDF for the ones who like paper.</div>
+  <div class="vis sheet">
+    <div class="st">Samba Reggae · Break One</div>
+    <div id="pdf"></div>
+    <div class="lg">● hit &nbsp; ◌ ghost &nbsp; r rim &nbsp; - rest</div>
+  </div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Export to PDF</span></div>
+</section>
+
+<section class="slide stage grain"><div class="num">5/5</div>
+  <div class="step">5</div>
+  <div class="h2">One file.<br><span class="gold">Whole band.</span></div>
+  <div class="body">Share the rhythm once. Changed something? Send it again and everyone updates.</div>
+  <div class="vis chat">
+    <div class="chathead"><div class="gav">🥁</div><div><b>Bateria · Saturday crew</b><span>Ana, Leo, Mia, You +18</span></div></div>
+    <div class="msgs">
+      <div class="msg me"><div class="bubble me"><div class="file">.drum<br>line</div><div><div class="fn">Samba Reggae.drumline</div><div class="muted fs">New break for Saturday 👇</div></div></div><s>19:02 ✓✓</s></div>
+      <div class="msg"><i>Leo</i><div class="bubble">Got it, practicing tonight 🥁</div><s>19:04</s></div>
+    </div>
+  </div>
+  <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Share with your band</span></div>
+</section>
+
+<section class="slide stage grain" style="justify-content:center;align-items:center;text-align:center;padding-bottom:130px">
+  <img src="../../brand/drums.png" style="width:560px">
+  <div class="h1" style="margin-top:40px">Drumline</div>
+  <div class="h2" style="font-size:64px;margin-top:18px">Write it. Share it. <span class="gold">Play it.</span></div>
+  <div class="body" style="margin-top:22px">Know a band leader? Send them this.</div>
+  <div style="margin-top:44px"><span class="chip gold" style="font-size:34px">Link in bio</span></div>
+</section>
+<script src="groove.js"></script><script src="lib.js"></script>
+<script>
+staticGrid(document.getElementById('g2'));
+// deterministic "voice" waveform
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+document.getElementById('wave').innerHTML=Array.from({length:34},(_,i)=>{const env=Math.sin(Math.PI*(i+1)/35);return `<i style="height:${Math.round(14+env*(40+rnd()*90))}px"></i>`}).join('');
+// PDF-style notation from the real groove: ● hit, ◌ ghost, r rim, - rest (symbols as in the app's PDF export)
+const sym=e=>!e?'-':e.articulationId==='ghost'?'◌':e.articulationId==='rim'?'r':'●';
+document.getElementById('pdf').innerHTML=[['repiki','Repinique'],['snare','Caixa'],['dobrada1','Dobrada'],['fundu','Fundu']].map(([id,n])=>
+ `<div class="pr"><span class="pn">${n}</span>${[0,1,2,3].map(b=>`<span class="pb">${[0,1,2,3].map(x=>`<em>${sym(GROOVE.find(e=>e.instrumentId===id&&e.beat===b&&e.subdivisionIndex===x))}</em>`).join('')}</span>`).join('')}</div>`).join('');
+</script>
+</body></html>

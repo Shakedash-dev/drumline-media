@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ri .t{font-weight:600}.ri .m{color:var(--sub);font-size:12.5px;margin-top:2px}
 .ri .w{font-size:13px;margin-top:4px}
 .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--chip);color:var(--ink);margin-left:6px;vertical-align:1px}
-.pill.approved{background:var(--ok);color:#fff}.pill.rejected{background:var(--no);color:#fff}
+.pill.approved{background:var(--ok);color:#fff}.pill.published,.st-published{background:#5B79B8!important;color:#fff}.pill.rejected{background:var(--no);color:#fff}
 .bios{display:grid;gap:8px}
 .bios label{display:grid;grid-template-columns:20px 1fr;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-line;font-size:13px}
 /* post viewer */
@@ -109,24 +109,14 @@ video{width:100%;aspect-ratio:9/16;max-height:78svh;display:block;background:#00
 <div class="phone" id="app">
   <div class="top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><b id="un">drumline.app</b><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
   <div class="hdr"><div class="av"><img id="pfp" alt="Profile picture: three green and gold Brazilian drums"></div>
-    <div class="stats"><div><b id="np">6</b>posts</div><div><b>0</b>followers</div><div><b>0</b>following</div></div></div>
+    <div class="stats"><div><b id="np">12</b>posts</div><div><b>0</b>followers</div><div><b>0</b>following</div></div></div>
   <div class="bio" id="bio"></div>
   <div class="btns"><span class="btn p">Follow</span><span class="btn">Message</span><span class="btn">⌄</span></div>
   <div class="hls" id="hls"></div>
   <div class="tabs" role="tablist"><button id="tp" role="tab" aria-selected="true" aria-label="Posts"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button id="tr" role="tab" aria-selected="false" aria-label="Reels"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v6l5-3z" fill="currentColor"/></svg></button></div>
   <div class="bar"><span id="sum">Loading drafts…</span><label><input type="checkbox" id="ovl" checked> Review labels</label></div>
   <div class="grid" id="grid"></div>
-  <div class="sec"><h2>Round 2: what changed after your notes</h2><ul class="chg">
-    <li>Sound rebalanced in every Reel: repinique −5 dB, caixa +1 dB, fundu +2 dB, recorded calls +4 dB.</li>
-    <li>01 Reel now uses the “chicken” break (rolls + triplets) instead of break four; new end line “Write it. Share it. Play it.”</li>
-    <li>02 Carousel: no playhead marker on the cover, a real group-chat look with no app named, Solo + “adjust the tempo” on slide 5, new slogan on slide 7.</li>
-    <li>03 Reel redone with merengue breaks and one clear “Next break: ?” card that the call reveals.</li>
-    <li>04 Carousel cut to 4 slides: only the naming map (no rhythm-role claims), “bloco” instead of section leader, and a comment ask for your bloco and city.</li>
-    <li>05 Reel uses merengue “Break 2” (rolls + sextuplets) at 85, then 125 BPM.</li>
-    <li>06 Reel is now about Solo, not Mute.</li>
-    <li>Stories: Shuffle simplified, the share story filled with a chat, and the update story copies the real import screen. No app names, no “offline” focus.</li>
-    <li>Profile: name “Drumline · Batucada”, new bio options, the working App Store link. The schedule starts today.</li>
-  </ul></div>
+  <div class="sec"><h2>Batch 2: six new drafts (07–12)</h2><p class="s">Posts 01–05 are live (blue “published”). The six new ones are drafts: open each, then approve or reject. Planned dates run 11–21 Dec.</p></div>
   <div class="sec"><h2>Review list</h2><p class="s">Tap a post to see it as Instagram shows it, then approve or reject it under the post. Decisions are saved with this page so Claude can read them.</p><div class="rl" id="rl"></div></div>
   <div class="sec"><h2>Bio: pick one</h2><p class="s">The profile above previews the option you select.</p><div class="bios" id="bios"></div></div>
   <div class="sec"><h2>Stories (seed the Highlights)</h2><p class="s">Tap a highlight above to play it. Planned times are UTC.</p><div class="rl" id="sl"></div></div>
@@ -145,7 +135,7 @@ const fmt=iso=>{const d=new Date(iso);return d.toLocaleString('en-GB',{weekday:'
 const short=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 const src=p=>BASE+p;
 const thumb=p=>p.type==='REELS'?p.cover:p.images[0];
-const st=id=>(reviews[id]&&reviews[id].decision)||'draft';
+const st=id=>{const p=D&&D.posts.find(x=>x.id===id);const s=D&&D.stories[+String(id).replace('story-','')];const base=(p&&p.status)||(String(id).startsWith('story-')&&s&&s.status)||'draft';return (base==='published')?'published':((reviews[id]&&reviews[id].decision)||base)};
 const ICON={CAROUSEL:'<svg class="k" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h11a3 3 0 013 3v11h-2V6a1 1 0 00-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',REELS:'<svg class="k" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm6 6v7l6-3.5z"/></svg>'};
 const PIN='<svg class="k pin" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-5-5 5-1-1 5-5-5-4 2-2 5 1 4-4z"/></svg>';
 

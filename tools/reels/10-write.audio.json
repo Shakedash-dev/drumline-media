@@ -1,0 +1,1 @@
+{"rhythm": "/home/user/Drumline/assets/rhythms/Base Rhythm.drumline", "tempo": 110, "sections": [{"type": "place", "name": "break explosion", "duration": 5.2, "hold": 0.4}, {"type": "break", "name": "break explosion", "calling": false, "countin": true}, {"type": "groove", "bars": 2}], "tail": 0.6, "fadeOut": 1.0}

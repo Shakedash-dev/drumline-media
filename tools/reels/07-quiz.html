@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">\n<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
+<body><div id="stage" class="stage grain quiz">
+<div class="qnum" id="qnum">Ear test · 1/4</div>
+<div id="gridHost"></div>
+<div class="opts" id="opts"><div><i>A</i>Repinique</div><div><i>B</i>Caixa</div><div><i>C</i>Fundu</div><div><i>D</i>Dobrada</div></div>
+</div>
+<script>
+// Base Rhythm @116. Each drum: 1 bar "which drum?" + 1 bar reveal. Order: caixa, fundu, repinique, dobrada. Then full band + end card.
+const B=60/116*4;
+const Q=[['snare','Caixa'],['fundu','Fundu'],['repiki','Repinique'],['dobrada1','Dobrada']];
+const ASK=['Can you name<br><span class="gold">this drum?</span>','And<br><span class="gold">this one?</span>','Getting<br><span class="gold">harder…</span>','Last one.<br><span class="gold">Careful.</span>'];
+const cues=[];
+Q.forEach((q,i)=>{cues.push({from:2*i*B,to:(2*i+1)*B,in:i?0.2:0.001,cls:'top',html:'<div class="h1">'+ASK[i]+'</div>'});
+  cues.push({from:(2*i+1)*B,to:(2*i+2)*B,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">'+q[1]+'<span class="gold">.</span></div>'})});
+cues.push({from:8*B,to:9*B,cls:'top',html:'<div class="h1">All four.<br><span class="gold">Together.</span></div>'});
+cues.push({from:9*B,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">4 out of 4?</div><div class="body">Comment your score.<br>In Drumline, Solo any drum to learn its part.</div><span class="chip gold">Drumline · link in bio</span>'});
+window.REEL={cues,onFrame(t){
+  const i=Math.min(3,Math.floor(t/(2*B)));const reveal=(t%(2*B))>=B;const full=t>=8*B;
+  document.getElementById('qnum').textContent=full?'The whole groove':'Ear test · '+(i+1)+'/4';
+  const order=['repiki','snare','dobrada1','fundu'];
+  document.querySelectorAll('#gridHost .row').forEach((r,k)=>{const me=order[k]===Q[i][0];
+    r.style.display=(full||me)?'':'none';
+    const sp=r.querySelector('.lab span');if(!sp.dataset.n)sp.dataset.n=sp.textContent;
+    sp.textContent=(full||reveal)?sp.dataset.n:'? ? ?';sp.style.color=(!full&&reveal)?'var(--goldL)':''});
+  const ans={snare:1,fundu:2,repiki:0,dobrada1:3}[Q[i][0]];const op=document.getElementById('opts');op.style.display=full?'none':'';
+  [...op.children].forEach((d,k)=>{d.className=reveal?(k===ans?'ok':'no'):''});
+  document.getElementById('gridHost').style.top=full?'700px':'';
+  document.getElementById('gridHost').style.setProperty('--rowH',full?'118px':'200px');
+}};
+</script><script src="../templates/reel.js"></script></body></html>

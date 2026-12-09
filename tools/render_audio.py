@@ -60,12 +60,13 @@ def subs_for(p, bar, beat):
             return o["subdivisions"]
     return p.get("defaultSubdivisionsPerBeat", 4)
 
-def pattern_hits(p, t0, beat_dur, label, mute=()):
+def pattern_hits(p, t0, beat_dur, label, mute=(), drop_arts=()):
     """Return list of hits (time, inst, art, vel) and the pattern duration."""
     num = p["timeSignature"]["numerator"]
     hits = []
     for e in p["events"]:
         if e["instrumentId"] in mute: continue
+        if e.get("articulationId", "default") in drop_arts: continue
         n = subs_for(p, e["bar"], e["beat"])
         slot = beat_dur / n
         t = t0 + (e["bar"] * num + e["beat"]) * beat_dur + e["subdivisionIndex"] * slot
@@ -94,9 +95,11 @@ def render(spec):
     for s in spec["sections"]:
         mute = s.get("mute", [])
         beat = 60.0 / s.get("tempo", tempo)
+        if s.get("only"):
+            mute = [i for i in INST if i not in s["only"]]
         if s["type"] == "groove":
             for _ in range(s["bars"]):
-                h, d = pattern_hits(base, t, beat, "groove", mute)
+                h, d = pattern_hits(base, t, beat, "groove", mute, s.get("dropArts", ()))
                 markers.append(dict(type="groove", t=t, dur=d, bd=beat)); hits += h; t += d
         elif s["type"] == "break":
             b = breaks[s["name"].strip().lower()]
@@ -113,6 +116,22 @@ def render(spec):
                 t += d
             h, d = pattern_hits(b["pattern"], t, beat, "break", mute)
             markers.append(dict(type="break", t=t, dur=d, name=b["name"], bd=beat)); hits += h; t += d
+        elif s["type"] == "place":
+            # "Writing" a 1-bar pattern: each note is tapped in, one after another (row by row), and sounds as it lands.
+            p = breaks[s["name"].strip().lower()]["pattern"] if s.get("name") else base
+            order = s.get("order", ["fundu", "dobrada1", "snare", "repiki"])
+            evs = sorted([e for e in p["events"] if e["bar"] == 0 and e["instrumentId"] in order],
+                         key=lambda e: (order.index(e["instrumentId"]), e["beat"], e["subdivisionIndex"]))
+            dur, n = s["duration"], len(evs); placed = []
+            for k, e in enumerate(evs):
+                tp = t + dur * (k + 0.5) / n
+                sub_n = subs_for(p, 0, e["beat"])
+                placed.append(dict(inst=e["instrumentId"], art=e.get("articulationId", "default"), vel=e.get("velocity", 1.0),
+                                   beat=e["beat"], sub=e["subdivisionIndex"], subs=sub_n, roll=bool(e.get("isRoll")), tp=tp))
+                hits.append(dict(t=tp, inst=e["instrumentId"], art=e.get("articulationId", "default"),
+                                 vel=e.get("velocity", 1.0) * s.get("gain", 0.7), section="place", placed=True))
+            markers.append(dict(type="place", t=t, dur=dur + s.get("hold", 0), bd=beat, events=placed, name=s.get("name")))
+            t += dur + s.get("hold", 0)
         elif s["type"] == "silence":
             t += s["beats"] * beat
     total = t + spec.get("tail", 1.5)
