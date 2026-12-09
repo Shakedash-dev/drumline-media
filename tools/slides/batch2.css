@@ -33,3 +33,23 @@
 .kit div{display:flex;align-items:center;gap:22px;border:2px solid var(--outline);background:rgba(13,40,24,.92);border-radius:22px;padding:20px 26px;font-size:38px;font-weight:800}
 .kit i{font-style:normal;width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--g1);display:grid;place-items:center;font-size:30px;font-weight:900;flex:none}
 .kit span{margin-left:auto;font-size:26px;font-weight:600;color:var(--gray)}
+
+.stairs{display:flex;align-items:flex-end;gap:16px;height:360px}
+.stairs div{flex:1;height:var(--h);border-radius:20px 20px 8px 8px;background:var(--stepBeat);border:2px solid var(--outline);position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:16px}
+.stairs div b{font-size:52px;font-weight:900;color:var(--cream)}
+.stairs div:first-child{background:rgba(212,165,83,.22);border-color:var(--gold)}
+.stairs div.goal{background:var(--gold);border-color:var(--gold)}.stairs div.goal b{color:var(--g1)}
+.stairs div i{position:absolute;top:-46px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:26px;font-weight:700;color:var(--goldL)}
+.pdfpage{position:relative;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:"DejaVu Sans",Inter,sans-serif;color:#212121}
+.pdfpage .wm{position:absolute;left:50%;top:56%;width:70%;transform:translate(-50%,-50%);opacity:.06;pointer-events:none}
+.pdfpage .tb{background:#1a237e;color:#fff;text-align:center;padding:20px 10px 16px}
+.pdfpage .tb b{display:block;font-size:34px}.pdfpage .tb span{display:block;font-size:22px;color:#c5cae9;margin-top:4px}
+.pdfpage .panel{margin:24px 26px 12px;border:2px solid #90a4ae;background:rgba(245,245,245,.93);padding:14px 16px 10px}
+.prow{display:flex;align-items:center;height:52px;font-family:"DejaVu Sans Mono",monospace;font-size:30px}
+.prow.hd{height:46px;border-bottom:1.5px solid #546e7a;margin-bottom:6px}
+.prow .pn{width:200px;font-family:"DejaVu Sans",sans-serif;font-size:26px;font-weight:600}
+.prow.hd .pn{font-weight:800;color:#212121}
+.prow .pb{flex:1;display:flex;justify-content:space-between;padding:0 14px;border-left:1.5px solid #90a4ae;height:100%;align-items:center}
+.prow.hd .pb{justify-content:center}.prow.hd .pb b{font-size:22px}
+.prow .pb em{font-style:normal;width:24px;text-align:center}
+.pdfpage .lgd{margin:0 26px 22px;font-size:22px;color:#546e7a}.pdfpage .lgd span{font-family:"DejaVu Sans Mono",monospace;color:#212121}

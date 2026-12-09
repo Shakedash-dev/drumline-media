@@ -33,10 +33,14 @@ INST = {
  "pandeiro": {"default": ("audio/samples/Pandeiro.wav", 1.0), "slap": ("audio/samples/Pandeiro_Slap.wav", 1.0)},
  "shaker": {"default": ("audio/samples/shaker1.wav", 1.0), "shake2": ("audio/samples/shaker2.wav", 1.0)},
  "timbao": {"default": ("audio/new_samples/Timbao1.wav", 1.0), "slap": ("audio/new_samples/TimbaoSlap1.wav", 1.0), "ghost": ("audio/new_samples/Timbao1.wav", .25), "ghost_slap": ("audio/new_samples/TimbaoSlap1.wav", .25)},
+ "repiki2": {"default": ("audio/new_samples/RepiniqueLow.wav", .5), "ghost": ("audio/samples/Repiki_ghost.wav", 1.0), "rim": ("audio/samples/Repiki_Rim.wav", 1.0),
+             "rim2": ("audio/samples/Repiki_Rim2.wav", .35), "hand": ("audio/samples/Repiki_Hand.wav", .45), "buzz": ("audio/samples/Repiki_Buzz.wav", .4),
+             "slap": ("audio/samples/Repiki_Slap.wav", .45), "outside": ("audio/samples/Repiki_Outside.wav", .3), "blocked": ("audio/samples/Repiki_Blocked.wav", .55)},
+ "agogo4": {"default": ("audio/new_samples/Agogo4_Lowest.wav", 1.0), "mid1": ("audio/new_samples/Agogo4_Mid1.wav", 1.0), "mid2": ("audio/new_samples/Agogo4_Mid2.wav", 1.0), "highest": ("audio/new_samples/Agogo4_Highest.wav", 1.0)},
  "whistle": {"default": ("audio/samples/Whistle.wav", 1.0)},
 }
 # Marketing mix (owner feedback: repinique too loud). Multiplies the app's own gains.
-DEFAULT_MIX = {"repiki": 0.55, "snare": 1.15, "fundu": 1.25, "dobrada1": 1.0}
+DEFAULT_MIX = {"repiki": 0.55, "snare": 1.15, "fundu": 1.25, "dobrada1": 1.0, "tamborim": 1.8}
 DEFAULT_CALLING_GAIN = 1.6
 _cache = {}
 
@@ -82,25 +86,42 @@ def pattern_hits(p, t0, beat_dur, label, mute=(), drop_arts=()):
             hits.append(ev)
     return hits, p["bars"] * num * beat_dur
 
+def _load_rhythm(path, spec):
+    rh = json.load(open(path))
+    vols = dict(rh.get("instrumentVolumes", {})); vols.update(spec.get("volumes", {}))
+    return rh, vols, {b["name"].strip().lower(): b for b in rh["breaks"]}, rh["basePattern"]
+
 def render(spec):
-    rh = json.load(open(spec["rhythm"]))
-    tempo = spec.get("tempo", rh["tempo"])
+    rh0, vols0, breaks0, base0 = _load_rhythm(spec["rhythm"], spec)
+    tempo = spec.get("tempo", rh0["tempo"])
     beat = 60.0 / tempo
-    vols = rh.get("instrumentVolumes", {})
-    vols.update(spec.get("volumes", {}))
-    breaks = {b["name"].strip().lower(): b for b in rh["breaks"]}
-    base = rh["basePattern"]
     t = spec.get("lead", 0.0)
     hits, markers, extra = [], [], []
+    used = list(rh0["instrumentIds"])
     for s in spec["sections"]:
+        # a section may switch to another rhythm file (its own instruments, volumes and tempo)
+        if s.get("rhythm"):
+            rh, vols, breaks, base = _load_rhythm(s["rhythm"], spec)
+            used += [i for i in rh["instrumentIds"] if i not in used]
+        else:
+            rh, vols, breaks, base = rh0, vols0, breaks0, base0
+        sec_hits_start = len(hits)
         mute = s.get("mute", [])
-        beat = 60.0 / s.get("tempo", tempo)
+        beat = 60.0 / s.get("tempo", rh["tempo"] if s.get("rhythm") else tempo)
         if s.get("only"):
             mute = [i for i in INST if i not in s["only"]]
-        if s["type"] == "groove":
+        if s["type"] == "groove" and s.get("barFilter") is not None:
+            # play chosen bars of the base pattern, one after another (each counts as one bar)
+            num = base["timeSignature"]["numerator"]
+            for bi in s["barFilter"]:
+                h, _ = pattern_hits(dict(base, events=[dict(e, bar=0) for e in base["events"] if e["bar"] == bi], bars=1),
+                                    t, beat, "groove", mute, s.get("dropArts", ()))
+                d = num * beat
+                markers.append(dict(type="groove", t=t, dur=d, bd=beat, label=s.get("label"))); hits += h; t += d
+        elif s["type"] == "groove":
             for _ in range(s["bars"]):
                 h, d = pattern_hits(base, t, beat, "groove", mute, s.get("dropArts", ()))
-                markers.append(dict(type="groove", t=t, dur=d, bd=beat)); hits += h; t += d
+                markers.append(dict(type="groove", t=t, dur=d, bd=beat, label=s.get("label"))); hits += h; t += d
         elif s["type"] == "break":
             b = breaks[s["name"].strip().lower()]
             if s.get("calling") and b.get("callingAudioPath"):
@@ -120,8 +141,10 @@ def render(spec):
             # "Writing" a 1-bar pattern: each note is tapped in, one after another (row by row), and sounds as it lands.
             p = breaks[s["name"].strip().lower()]["pattern"] if s.get("name") else base
             order = s.get("order", ["fundu", "dobrada1", "snare", "repiki"])
-            evs = sorted([e for e in p["events"] if e["bar"] == 0 and e["instrumentId"] in order],
-                         key=lambda e: (order.index(e["instrumentId"]), e["beat"], e["subdivisionIndex"]))
+            pb = s.get("bar", 0)
+            key = (lambda e: (e["beat"], e["subdivisionIndex"], order.index(e["instrumentId"]))) if s.get("byTime") else \
+                  (lambda e: (order.index(e["instrumentId"]), e["beat"], e["subdivisionIndex"]))
+            evs = sorted([e for e in p["events"] if e["bar"] == pb and e["instrumentId"] in order], key=key)
             dur, n = s["duration"], len(evs); placed = []
             for k, e in enumerate(evs):
                 tp = t + dur * (k + 0.5) / n
@@ -134,11 +157,13 @@ def render(spec):
             t += dur + s.get("hold", 0)
         elif s["type"] == "silence":
             t += s["beats"] * beat
+        for h in hits[sec_hits_start:]:
+            h["vol"] = vols.get(h["inst"], 1.0)
     total = t + spec.get("tail", 1.5)
     out = np.zeros((int(total * SR) + SR, 2), np.float32)
     for hgt in hits:
         path, gain = INST[hgt["inst"]].get(hgt["art"], INST[hgt["inst"]]["default"])
-        x = load(path); g = gain * vols.get(hgt["inst"], 1.0) * hgt["vel"] * {**DEFAULT_MIX, **spec.get("instGain", {})}.get(hgt["inst"], 1.0)
+        x = load(path); g = gain * hgt.get("vol", 1.0) * hgt["vel"] * {**DEFAULT_MIX, **spec.get("instGain", {})}.get(hgt["inst"], 1.0)
         i = max(0, int(round(hgt["t"] * SR)))
         n = min(len(x), len(out) - i)
         out[i:i + n] += x[:n] * g
@@ -154,7 +179,7 @@ def render(spec):
     out[-fade:] *= np.linspace(1, 0, fade)[:, None]
     return out, dict(tempo=tempo, beat=60.0 / tempo, duration=total, markers=markers,
                      hits=sorted([{k: v for k, v in h.items()} for h in hits], key=lambda h: h["t"]),
-                     instruments=rh["instrumentIds"])
+                     instruments=used)
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1]))

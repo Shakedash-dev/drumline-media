@@ -44,10 +44,11 @@
   <div class="step">4</div>
   <div class="h2">Notation<br><span class="gold">to print.</span></div>
   <div class="body">Export the rhythm as a PDF for the ones who like paper.</div>
-  <div class="vis sheet">
-    <div class="st">Samba Reggae · Break One</div>
-    <div id="pdf"></div>
-    <div class="lg">● hit &nbsp; ◌ ghost &nbsp; r rim &nbsp; - rest</div>
+  <div class="vis pdfpage">
+    <img class="wm" src="../../brand/drums.png" alt="">
+    <div class="tb"><b>Samba Reggae - Break One</b><span>100 BPM · 4/4</span></div>
+    <div class="panel"><div id="pdf"></div></div>
+    <div class="lgd"><span>●</span> hit &nbsp;&nbsp;<span>◌</span> ghost &nbsp;&nbsp;<span>r</span> rim &nbsp;&nbsp;<span>-</span> rest</div>
   </div>
   <div class="foot"><span class="wordmark"><img src="../../brand/drums.png">Drumline</span><span>Export to PDF</span></div>
 </section>
@@ -79,9 +80,13 @@ staticGrid(document.getElementById('g2'));
 // deterministic "voice" waveform
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 document.getElementById('wave').innerHTML=Array.from({length:34},(_,i)=>{const env=Math.sin(Math.PI*(i+1)/35);return `<i style="height:${Math.round(14+env*(40+rnd()*90))}px"></i>`}).join('');
-// PDF-style notation from the real groove: ● hit, ◌ ghost, r rim, - rest (symbols as in the app's PDF export)
+// Notation in the style of the app's PDF export (pdf_exporter.dart): "Bar 1" + "beat1..4" headers, a pipe between beats,
+// instrument names and glyphs in the instrument's colour, grey rests. Symbols as in Features.md: ● hit, ◌ ghost, r rim, - rest.
+const COL={repiki:'#b71c1c',snare:'#6a1b9a',dobrada1:'#1565c0',fundu:'#2e7d32'};
 const sym=e=>!e?'-':e.articulationId==='ghost'?'◌':e.articulationId==='rim'?'r':'●';
-document.getElementById('pdf').innerHTML=[['repiki','Repinique'],['snare','Caixa'],['dobrada1','Dobrada'],['fundu','Fundu']].map(([id,n])=>
- `<div class="pr"><span class="pn">${n}</span>${[0,1,2,3].map(b=>`<span class="pb">${[0,1,2,3].map(x=>`<em>${sym(GROOVE.find(e=>e.instrumentId===id&&e.beat===b&&e.subdivisionIndex===x))}</em>`).join('')}</span>`).join('')}</div>`).join('');
+document.getElementById('pdf').innerHTML='<div class="prow hd"><span class="pn">Bar 1</span>'+[1,2,3,4].map(b=>`<span class="pb"><b>beat${b}</b></span>`).join('')+'</div>'+
+ [['repiki','Repinique'],['snare','Caixa'],['dobrada1','Dobrada'],['fundu','Fundu']].map(([id,n])=>
+ `<div class="prow"><span class="pn" style="color:${COL[id]}">${n}</span>${[0,1,2,3].map(b=>`<span class="pb">${[0,1,2,3].map(x=>{const e=GROOVE.find(e=>e.instrumentId===id&&e.beat===b&&e.subdivisionIndex===x);
+   return `<em style="color:${e?COL[id]:'#a0a0a0'};opacity:${e&&e.velocity<1?Math.max(.45,e.velocity):1}">${sym(e)}</em>`}).join('')}</span>`).join('')}</div>`).join('');
 </script>
 </body></html>

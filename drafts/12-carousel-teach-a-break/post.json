@@ -25,7 +25,7 @@
     "1. The pattern: a step grid with a row for every drum.",
     "2. Your call, recorded: a record button and a voice waveform labelled 'Break One!'.",
     "3. The words on screen: the break name with its words shown underneath.",
-    "4. Notation to print: a PDF-style sheet with dots for hits, circles for ghost notes and dashes for rests.",
+    "4. Notation to print: the app's PDF layout, one bar with beat columns, coloured rows per drum, dots for hits, circles for ghost notes, r for rim and dashes for rests.",
     "5. One file for the whole band: a group chat with a .drumline file shared.",
     "Drumline: Write it. Share it. Play it. Know a band leader? Send them this."
   ],

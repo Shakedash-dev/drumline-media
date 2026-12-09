@@ -1,13 +1,13 @@
 // Deterministic reel renderer: window.renderFrame(t) paints the stage for time t (s).
 // Needs window.TL (timeline from render_audio.py) and window.REEL (scene config).
-const NAMES={repiki:'Repinique',snare:'Caixa',dobrada1:'Dobrada',dobrada2:'Dobrada 2',fundu:'Fundu',tamborim:'Tamborim',agogo1:'Agogô',timbao:'Timbau',pandeiro:'Pandeiro',shaker:'Shaker'};
-const ORDER=['repiki','snare','tamborim','agogo1','dobrada2','dobrada1','fundu','timbao','pandeiro','shaker'];
+const NAMES={repiki:'Repinique',repiki2:'Repinique 2',snare:'Caixa',dobrada1:'Dobrada',dobrada2:'Dobrada 2',fundu:'Fundu',tamborim:'Tamborim',agogo1:'Agogô',agogo4:'Agogô 4',timbao:'Timbau',pandeiro:'Pandeiro',shaker:'Shaker'};
+const ORDER=['repiki','repiki2','snare','tamborim','agogo1','agogo4','pandeiro','shaker','timbao','dobrada2','dobrada1','fundu'];
 const TAG=a=>{const w=a.replace(/_/g,' ').split(' ');return (w.length>1?w[0][0]+w[w.length-1][0]:a.slice(0,2)).toUpperCase()};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 let rows={},gridEl,curKey='';
-function insts(){return ORDER.filter(i=>TL.instruments.includes(i))}
+function insts(){return (REEL.order||ORDER).filter(i=>TL.instruments.includes(i))}
 function buildGrid(host){
   gridEl=el('div','grid');host.appendChild(gridEl);
   for(const i of insts()){
@@ -15,7 +15,7 @@ function buildGrid(host){
     const m=el('div','ms','M');lab.appendChild(m);let so=null;if(REEL.showSolo){so=el('div','ms','S');lab.appendChild(so)}
     lab.appendChild(el('span','',(REEL.names||{})[i]||NAMES[i]));
     const cells=el('div','cells');r.appendChild(lab);r.appendChild(cells);gridEl.appendChild(r);
-    rows[i]={r,m,so,cells};
+    r.dataset.inst=i;rows[i]={r,m,so,cells};
   }
 }
 function markerAt(t){let m=TL.markers[0];for(const x of TL.markers){if(x.t<=t+1e-6)m=x}return m}

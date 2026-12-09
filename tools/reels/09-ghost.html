@@ -1,18 +1,21 @@
-<!doctype html><html><head><meta charset="utf-8">\n<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
-<style>#gridHost{--labW:340px}</style>
-<body><div id="stage" class="stage grain">
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
+<style>#gridHost{--labW:330px}</style>
+<body><div id="stage" class="stage grain dense">
 <div id="gridHost"></div>
 <div class="pill2">Ghost notes <span class="tog"><span id="off" class="on">OFF</span><span id="on">ON</span></span></div>
+<div class="rhy" style="top:1340px">Ladeira · samba reggae with timbal</div>
 </div>
 <script>
-// Base Rhythm @104: caixa without ghost notes (2 bars) · caixa with ghosts (2) · full band (2) · end card over 1 more bar
-const B=60/104*4;
-window.REEL={showSolo:true,solos:[{inst:'snare',from:0,to:4*B}],cues:[
- {from:0,to:2*B,in:0.001,cls:'top',html:'<div class="h1">Something\'s<br><span class="gold">missing.</span></div>'},
- {from:0.4,to:2*B,cls:'sub body',css:'top:1360px',html:'A caixa groove with no ghost notes.'},
- {from:2*B,to:4*B,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Ghost notes:<br><span class="gold">on.</span></div>'},
- {from:2*B,to:4*B,cls:'sub body',css:'top:1360px',html:'Same hits. Soft notes fill the gaps.'},
- {from:4*B,to:6*B,cls:'top',html:'<div class="h1">Now with<br><span class="gold">the band.</span></div>'},
- {from:6*B,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Hear the<br>difference?</div><div class="body">In Drumline, long-press an empty step:<br>“Fill ghosts to end of bar”.</div><span class="chip gold">Drumline · link in bio</span>'}
-],onFrame(t){const on=t>=2*B;document.getElementById('on').className=on?'on':'';document.getElementById('off').className=on?'':'on'}};
+// Ladeira @100: caixa without ghost notes (2 bars) · caixa with ghosts (2) · full band (2) · end card on 1 more bar
+const mk=l=>TL.markers.filter(m=>m.label===l);
+const ON=mk('on')[0].t, F=mk('full'), FT=F[0].t, END=F[F.length-1].t;
+window.REEL={showSolo:true,names:{dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},solos:[{inst:'snare',from:0,to:FT}],cues:[
+ {from:0,to:ON,in:0.001,cls:'top',html:'<div class="h1">Something\'s<br><span class="gold">missing.</span></div>'},
+ {from:0.4,to:ON,cls:'sub body',css:'top:1420px',html:'A caixa groove with no ghost notes.'},
+ {from:ON,to:FT,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Ghost notes:<br><span class="gold">on.</span></div>'},
+ {from:ON,to:FT,cls:'sub body',css:'top:1420px',html:'Same hits. Soft notes fill the gaps.'},
+ {from:FT,to:END,cls:'top',html:'<div class="h1">Now with<br><span class="gold">the band.</span></div>'},
+ {from:END,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Hear the<br>difference?</div><div class="body">In Drumline, long-press an empty step:<br>“Fill ghosts to end of bar”.</div><span class="chip gold">Drumline · link in bio</span>'}
+],onFrame(t){const on=t>=ON;document.getElementById('on').className=on?'on':'';document.getElementById('off').className=on?'':'on'}};
 </script><script src="../templates/reel.js"></script></body></html>

@@ -55,3 +55,15 @@
 .prog{position:absolute;left:60px;right:60px;top:1250px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .prog div{border-radius:20px;border:2px solid var(--outline);padding:22px 10px;text-align:center;font-size:30px;font-weight:800;color:var(--gray)}
 .prog div.on{background:var(--gold);border-color:var(--gold);color:var(--g1)}
+/* batch 2, round 2 */
+.opts2{position:absolute;left:60px;right:60px;top:1020px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.opts2 div{border:3px solid var(--outline);border-radius:30px;padding:46px 30px;font-size:58px;font-weight:900;letter-spacing:-.02em;background:rgba(13,40,24,.9);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.opts2 div i{font-style:normal;font-size:28px;font-weight:800;color:var(--gray);letter-spacing:.14em}
+.opts2 div.ok{background:var(--gold);border-color:var(--gold);color:var(--g1)}.opts2 div.ok i{color:var(--g1)}
+.opts2 div.no{opacity:.3}
+.rhy{position:absolute;left:70px;top:1330px;font-size:32px;font-weight:700;color:var(--gray)}
+.dense #gridHost{--rowH:66px;top:560px}
+.dense #gridHost .lab{font-size:28px}.dense #gridHost .ms{width:34px;height:34px;font-size:18px}.dense #gridHost .row+.row{margin-top:10px}.dense #gridHost .cell{font-size:13px;border-radius:8px}
+.prog5{position:absolute;left:60px;right:60px;top:1250px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.prog5 div{border-radius:18px;border:2px solid var(--outline);padding:20px 4px;text-align:center;font-size:25px;font-weight:800;color:var(--gray);line-height:1.15}
+.prog5 div.on{background:var(--gold);border-color:var(--gold);color:var(--g1)}

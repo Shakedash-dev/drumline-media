@@ -1,18 +1,22 @@
-<!doctype html><html><head><meta charset="utf-8">\n<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
-<body><div id="stage" class="stage grain">
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
+<body><div id="stage" class="stage grain dense">
 <div id="gridHost"></div>
-<div class="prog" id="prog"><div>Fundu</div><div>Dobrada</div><div>Caixa</div><div>Repinique</div></div>
+<div class="prog5" id="prog"><div>Surdos</div><div>Caixa</div><div>Repinique</div><div>Tamborim</div><div>Agogô +<br>shaker</div></div>
+<div class="rhy" style="top:1400px">Avenida · escola-style samba</div>
 </div>
 <script>
-// Base Rhythm @110: fundu (1 bar) · + dobrada (1) · + caixa (2) · + repinique (2) · full band keeps going (1) · end card (1)
-const B=60/110*4;const T=[0,1,2,4,6].map(x=>x*B);
-window.REEL={mutes:[{inst:'dobrada1',from:0,to:T[1]},{inst:'snare',from:0,to:T[2]},{inst:'repiki',from:0,to:T[3]}],cues:[
- {from:0,to:T[1],in:0.001,cls:'top',html:'<div class="h1">One drum<br><span class="gold">at a time.</span></div>'},
- {from:T[1],to:T[2],in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">dobrada.</span></div>'},
- {from:T[2],to:T[3],in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">caixa.</span></div>'},
- {from:T[3],to:T[4],in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">repinique.</span></div>'},
- {from:T[4],to:T[4]+B,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">That\'s a<br><span class="gold">bateria.</span></div>'},
- {from:T[4]+B,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Hear how it\'s<br>built.</div><div class="body">Mute and unmute any drum in Drumline.<br>Which one would you miss most?</div><span class="chip gold">Drumline · link in bio</span>'}
-],onFrame(t){let i=0;for(let k=1;k<4;k++)if(t>=T[k])i=k;
+// Avenida @112: surdos · + caixa · + repinique · + tamborim · full band (agogô + shaker join), 1 bar each; end card on the last full bar
+const mk=l=>TL.markers.filter(m=>m.label===l);
+const T=['L1','L2','L3','L4','full'].map(l=>mk(l)[0].t);const FULL=mk('full');const END=FULL[FULL.length-1].t;
+window.REEL={names:{dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},
+ mutes:[{inst:'snare',from:0,to:T[1]},{inst:'repiki',from:0,to:T[2]},{inst:'tamborim',from:0,to:T[3]},{inst:'agogo1',from:0,to:T[4]},{inst:'shaker',from:0,to:T[4]}],cues:[
+ {from:0,to:T[1],in:0.001,cls:'top',html:'<div class="h1">Start with<br><span class="gold">the surdos.</span></div>'},
+ {from:T[1],to:T[2],in:0.08,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">caixa.</span></div>'},
+ {from:T[2],to:T[3],in:0.08,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">repinique.</span></div>'},
+ {from:T[3],to:T[4],in:0.08,pop:true,dy:0,cls:'top',html:'<div class="h1">Add the<br><span class="gold">tamborim.</span></div>'},
+ {from:T[4],to:END,in:0.08,pop:true,dy:0,cls:'top',html:'<div class="h1">Agogô, shaker:<br><span class="gold">that\'s a bateria.</span></div>'},
+ {from:END,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Hear how it\'s<br>built.</div><div class="body">Mute and unmute any drum in Drumline.<br>Which one would you miss most?</div><span class="chip gold">Drumline · link in bio</span>'}
+],onFrame(t){let i=0;for(let k=1;k<5;k++)if(t>=T[k])i=k;
   [...document.getElementById('prog').children].forEach((d,k)=>d.className=k<=i?'on':'')}};
 </script><script src="../templates/reel.js"></script></body></html>

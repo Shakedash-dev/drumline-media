@@ -1,30 +1,34 @@
-<!doctype html><html><head><meta charset="utf-8">\n<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css"></head>
 <body><div id="stage" class="stage grain quiz">
-<div class="qnum" id="qnum">Ear test · 1/4</div>
+<div class="qnum" id="qnum">Ear test · 1/3 · hard mode</div>
 <div id="gridHost"></div>
-<div class="opts" id="opts"><div><i>A</i>Repinique</div><div><i>B</i>Caixa</div><div><i>C</i>Fundu</div><div><i>D</i>Dobrada</div></div>
+<div class="opts2" id="opts"><div><i>A</i><span></span></div><div><i>B</i><span></span></div></div>
+<div class="rhy" id="rhy"></div>
 </div>
 <script>
-// Base Rhythm @116. Each drum: 1 bar "which drum?" + 1 bar reveal. Order: caixa, fundu, repinique, dobrada. Then full band + end card.
-const B=60/116*4;
-const Q=[['snare','Caixa'],['fundu','Fundu'],['repiki','Repinique'],['dobrada1','Dobrada']];
-const ASK=['Can you name<br><span class="gold">this drum?</span>','And<br><span class="gold">this one?</span>','Getting<br><span class="gold">harder…</span>','Last one.<br><span class="gold">Careful.</span>'];
+// Three rounds, each one drum played alone from a different rhythm (testing rhythms: Avenida, Mare Alta, Ladeira).
+// Each round = one 2-bar pass: bar 1 asks, bar 2 reveals. Then Ladeira's full band, end card on its 2nd bar.
+const mk=l=>TL.markers.find(m=>m.label===l);
+const R=[{l:'q1',inst:'tamborim',opts:['Tamborim','Repinique'],ok:0,ask:'Tamborim or<br><span class="gold">repinique?</span>',rhy:'Avenida · escola samba'},
+         {l:'q2',inst:'dobrada1',opts:['Fundu','Dobrada'],ok:1,ask:'Fundu or<br><span class="gold">dobrada?</span>',rhy:'Mare Alta · samba reggae'},
+         {l:'q3',inst:'timbao',opts:['Repinique','Timbau'],ok:1,ask:'Repinique<br><span class="gold">or timbau?</span>',rhy:'Ladeira · samba reggae with timbal'}];
 const cues=[];
-Q.forEach((q,i)=>{cues.push({from:2*i*B,to:(2*i+1)*B,in:i?0.2:0.001,cls:'top',html:'<div class="h1">'+ASK[i]+'</div>'});
-  cues.push({from:(2*i+1)*B,to:(2*i+2)*B,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">'+q[1]+'<span class="gold">.</span></div>'})});
-cues.push({from:8*B,to:9*B,cls:'top',html:'<div class="h1">All four.<br><span class="gold">Together.</span></div>'});
-cues.push({from:9*B,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">4 out of 4?</div><div class="body">Comment your score.<br>In Drumline, Solo any drum to learn its part.</div><span class="chip gold">Drumline · link in bio</span>'});
-window.REEL={cues,onFrame(t){
-  const i=Math.min(3,Math.floor(t/(2*B)));const reveal=(t%(2*B))>=B;const full=t>=8*B;
-  document.getElementById('qnum').textContent=full?'The whole groove':'Ear test · '+(i+1)+'/4';
-  const order=['repiki','snare','dobrada1','fundu'];
-  document.querySelectorAll('#gridHost .row').forEach((r,k)=>{const me=order[k]===Q[i][0];
-    r.style.display=(full||me)?'':'none';
-    const sp=r.querySelector('.lab span');if(!sp.dataset.n)sp.dataset.n=sp.textContent;
+R.forEach((r,i)=>{const m=mk(r.l),h=m.dur/2;r.m=m;
+  cues.push({from:m.t,to:m.t+h,in:i?0.15:0.001,cls:'top',html:'<div class="h1">'+r.ask+'</div>'});
+  cues.push({from:m.t+h,to:m.t+m.dur,in:0.08,pop:true,dy:0,cls:'top',html:'<div class="h1">'+r.opts[r.ok]+'<span class="gold">.</span></div>'})});
+const F=mk('full');
+cues.push({from:F.t,to:F.t+F.dur/2,cls:'top',html:'<div class="h1">All together:<br><span class="gold">Ladeira.</span></div>'});
+cues.push({from:F.t+F.dur/2,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">3 out of 3?</div><div class="body">Comment your score.<br>In Drumline, Solo any drum to learn its part.</div><span class="chip gold">Drumline · link in bio</span>'});
+window.REEL={cues,names:{dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},onFrame(t){
+  let i=0;R.forEach((r,k)=>{if(t>=r.m.t)i=k});const r=R[i];const full=t>=F.t;const reveal=!full&&t>=r.m.t+r.m.dur/2;
+  document.getElementById('qnum').textContent=full?'The whole band':'Ear test · '+(i+1)+'/3 · hard mode';
+  document.getElementById('rhy').textContent=full?'':r.rhy;
+  const op=document.getElementById('opts');op.style.display=full?'none':'';
+  [...op.children].forEach((d,k)=>{d.querySelector('span').textContent=r.opts[k];d.className=reveal?(k===r.ok?'ok':'no'):''});
+  document.querySelectorAll('#gridHost .row').forEach(row=>{const id=row.dataset.inst;const me=id===r.inst;
+    row.style.display=(full||me)?'':'none';const sp=row.querySelector('.lab span');if(!sp.dataset.n)sp.dataset.n=sp.textContent;
     sp.textContent=(full||reveal)?sp.dataset.n:'? ? ?';sp.style.color=(!full&&reveal)?'var(--goldL)':''});
-  const ans={snare:1,fundu:2,repiki:0,dobrada1:3}[Q[i][0]];const op=document.getElementById('opts');op.style.display=full?'none':'';
-  [...op.children].forEach((d,k)=>{d.className=reveal?(k===ans?'ok':'no'):''});
-  document.getElementById('gridHost').style.top=full?'700px':'';
-  document.getElementById('gridHost').style.setProperty('--rowH',full?'118px':'200px');
+  const gh=document.getElementById('gridHost');gh.style.top=full?'560px':'';gh.style.setProperty('--rowH',full?'78px':'200px');
 }};
 </script><script src="../templates/reel.js"></script></body></html>
