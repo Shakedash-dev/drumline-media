@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css">
+<style>
+/* Version A: a floating "screen recording" of Drumline's playback screen (layout and colours from playback_screen.dart / BrazilColors) */
+html,body{background:transparent!important;margin:0}
+#ov{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Roboto,Inter,system-ui,sans-serif}
+.phone{position:absolute;left:574px;top:120px;width:450px;height:975px;border-radius:52px;background:#050a08;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.08)}
+.scr{position:relative;width:390px;height:844px;transform:scale(1.103);transform-origin:0 0;background:#071510;color:#F5F0E1;border-radius:40px;overflow:hidden}
+.sb{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.ab{height:56px;display:flex;align-items:center;padding:0 4px 0 8px;gap:2px}
+.ab .t{flex:1;font-size:21px;font-weight:500;margin-left:6px}
+.ab svg{width:22px;height:22px;fill:#F5F0E1;margin:0 7px}
+.ts{background:#1B4D3E;border-radius:8px;padding:3px 7px;font-weight:700;font-size:14px;margin-right:4px}
+.sub{text-align:center;font-size:12px;color:rgba(245,240,225,.35);letter-spacing:.4px;margin-top:4px}
+.bpm{text-align:center;font-size:30px;font-weight:700;color:#D4A553;margin:14px 0 14px}
+.steps{display:flex;justify-content:center;align-items:center;height:30px}
+.steps i{width:14px;margin:0 2px;border-radius:3px;background:#122820;height:14px}
+.steps i.b{background:#1A3D2E;height:20px}
+.steps i.on{height:28px;background:#D4A553}.steps i.on.brk{background:#5B79B8}
+.chips{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.chip2{padding:6px 14px;border-radius:16px;background:#1A3D2E;font-size:14px;font-weight:500}
+.chip2.up{border:1px solid rgba(91,121,184,.6)}
+.chip2.hl{background:rgba(91,121,184,.3);border:2px solid #5B79B8;color:#5B79B8;font-weight:700}
+.brks{padding:16px 16px 0}
+.brks h4{margin:0 0 8px;font-size:14px;font-weight:500;color:#C9C4B4}
+.bw{display:flex;flex-wrap:wrap;gap:8px}
+.bb{display:inline-flex;align-items:center;gap:6px;background:#1B4D3E;border-radius:20px;padding:9px 16px 9px 12px;font-size:14px;font-weight:500;position:relative}
+.bb svg{width:16px;height:16px;fill:#F5F0E1}
+.bb.act{background:#2a6a55}
+.bottom{position:absolute;left:0;right:0;bottom:0;padding:0 32px 10px}
+.tline{text-align:center;font-size:16px;font-weight:500}.tline b{color:#D4A553;text-decoration:underline;margin-left:8px}
+.srow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sl{flex:1;height:4px;border-radius:2px;background:rgba(212,165,83,.3);position:relative;margin:0 8px}
+.sl i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#D4A553}
+.sl b{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#D4A553;transform:translate(-50%,-50%)}
+.sq{width:48px;height:48px;border-radius:12px;background:#B8862D;display:grid;place-items:center}
+.sq svg{width:24px;height:24px;fill:#F5F0E1}
+.play{width:80px;height:80px;border-radius:50%;background:#CF6679;margin:16px auto 8px;display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.play svg{width:40px;height:40px;fill:#fff}
+.info{position:absolute;left:16px;bottom:16px;width:36px;height:36px;border-radius:50%;background:#1A3D2E;display:grid;place-items:center;font-size:16px;color:#F5F0E1}
+.touch{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7);pointer-events:none;display:none}
+.lbl{position:absolute;left:62px;width:480px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+.lbl .h{font-family:var(--font);font-weight:900;font-size:78px;letter-spacing:-.03em;line-height:1}
+.lbl .s{font-family:var(--font);font-weight:700;font-size:34px;margin-top:16px;color:#F5F0E1}
+.lbl .g{color:#E8C97B}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:180px;background:radial-gradient(110% 70% at 50% 42%,rgba(22,64,48,.94) 0%,rgba(13,40,24,.96) 50%,rgba(7,21,16,.98) 100%);font-family:var(--font)}
+.end img{width:700px}.end .h1{font-size:112px;margin-top:30px}.end .body{font-size:46px;margin-top:22px}.end .chip{font-size:36px;margin-top:44px}
+</style></head><body><div id="ov">
+<div class="lbl" id="lbl" style="top:230px"></div>
+<div class="phone" id="phone"><div class="scr">
+  <div class="sb"><span id="clock">12:40</span><span>▾ ▴ ▮</span></div>
+  <div class="ab"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span class="t">Merengue</span><span class="ts">4/4</span>
+    <svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></div>
+  <div class="sub">Merengue</div>
+  <div class="bpm">105 BPM</div>
+  <div class="steps" id="steps"></div>
+  <div class="chips" id="chips"></div>
+  <div class="brks"><h4>Breaks</h4><div class="bw" id="bw"></div></div>
+  <div class="bottom">
+    <div class="tline">Tempo<b>105 BPM</b></div>
+    <div class="srow"><div class="sl"><i style="width:32.1%"></i><b style="left:32.1%"></b></div>
+      <div class="sq"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></div>
+      <div class="sq"><svg viewBox="0 0 24 24"><path d="M10 3h4l4.2 17H5.8L10 3zm1 3l-1.4 6h4.8L13 6h-2z"/></svg></div></div>
+    <div class="play"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></div>
+  </div>
+  <div class="info">i</div>
+  <div class="touch" id="touch"></div>
+</div></div>
+<div class="end" id="end" style="display:none"><img src="../../brand/drums.png"><div class="h1">Practice<br><span class="gold">anywhere.</span></div><div class="body">Your band's rhythms, always on your phone.<br><b class="goldL">Where should I practice next? 👇</b></div><span class="chip gold">Drumline · link in bio</span></div>
+</div>
+<script>
+const BR=['Short opening','Break 1','Break 2','Break 3','Break 4','Break 5','Boiada opening','Closing','Closings & opening'];
+const IC={o:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>'};
+const bw=document.getElementById('bw');
+bw.innerHTML=BR.map(n=>`<span class="bb" data-n="${n}">${/opening$/.test(n)&&!/&/.test(n)?IC.o:n==='Closing'?IC.c:IC.r}${n}</span>`).join('');
+const steps=document.getElementById('steps');steps.innerHTML=Array.from({length:16},(_,i)=>`<i class="${i%4===0?'b':''}"></i>`).join('');
+const M=TL.markers, END=M.find(m=>m.type==='break').t+M.find(m=>m.type==='break').dur+0.08, TAP=M.find(m=>m.type==='calling').t-0.55;
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function mk(t){let m=M[0];for(const x of M)if(x.t<=t+1e-6)m=x;return m}
+window.renderFrame=function(t){
+  const m=mk(t);const bd=m.bd||TL.beat;const bar=4*bd;const rel=Math.max(0,t-m.t);const bi=Math.floor(rel/bar);const pos=(rel-bi*bar)/bd;
+  const step=Math.floor(pos*4);const inBreak=m.type==='break';
+  [...steps.children].forEach((e,i)=>{e.className=(i%4===0?'b':'')+(i===step?' on'+(inBreak?' brk':''):'')});
+  let chips=`<span class="chip2">Bar ${inBreak?bi+1:1}</span>`;
+  if(inBreak)chips+=`<span class="chip2 hl">Break 2</span>`;else if(m.type==='calling'||m.type==='countin')chips+=`<span class="chip2 up">Next: Break 2</span>`;
+  document.getElementById('chips').innerHTML=chips;
+  // tap on "Break 2"
+  const b2=bw.querySelector('[data-n="Break 2"]');const tk=(t-TAP)/0.45;b2.className='bb'+(tk>=0&&tk<1?' act':'');
+  const touch=document.getElementById('touch');
+  if(tk>=-0.3&&tk<1){const r=b2.getBoundingClientRect(),s=document.querySelector('.scr').getBoundingClientRect(),k=1.103;
+    touch.style.display='';touch.style.left=((r.left-s.left)/k+(r.width/k)/2-35)+'px';touch.style.top=((r.top-s.top)/k+(r.height/k)/2-35)+'px';
+    touch.style.opacity=tk<0?0.6:1-tk;touch.style.transform=`scale(${tk<0?0.85:0.85+0.5*tk})`}else touch.style.display='none';
+  // left labels
+  const L=document.getElementById('lbl');let h='';
+  if(t<TAP)h='<div class="h">Airport<br>practice <span class="g">✈︎</span></div><div class="s">Merengue · 105 BPM<br>I play the caixa.</div>';
+  else if(!inBreak&&t<END)h='<div class="h">Tap<br><span class="g">Break 2.</span></div><div class="s">Call, then the whistle<br>counts me in.</div>';
+  else if(t<END)h='<div class="h">Break 2.<br><span class="g">5 bars.</span></div><div class="s">Bar '+(bi+1)+' of 5</div>';
+  L.innerHTML=h;
+  const e=document.getElementById('end');const ek=ease((t-END)/0.35);e.style.display=t>=END?'':'none';e.style.opacity=ek;
+};
+</script></body></html>
