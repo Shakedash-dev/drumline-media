@@ -88,6 +88,6 @@ window.renderFrame=function(t){
   const bpm=document.getElementById('bpm');if(bpm)bpm.textContent=Math.round(60/(m.bd||TL.beat))+' BPM';
   // whistle count-in big numbers
   const ci=document.getElementById('countin');if(ci){const w=TL.hits.filter(h=>h.whistle&&t>=h.t&&t<h.t+(h.bd||TL.beat)*0.95).pop();
-    if(w&&REEL.countin!==false){const k=(t-w.t)/((w.bd||TL.beat)*0.95);ci.style.display='';ci.textContent=w.whistle;ci.style.opacity=1-k*k;ci.style.transform=`translate(-50%,-50%) scale(${1.25-0.25*ease(k*3)})`}else ci.style.display='none'}
+    if(w&&(typeof REEL.countin==='function'?REEL.countin(t):REEL.countin!==false)){const k=(t-w.t)/((w.bd||TL.beat)*0.95);ci.style.display='';ci.textContent=w.whistle;ci.style.opacity=1-k*k;ci.style.transform=`translate(-50%,-50%) scale(${1.25-0.25*ease(k*3)})`}else ci.style.display='none'}
   if(REEL.onFrame)REEL.onFrame(t,m);
 };

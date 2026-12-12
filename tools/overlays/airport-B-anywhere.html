@@ -26,16 +26,17 @@ html,body{background:transparent!important;margin:0}
 <div id="countin" style="display:none"></div>
 </div>
 <script>
-const M=TL.markers, C=M.find(m=>m.type==='calling'), CI=M.find(m=>m.type==='countin'), BRK=M.find(m=>m.type==='break'), BEND=BRK.t+BRK.dur, END=TL.stop||(BEND+0.08);
-window.REEL={names:{repiki:'Repinique · me'},chipName:(m,txt)=>m.type==='break'?'Break 2':(m.type==='calling'||m.type==='countin'?'Next: Break 2':'Merengue · 105 BPM'),cues:[
+const M=TL.markers, C=M.find(m=>m.type==='calling'), CI=M.find(m=>m.type==='countin'), BRK=M.find(m=>m.type==='break'&&m.name==='Break 2'), BEND=BRK.t+BRK.dur, CL=M.find(m=>m.type==='break'&&m.name==='Closing'), END=TL.stop||(BEND+0.08);
+window.REEL={names:{repiki:'Repinique · me'},countin:t=>t<BRK.t,chipName:(m,txt)=>m.type==='break'?m.name:((m.type==='calling'||m.type==='countin')&&m.name==='Break 2'?'Next: Break 2':'Merengue · 105 BPM'),cues:[
  {from:0,to:C.t,in:0.001,cls:'top',html:'<div class="h1">Practice<br><span class="gold">anywhere.</span></div>'},
  {from:C.t,to:CI.t,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Here comes<br><span class="gold">Break 2…</span></div>'},
  {from:BRK.t,to:BEND,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Break 2.<br><span class="gold">Locked in.</span></div>'},
- {from:BEND,to:END,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Back to<br><span class="gold">the groove.</span></div>'},
+ {from:BEND,to:CL.t,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Back to<br><span class="gold">the groove.</span></div>'},
+ {from:CL.t,to:END,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">And the<br><span class="gold">closing.</span></div>'},
  {from:END,in:0.35,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Practice<br><span class="gold">anywhere.</span></div><div class="body">Your band\'s rhythms, always on your phone.<br><b class="goldL">Where should I practice next? 👇</b></div><span class="chip gold">Drumline · link in bio</span>'}
 ],onFrame(t,m){
   const bp=document.getElementById('barpill');
-  if(m.type==='break'){const k=Math.min(5,Math.floor((t-m.t)/(4*m.bd))+1);bp.style.display='';bp.textContent='Bar '+k+' / 5'}else bp.style.display='none';
+  if(m.type==='break'){const N=Math.round(m.dur/(4*m.bd));const k=Math.min(N,Math.floor((t-m.t)/(4*m.bd))+1);bp.style.display='';bp.textContent='Bar '+k+' / '+N}else bp.style.display='none';
   document.getElementById('loc').style.display=t>=END?'none':'';
 }};
 </script><script src="../templates/reel.js"></script></body></html>
