@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css">
+<style>
+/* Boat Reel, version 2: "No drum? Use your hands." A beat wheel shows the caixa part of the current bar; it pulses on every hit. */
+html,body{background:transparent!important;margin:0}
+#ov{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--font)}
+.head{position:absolute;left:60px;right:60px;top:150px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.head .k{font-size:30px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--goldL)}
+.head .h{font-size:100px;font-weight:900;letter-spacing:-.035em;line-height:.95;margin-top:8px}
+.wheel{position:absolute;left:706px;top:500px;width:340px;height:340px}
+.wheel svg{width:100%;height:100%;overflow:visible}
+.ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.ctr b{font-size:38px;font-weight:900;letter-spacing:-.02em}.ctr span{font-size:24px;font-weight:700;color:var(--goldL);margin-top:4px}
+.ctr i{font-style:normal;font-size:19px;font-weight:600;color:#DCD6C4;margin-top:6px}
+.tag{position:absolute;left:60px;top:430px;font-size:26px;font-weight:800;color:var(--goldL);background:rgba(7,21,16,.75);border:2px solid var(--gold);border-radius:999px;padding:6px 18px}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:180px;background:radial-gradient(110% 70% at 50% 42%,rgba(22,64,48,.95) 0%,rgba(13,40,24,.97) 50%,rgba(7,21,16,.99) 100%);color:var(--cream)}
+.end img{width:700px}.end .h1{font-size:112px;margin-top:30px}.end .body{font-size:44px;margin-top:22px}.end .chip{font-size:36px;margin-top:44px}
+</style></head><body><div id="ov"><div style="position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(4,12,9,.62),rgba(4,12,9,.35) 55%,rgba(4,12,9,0))"></div>
+<div class="head" id="head"></div>
+<div class="tag" id="tag">📍 Boat · Philippines</div>
+<div class="wheel"><svg viewBox="-220 -220 440 440" id="svg"></svg><div class="ctr"><b>Caixa</b><span id="sec">Count In</span><i>Crush House · 100 BPM</i></div></div>
+<div class="end" id="end" style="display:none"><img src="../../brand/drums.png"><div class="h1">Practice<br><span class="gold">anywhere.</span></div><div class="body">Your band's rhythms, always on your phone.<br><b class="goldL">Where should I practice next? 👇</b></div><span class="chip gold">Drumline · link in bio</span></div>
+</div>
+<script>
+const M=TL.markers, CI=M.find(m=>m.name==='Count In'), G=M.find(m=>m.type==='groove'), END=TL.stop;
+const SN=TL.hits.filter(h=>h.inst==='snare');
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const svg=document.getElementById('svg');
+function mk(t){let m=M[0];for(const x of M)if(x.t<=t+1e-6)m=x;return m}
+window.renderFrame=function(t){
+  const m=mk(t), bd=m.bd||TL.beat, bar=4*bd, rel=Math.max(0,t-m.t), bi=Math.floor(rel/bar), t0=m.t+bi*bar;
+  const pos=t>=M[0].t?(t-t0)/bar:-1;
+  // this bar's caixa hits by 16th slot
+  const hits={};SN.forEach(h=>{if(h.t>=t0-0.002&&h.t<t0+bar-0.002){const s=Math.round((h.t-t0)/(bd/4));hits[s]=h}});
+  let g='<circle r="200" fill="rgba(7,21,16,.72)" stroke="rgba(212,165,83,.5)" stroke-width="3"/>';
+  for(let s=0;s<16;s++){const a=(s/16)*2*Math.PI-Math.PI/2,R=168,x=Math.cos(a)*R,y=Math.sin(a)*R,h=hits[s];
+    const big=s%4===0;let r=big?15:11,fill='rgba(61,90,77,.55)',stroke='none';
+    if(h){fill=h.art==='ghost'?'#5B79B8':(h.art==='rim'?'#E8C97B':'#D4A553');r=big?19:15;
+      const dt=t-h.t;if(dt>=0&&dt<0.22){const k=1-dt/0.22;r*=1+0.6*k;stroke=`rgba(255,240,200,${k})`}}
+    g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="6"/>`}
+  if(pos>=0&&t<END){const a=pos*2*Math.PI-Math.PI/2;g+=`<line x1="0" y1="0" x2="${(Math.cos(a)*130).toFixed(1)}" y2="${(Math.sin(a)*130).toFixed(1)}" stroke="#F5F0E1" stroke-width="6" stroke-linecap="round" opacity=".9"/><circle r="10" fill="#F5F0E1"/>`}
+  // pulse ring on any caixa hit
+  const last=SN.filter(h=>h.t<=t).pop();if(last&&t-last.t<0.18){const k=1-(t-last.t)/0.18;g=`<circle r="${200+30*(1-k)}" fill="none" stroke="rgba(232,201,123,${0.7*k})" stroke-width="8"/>`+g}
+  svg.innerHTML=g;
+  document.getElementById('sec').textContent=t<G.t?'Count In':'Groove';
+  const H=document.getElementById('head');let k='',h='';
+  if(t<CI.t){k='Hard mode';h='No drum?<br><span class="gold">Use your hands.</span>'}
+  else if(t<G.t){k='Count In';h='Hands on<br><span class="gold">thighs.</span>'}
+  else if(t<G.t+9.6){k='Groove';h='Every hit<br><span class="gold">still counts.</span>'}
+  else if(t<END){k='Crush House';h='Caixa,<br><span class="gold">on a boat.</span>'}
+  H.innerHTML=t<END?`<div class="k">${k}</div><div class="h">${h}</div>`:'';
+  document.getElementById('tag').style.display=t>=END?'none':'';
+  const e=document.getElementById('end');e.style.display=t>=END?'':'none';e.style.opacity=ease((t-END)/0.45);
+};
+</script></body></html>

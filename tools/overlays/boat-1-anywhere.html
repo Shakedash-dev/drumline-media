@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="../reels/_layout.css">
+<style>
+/* Boat Reel, version 1: same "Practice anywhere" series look as the airport Reel */
+html,body{background:transparent!important;margin:0}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:transparent}
+.top{top:190px;left:60px;right:60px}.top .h1{font-size:96px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.loc{position:absolute;left:62px;top:122px;font-size:30px;font-weight:800;background:rgba(7,21,16,.72);border:2px solid var(--gold);color:var(--goldL);border-radius:999px;padding:8px 22px}
+#gridHost{top:1410px;--rowH:36px;--labW:250px}
+#gridHost .grid{background:rgba(7,21,16,.74);backdrop-filter:blur(6px);padding:14px 18px;border-radius:22px}
+#gridHost .lab{font-size:22px}#gridHost .ms{display:none}#gridHost .row+.row{margin-top:6px}#gridHost .cell{font-size:0;border-radius:5px}
+#gridHost .row[data-inst=snare]{outline:3px solid var(--gold);outline-offset:3px;border-radius:9px}
+#gridHost .row[data-inst=snare] .lab{color:var(--goldL)}
+.status{top:1342px;left:60px;right:60px;justify-content:space-between}
+.status .chip{font-size:28px;background:rgba(7,21,16,.78)}.status .chip.gold{background:var(--gold);color:var(--g1)}
+#bpm{font-size:28px!important;color:var(--cream)!important;background:rgba(7,21,16,.78);border-radius:999px;padding:6px 18px}
+.end{background:radial-gradient(110% 70% at 50% 42%,rgba(22,64,48,.95) 0%,rgba(13,40,24,.97) 50%,rgba(7,21,16,.99) 100%)}
+</style></head><body><div id="stage"><div style="position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(4,12,9,.62),rgba(4,12,9,.35) 55%,rgba(4,12,9,0))"></div>
+<div class="loc" id="loc">📍 Boat · Philippines</div>
+<div class="status"><span id="sect" class="chip line">Groove</span><span id="bpm"></span></div>
+<div id="gridHost"></div>
+</div>
+<script>
+const M=TL.markers, CI=M.find(m=>m.name==='Count In'), G=M.find(m=>m.type==='groove'), END=TL.stop;
+window.REEL={countin:false,names:{snare:'Caixa · me',repiki2:'Repinique 2',dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},
+ chipName:(m,txt)=>m.type==='break'?'Count In':'Crush House',cues:[
+ {from:0,to:CI.t,in:0.001,cls:'top',html:'<div class="h1">Practice<br><span class="gold">anywhere.</span></div>'},
+ {from:CI.t,to:G.t,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Count In.<br><span class="gold">Hands only.</span></div>'},
+ {from:G.t,to:G.t+9.6,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Then the<br><span class="gold">groove.</span></div>'},
+ {from:G.t+9.6,to:END,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">No drum?<br><span class="gold">No problem.</span></div>'},
+ {from:END,in:0.45,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Practice<br><span class="gold">anywhere.</span></div><div class="body">Your band\'s rhythms, always on your phone.<br><b class="goldL">Where should I practice next? 👇</b></div><span class="chip gold">Drumline · link in bio</span>'}
+],onFrame(t){document.getElementById('loc').style.display=t>=END?'none':''}};
+</script><script src="../templates/reel.js"></script></body></html>
