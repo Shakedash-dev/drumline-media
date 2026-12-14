@@ -27,7 +27,7 @@ window.REEL={countin:false,names:{snare:'Caixa · me',repiki2:'Repinique 2',dobr
  {from:0,to:CI.t,in:0.001,cls:'top',html:'<div class="h1">Practice<br><span class="gold">anywhere.</span></div>'},
  {from:CI.t,to:G.t,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Count In.<br><span class="gold">Hands only.</span></div>'},
  {from:G.t,to:G.t+9.6,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">Then the<br><span class="gold">groove.</span></div>'},
- {from:G.t+9.6,to:END,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">No drum?<br><span class="gold">No problem.</span></div>'},
+ {from:Math.min(G.t+9.6,END-2.4),to:END,in:0.1,pop:true,dy:0,cls:'top',html:'<div class="h1">No drum?<br><span class="gold">No problem.</span></div>'},
  {from:END,in:0.45,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Practice<br><span class="gold">anywhere.</span></div><div class="body">Your band\'s rhythms, always on your phone.<br><b class="goldL">Where should I practice next? 👇</b></div><span class="chip gold">Drumline · link in bio</span>'}
 ],onFrame(t){document.getElementById('loc').style.display=t>=END?'none':''}};
 </script><script src="../templates/reel.js"></script></body></html>
