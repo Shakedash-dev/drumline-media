@@ -133,7 +133,7 @@ def render(spec):
                 markers.append(dict(type="countin", t=t, dur=d, name=b["name"], bd=beat)); hits += h
                 if not b.get("muteWhistle"):
                     for i in range(4):
-                        hits.append(dict(t=t + i * beat, inst="whistle", art="default", vel=1.0, section="countin", whistle=i + 1, bd=beat))
+                        hits.append(dict(t=t + d - (4 - i) * beat, inst="whistle", art="default", vel=1.0, section="countin", whistle=i + 1, bd=beat))
                 t += d
             h, d = pattern_hits(b["pattern"], t, beat, "break", mute)
             markers.append(dict(type="break", t=t, dur=d, name=b["name"], bd=beat)); hits += h; t += d

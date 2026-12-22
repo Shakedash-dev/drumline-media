@@ -1,0 +1,24 @@
+{
+  "type": "REELS",
+  "pin": null,
+  "video": "drafts/15-reel-band/reel.mp4",
+  "cover": "drafts/15-reel-band/cover.jpg",
+  "planned": null,
+  "why": "Launch Reel for the new version's band feature (share rhythms, review & send, members see what changed). Every claim checked against Features.md on main (Band Leader / Band Member sections). No plans or prices mentioned.",
+  "caption": "New in Drumline: bands 🥁\n\nChange a break, add a note, tap Send. Everyone in the band gets the new version on their phone, sees exactly what changed, and practises the same break before rehearsal.\n\nNo more “which version are we playing?”\n\nJoin with an invite link or a 6-letter code. Leaders can let other players edit too.\n\nWrite it. Share it. Play it.\nLink in bio\n\n🇧🇷 Novo no Drumline: bandas. Mudou a convenção? Um toque e a bateria inteira recebe a nova versão.",
+  "hashtags": [
+    "#batucada",
+    "#bateria",
+    "#samba",
+    "#percussion",
+    "#drumline"
+  ],
+  "alt_text": "Animated phone screens from the Drumline app. A band leader reviews changes to the rhythm Avenida and sends version 4 to the band with a note. Three band members are ticked off as the rhythm shows Updated on their phones. One member opens What's new, taps Got it, and the new break Virada Carnaval plays on the step grid after a whistle count-in.",
+  "first_comment": "How does your band share new breaks today? 👇",
+  "status": "draft",
+  "media_urls": {
+    "video": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/15-reel-band/reel.mp4",
+    "cover": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/15-reel-band/cover.jpg"
+  },
+  "full_caption": "New in Drumline: bands 🥁\n\nChange a break, add a note, tap Send. Everyone in the band gets the new version on their phone, sees exactly what changed, and practises the same break before rehearsal.\n\nNo more “which version are we playing?”\n\nJoin with an invite link or a 6-letter code. Leaders can let other players edit too.\n\nWrite it. Share it. Play it.\nLink in bio\n\n🇧🇷 Novo no Drumline: bandas. Mudou a convenção? Um toque e a bateria inteira recebe a nova versão.\n\n#batucada #bateria #samba #percussion #drumline"
+}

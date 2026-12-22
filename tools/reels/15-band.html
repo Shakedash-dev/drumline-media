@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../templates/brand.css"><link rel="stylesheet" href="_layout.css">
+<style>
+[hidden]{display:none!important}
+/* phone mock: 390x844 logical screen, scaled */
+.ph{position:absolute;overflow:hidden;border-radius:64px;background:#050a08;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08);transform-origin:50% 0}
+.sc{position:relative;width:390px;height:844px;background:#0B2216;color:var(--cream);border-radius:52px;overflow:hidden;transform-origin:0 0}
+.sb{height:44px}
+.hd{display:flex;align-items:center;gap:10px;padding:6px 18px 12px;font-size:22px;font-weight:800}
+.hd .sp{flex:1}
+.ic{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--outline);display:grid;place-items:center;font-size:15px;color:var(--gray);position:relative}
+.bdg{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:var(--g1);font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 5px}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:120px;background:#10301F;border-radius:26px 26px 0 0;padding:16px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--outline);margin:0 auto 16px}
+.st{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.ss{font-size:18px;color:var(--gray);font-weight:600;margin-top:4px}
+.lbl{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:24px 0 10px}
+.li{font-size:20px;line-height:1.35;font-weight:600;padding:10px 12px;border-radius:12px;background:rgba(7,21,16,.55);margin-bottom:8px;border-left:3px solid var(--gold)}
+.fld{border:1.5px solid var(--outline);border-radius:12px;padding:14px;font-size:20px;font-weight:600;min-height:46px;color:var(--cream)}
+.fld .pl{color:var(--gray)}
+.car{display:inline-block;width:2px;height:22px;background:var(--goldL);vertical-align:-3px;margin-left:1px}
+.btn{position:absolute;left:20px;right:20px;bottom:34px;height:66px;border-radius:18px;background:var(--gold);color:var(--g1);display:grid;place-items:center;font-size:21px;font-weight:900}
+.btn.dn{background:var(--g3);color:var(--cream)}
+.toast{position:absolute;left:20px;right:20px;bottom:120px;border-radius:14px;background:var(--cream);color:var(--g1);font-size:20px;font-weight:800;padding:14px 16px}
+.card{margin:0 14px 10px;border-radius:16px;background:rgba(13,40,24,.95);border:1.5px solid rgba(61,90,77,.6);padding:18px 16px;display:flex;align-items:center;gap:10px}
+.card .nm{font-size:26px;font-weight:800;flex:1}
+.card .mt{font-size:16px;color:var(--gray);font-weight:600;margin-top:3px}
+.upd{border-radius:999px;background:var(--gold);color:var(--g1);font-size:17px;font-weight:900;padding:5px 10px}
+.fold{margin:6px 18px 12px;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.mchips{position:absolute;left:60px;right:60px;top:440px;display:flex;justify-content:center;gap:16px}
+.mc{border:2px solid var(--outline);border-radius:999px;padding:12px 22px;font-size:30px;font-weight:800;color:var(--gray)}
+.mc.on{background:var(--gold);border-color:var(--gold);color:var(--g1)}
+#tap{position:absolute;width:80px;height:80px;border-radius:50%;border:6px solid var(--cream);display:none;pointer-events:none}
+.ctop{top:200px}
+.ctop .h1{font-size:104px}
+#gridHost,.status{transition:none}
+</style></head>
+<body><div id="stage" class="stage grain dense">
+<div id="gridHost"></div>
+<div class="status" id="status"><span id="sect" class="chip line">Groove</span><span id="bpm" class="muted" style="font-weight:700"></span></div>
+<div class="rhy" id="rhy" style="top:1330px">Avenida · version 4</div>
+<div id="countin" style="display:none"></div>
+
+<!-- scene 1: the leader sends -->
+<div class="ph" id="lead" style="left:255px;top:560px;width:570px;height:1206px"><div class="sc" style="transform:scale(1.4);width:390px;height:844px">
+ <div class="sb"></div>
+ <div class="hd"><span class="ic">‹</span><span>Our Bloco</span><span class="sp"></span><span class="ic">⋮</span></div>
+ <div class="sheet"><div class="grab"></div>
+  <div class="st">Avenida</div><div class="ss">Version 3 → 4</div>
+  <div class="lbl">Your changes since version 3</div>
+  <div class="li">Break “Virada Carnaval”: 6 notes added, 2 notes changed (Caixa, Repinique)</div>
+  <div class="li">Tempo 108 → 112 BPM</div>
+  <div class="lbl">Note for the band (optional)</div>
+  <div class="fld" id="note"><span class="pl">Note for the band (optional)</span></div>
+  <div class="toast" id="toast" hidden>Sent to the band.</div>
+  <div class="btn" id="send">Send version 4 to the band</div>
+ </div>
+</div></div>
+
+<!-- scene 2: every member gets it -->
+<div id="members" hidden>
+ <div class="mchips"><span class="mc">Ana · Caixa</span><span class="mc">Leo · Fundu</span><span class="mc">Bia · Repinique</span></div>
+ <div class="ph m" style="left:255px;top:560px;width:570px;height:1206px"><div class="sc" style="transform:scale(1.4)"></div></div>
+</div>
+
+<!-- scene 3: what changed -->
+<div class="ph" id="mem" style="left:255px;top:560px;width:570px;height:1206px" hidden><div class="sc" style="transform:scale(1.4)">
+ <div class="sb"></div>
+ <div class="hd"><span class="ic">‹</span><span>Avenida</span><span class="sp"></span></div>
+ <div class="sheet"><div class="grab"></div>
+  <div class="st">What’s new</div><div class="ss">Changes since version 3</div>
+  <div class="lbl">From your leader</div>
+  <div class="li" style="border-left-color:var(--goldL)">Note: “Virada: new ending, check bar 2 🥁”</div>
+  <div class="lbl">What changed</div>
+  <div class="li">Break “Virada Carnaval”: 6 notes added, 2 notes changed (Caixa, Repinique)</div>
+  <div class="li">Tempo 108 → 112 BPM</div>
+  <div class="btn" id="gotit">Got it</div>
+ </div>
+</div></div>
+<div id="tap"></div>
+</div>
+<script>
+// Avenida @112: groove (2 x 2 bars) · count-in (whistle on the last 4 beats) · "Virada Carnaval" (2 bars) · groove, end card on its 2nd bar.
+// Scenes: leader reviews + sends version 4 -> 3 members' Home screens show "Updated" -> a member reads "what changed", taps Got it -> the new break plays.
+const mk=l=>TL.markers.filter(m=>m.type===l);
+const G=mk('groove'), CI=mk('countin')[0].t, BR=mk('break')[0].t, AFTER=G.filter(m=>m.t>BR), END=AFTER[1].t, B=TL.beat;
+const S2=G[1].t;                 // members scene
+const NOTE='Virada: new ending, check bar 2 🥁';
+const T_TYPE0=1.0, T_TYPE1=2.5, T_SEND=S2-1.15, T_SENT=T_SEND+0.35;
+const T_GOT=CI+3*B+0.12, T_GRID=CI+4*B;   // grid shows from the whistle bar
+const UPD=[S2+B*1, S2+B*2, S2+B*3];      // members tick on beats 2, 3, 4; the phone (Ana's) updates on beat 2
+const PEOPLE=[['Ana','Caixa'],['Leo','Fundu'],['Bia','Repinique']];
+// build member home screens
+document.querySelectorAll('#members .sc').forEach((sc,i)=>{sc.innerHTML=`<div class="sb"></div>
+ <div class="hd"><span>Batucada</span><span class="sp"></span><span class="ic" style="width:auto;padding:0 8px;font-size:13px;font-weight:800;color:var(--cream)">Our Bloco<span class="bdg" hidden>1</span></span><span class="ic">☰</span></div>
+ <div class="fold">Our Bloco</div>
+ <div class="card"><div style="flex:1"><div class="nm">Avenida</div><div class="mt">112 BPM · 7 breaks</div></div><span class="upd" hidden>Updated</span></div>
+ <div class="card"><div style="flex:1"><div class="nm">Mare Alta</div><div class="mt">Up to date</div></div></div>
+ <div class="card"><div style="flex:1"><div class="nm">Ladeira</div><div class="mt">Up to date</div></div></div>
+ <div class="fold" style="margin-top:18px">My rhythms</div>
+ <div class="card"><div style="flex:1"><div class="nm">Merengue</div><div class="mt">Built-in</div></div></div>`});
+window.REEL={names:{dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},
+ chipName:(m,txt)=>m.type==='countin'?'Next: Virada Carnaval':(m.type==='break'?'Virada Carnaval':'Groove'),
+ countin:t=>t>=T_GRID,
+ cues:[
+ {from:0,to:T_SEND-0.15,in:0.001,cls:'ctop',html:'<div class="h1">New break<br><span class="gold">for the band?</span></div>'},
+ {from:T_SEND-0.15,to:S2,in:0.12,pop:true,dy:0,cls:'ctop',html:'<div class="h1">Send it.<br><span class="gold">One tap.</span></div>'},
+ {from:S2,to:CI,in:0.12,pop:true,dy:0,cls:'ctop',html:'<div class="h1">Everyone<br><span class="gold">gets it.</span></div>'},
+ {from:CI,to:T_GRID,in:0.12,pop:true,dy:0,cls:'ctop',html:'<div class="h1">See what<br><span class="gold">changed.</span></div>'},
+ {from:T_GRID,to:AFTER[0].t,in:0.12,pop:true,dy:0,cls:'ctop',html:'<div class="h1">Same break.<br><span class="gold">Whole band.</span></div>'},
+ {from:AFTER[0].t,to:END,in:0.12,pop:true,dy:0,cls:'ctop',html:'<div class="h1">Always the<br><span class="gold">latest version.</span></div>'},
+ {from:END,in:0.3,dy:0,cls:'end',html:'<img src="../../brand/drums.png"><div class="h1">Drumline</div><div class="body">Write it. Share it. Play it.</div><span class="chip gold">Now for bands · link in bio</span>'}
+ ],
+ onFrame(t,m){
+  const $=id=>document.getElementById(id), show=(e,v)=>{e.hidden=!v};
+  const gridOn=t>=T_GRID;
+  for(const id of ['gridHost','status','rhy'])$(id).style.visibility=gridOn?'visible':'hidden';
+  // scene 1
+  const s1=t<S2; show($('lead'),s1);
+  if(s1){
+   const n=Math.round(NOTE.length*Math.max(0,Math.min(1,(t-T_TYPE0)/(T_TYPE1-T_TYPE0))));
+   $('note').innerHTML=t<T_TYPE0?'<span class="pl">Add a note for the band</span>':NOTE.slice(0,n)+(t<T_SEND?'<span class="car"></span>':'');
+   const sent=t>=T_SENT, sending=t>=T_SEND&&!sent;
+   $('send').textContent=sent?'✓ Sent':(sending?'Sending…':'Send version 4 to the band');$('send').classList.toggle('dn',sent);
+   show($('toast'),sent);
+   const k=t-T_SEND;$('send').style.transform=(k>=0&&k<0.15)?'scale(.96)':'';
+   // gentle push-in
+   const z=1+0.03*Math.min(1,t/S2);$('lead').style.transform=`scale(${z})`;
+  }
+  // scene 2
+  const s2=t>=S2&&t<CI; show($('members'),s2);
+  if(s2){const p=document.querySelector('#members .ph');const on=t>=UPD[0],k=t-UPD[0];
+    p.querySelector('.upd').hidden=!on;p.querySelector('.bdg').hidden=!on;const c=p.querySelector('.card');
+    c.style.transform=`scale(${on&&k<0.25?1+0.06*(1-k/0.25):1})`;c.style.borderColor=on?'var(--gold)':'';
+    c.style.boxShadow=on&&k<0.5?`0 0 ${40*(1-k/0.5)}px rgba(232,201,123,.6)`:'';
+    document.querySelectorAll('.mc').forEach((e,i)=>{const o=t>=UPD[i],kk=t-UPD[i];e.classList.toggle('on',o);e.textContent=(o?'✓ ':'')+PEOPLE[i][0]+' · '+PEOPLE[i][1];e.style.transform=`scale(${o&&kk<0.2?1.1-0.5*kk:1})`});
+    document.getElementById('members').style.opacity=Math.min(1,(t-S2)/0.15);}
+  // scene 3
+  const s3=t>=CI&&t<T_GRID; show($('mem'),s3);
+  if(s3){const k=t-T_GOT;$('gotit').style.transform=(k>=0&&k<0.15)?'scale(.96)':'';$('mem').style.opacity=Math.min(1,(t-CI)/0.2)}
+  // tap indicator
+  const tap=$('tap');let tt=null,el=null;
+  if(t>=T_SEND&&t<T_SEND+0.3){tt=T_SEND;el=$('send')}
+  if(t>=T_GOT&&t<T_GOT+0.3){tt=T_GOT;el=$('gotit')}
+  if(el){const r=el.getBoundingClientRect(),k=(t-tt)/0.3;tap.style.display='';tap.style.left=(r.left+r.width/2-40)+'px';tap.style.top=(r.top+r.height/2-40)+'px';tap.style.opacity=1-k;tap.style.transform=`scale(${0.6+0.7*k})`}else tap.style.display='none';
+ }};
+</script><script src="../templates/reel.js"></script></body></html>
