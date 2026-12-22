@@ -3,7 +3,7 @@
 <style>
 [hidden]{display:none!important}
 /* phone mock: 390x844 logical screen, scaled */
-.ph{position:absolute;overflow:hidden;border-radius:64px;background:#050a08;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08);transform-origin:50% 0}
+.phone{position:absolute;overflow:hidden;border-radius:64px;background:#050a08;padding:12px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08);transform-origin:50% 0}
 .sc{position:relative;width:390px;height:844px;background:#0B2216;color:var(--cream);border-radius:52px;overflow:hidden;transform-origin:0 0}
 .sb{height:44px}
 .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 12px;font-size:22px;font-weight:800}
@@ -42,7 +42,7 @@
 <div id="countin" style="display:none"></div>
 
 <!-- scene 1: the leader sends -->
-<div class="ph" id="lead" style="left:255px;top:560px;width:570px;height:1206px"><div class="sc" style="transform:scale(1.4);width:390px;height:844px">
+<div class="phone" id="lead" style="left:255px;top:560px;width:570px;height:1206px"><div class="sc" style="transform:scale(1.4);width:390px;height:844px">
  <div class="sb"></div>
  <div class="hd"><span class="ic">‹</span><span>Our Bloco</span><span class="sp"></span><span class="ic">⋮</span></div>
  <div class="sheet"><div class="grab"></div>
@@ -60,11 +60,11 @@
 <!-- scene 2: every member gets it -->
 <div id="members" hidden>
  <div class="mchips"><span class="mc">Ana · Caixa</span><span class="mc">Leo · Fundu</span><span class="mc">Bia · Repinique</span></div>
- <div class="ph m" style="left:255px;top:560px;width:570px;height:1206px"><div class="sc" style="transform:scale(1.4)"></div></div>
+ <div class="phone m" style="left:255px;top:560px;width:570px;height:1206px"><div class="sc" style="transform:scale(1.4)"></div></div>
 </div>
 
 <!-- scene 3: what changed -->
-<div class="ph" id="mem" style="left:255px;top:560px;width:570px;height:1206px" hidden><div class="sc" style="transform:scale(1.4)">
+<div class="phone" id="mem" style="left:255px;top:560px;width:570px;height:1206px" hidden><div class="sc" style="transform:scale(1.4)">
  <div class="sb"></div>
  <div class="hd"><span class="ic">‹</span><span>Avenida</span><span class="sp"></span></div>
  <div class="sheet"><div class="grab"></div>
@@ -118,8 +118,8 @@ window.REEL={names:{dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},
   // scene 1
   const s1=t<S2; show($('lead'),s1);
   if(s1){
-   const n=Math.round(NOTE.length*Math.max(0,Math.min(1,(t-T_TYPE0)/(T_TYPE1-T_TYPE0))));
-   $('note').innerHTML=t<T_TYPE0?'<span class="pl">Add a note for the band</span>':NOTE.slice(0,n)+(t<T_SEND?'<span class="car"></span>':'');
+   const n=Math.round([...NOTE].length*Math.max(0,Math.min(1,(t-T_TYPE0)/(T_TYPE1-T_TYPE0))));
+   $('note').innerHTML=t<T_TYPE0?'<span class="pl">Add a note for the band</span>':[...NOTE].slice(0,n).join("")+(t<T_SEND?'<span class="car"></span>':'');
    const sent=t>=T_SENT, sending=t>=T_SEND&&!sent;
    $('send').textContent=sent?'✓ Sent':(sending?'Sending…':'Send version 4 to the band');$('send').classList.toggle('dn',sent);
    show($('toast'),sent);
@@ -129,7 +129,7 @@ window.REEL={names:{dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},
   }
   // scene 2
   const s2=t>=S2&&t<CI; show($('members'),s2);
-  if(s2){const p=document.querySelector('#members .ph');const on=t>=UPD[0],k=t-UPD[0];
+  if(s2){const p=document.querySelector('#members .phone');const on=t>=UPD[0],k=t-UPD[0];
     p.querySelector('.upd').hidden=!on;p.querySelector('.bdg').hidden=!on;const c=p.querySelector('.card');
     c.style.transform=`scale(${on&&k<0.25?1+0.06*(1-k/0.25):1})`;c.style.borderColor=on?'var(--gold)':'';
     c.style.boxShadow=on&&k<0.5?`0 0 ${40*(1-k/0.5)}px rgba(232,201,123,.6)`:'';
