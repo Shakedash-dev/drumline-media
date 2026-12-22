@@ -38,7 +38,7 @@
 <body><div id="stage" class="stage grain dense">
 <div id="gridHost"></div>
 <div class="status" id="status"><span id="sect" class="chip line">Groove</span><span id="bpm" class="muted" style="font-weight:700"></span></div>
-<div class="rhy" id="rhy" style="top:1330px">Avenida · version 4</div>
+<div class="rhy" id="rhy" style="top:1330px">Selva · version 4</div>
 <div id="countin" style="display:none"></div>
 
 <!-- scene 1: the leader sends -->
@@ -46,10 +46,10 @@
  <div class="sb"></div>
  <div class="hd"><span class="ic">‹</span><span>Our Bloco</span><span class="sp"></span><span class="ic">⋮</span></div>
  <div class="sheet"><div class="grab"></div>
-  <div class="st">Avenida</div><div class="ss">Version 3 → 4</div>
+  <div class="st">Selva</div><div class="ss">Version 3 → 4</div>
   <div class="lbl">Your changes since version 3</div>
-  <div class="li">Break “Virada Carnaval”: 6 notes added, 2 notes changed (Caixa, Repinique)</div>
-  <div class="li">Tempo 108 → 112 BPM</div>
+  <div class="li">New break “Bass Wobble” (2 bars, 39 notes)</div>
+  <div class="li">Tempo 108 → 110 BPM</div>
   <div class="lbl">Note for the band (optional)</div>
   <div class="fld" id="note"><span class="pl">Note for the band (optional)</span></div>
   <div class="toast" id="toast" hidden>Sent to the band.</div>
@@ -66,26 +66,26 @@
 <!-- scene 3: what changed -->
 <div class="phone" id="mem" style="left:255px;top:560px;width:570px;height:1206px" hidden><div class="sc" style="transform:scale(1.4)">
  <div class="sb"></div>
- <div class="hd"><span class="ic">‹</span><span>Avenida</span><span class="sp"></span></div>
+ <div class="hd"><span class="ic">‹</span><span>Selva</span><span class="sp"></span></div>
  <div class="sheet"><div class="grab"></div>
   <div class="st">What’s new</div><div class="ss">Changes since version 3</div>
   <div class="lbl">From your leader</div>
-  <div class="li" style="border-left-color:var(--goldL)">Note: “Virada: new ending, check bar 2 🥁”</div>
+  <div class="li" style="border-left-color:var(--goldL)">Note: “Surdos lead this one, listen in 🥁”</div>
   <div class="lbl">What changed</div>
-  <div class="li">Break “Virada Carnaval”: 6 notes added, 2 notes changed (Caixa, Repinique)</div>
-  <div class="li">Tempo 108 → 112 BPM</div>
+  <div class="li">New break “Bass Wobble” (2 bars, 39 notes)</div>
+  <div class="li">Tempo 108 → 110 BPM</div>
   <div class="btn" id="gotit">Got it</div>
  </div>
 </div></div>
 <div id="tap"></div>
 </div>
 <script>
-// Avenida @112: groove (2 x 2 bars) · count-in (whistle on the last 4 beats) · "Virada Carnaval" (2 bars) · groove, end card on its 2nd bar.
+// Selva @110: groove (2 x 2 bars) · count-in (whistle on the last 4 beats) · "Bass Wobble" (2 bars) · groove, end card on its 2nd bar.
 // Scenes: leader reviews + sends version 4 -> 3 members' Home screens show "Updated" -> a member reads "what changed", taps Got it -> the new break plays.
 const mk=l=>TL.markers.filter(m=>m.type===l);
 const G=mk('groove'), CI=mk('countin')[0].t, BR=mk('break')[0].t, AFTER=G.filter(m=>m.t>BR), END=AFTER[1].t, B=TL.beat;
 const S2=G[1].t;                 // members scene
-const NOTE='Virada: new ending, check bar 2 🥁';
+const NOTE='Surdos lead this one, listen in 🥁';
 const T_TYPE0=1.0, T_TYPE1=2.5, T_SEND=S2-1.15, T_SENT=T_SEND+0.35;
 const T_GOT=CI+3*B+0.12, T_GRID=CI+4*B;   // grid shows from the whistle bar
 const UPD=[S2+B*1, S2+B*2, S2+B*3];      // members tick on beats 2, 3, 4; the phone (Ana's) updates on beat 2
@@ -94,13 +94,13 @@ const PEOPLE=[['Ana','Caixa'],['Leo','Fundu'],['Bia','Repinique']];
 document.querySelectorAll('#members .sc').forEach((sc,i)=>{sc.innerHTML=`<div class="sb"></div>
  <div class="hd"><span>Batucada</span><span class="sp"></span><span class="ic" style="width:auto;padding:0 8px;font-size:13px;font-weight:800;color:var(--cream)">Our Bloco<span class="bdg" hidden>1</span></span><span class="ic">☰</span></div>
  <div class="fold">Our Bloco</div>
- <div class="card"><div style="flex:1"><div class="nm">Avenida</div><div class="mt">112 BPM · 7 breaks</div></div><span class="upd" hidden>Updated</span></div>
+ <div class="card"><div style="flex:1"><div class="nm">Selva</div><div class="mt">110 BPM · 6 breaks</div></div><span class="upd" hidden>Updated</span></div>
  <div class="card"><div style="flex:1"><div class="nm">Mare Alta</div><div class="mt">Up to date</div></div></div>
  <div class="card"><div style="flex:1"><div class="nm">Ladeira</div><div class="mt">Up to date</div></div></div>
  <div class="fold" style="margin-top:18px">My rhythms</div>
  <div class="card"><div style="flex:1"><div class="nm">Merengue</div><div class="mt">Built-in</div></div></div>`});
 window.REEL={names:{dobrada1:'Dobrada 1',dobrada2:'Dobrada 2'},
- chipName:(m,txt)=>m.type==='countin'?'Next: Virada Carnaval':(m.type==='break'?'Virada Carnaval':'Groove'),
+ chipName:(m,txt)=>m.type==='countin'?'Next: Bass Wobble':(m.type==='break'?'Bass Wobble':'Groove'),
  countin:t=>t>=T_GRID,
  cues:[
  {from:0,to:T_SEND-0.15,in:0.001,cls:'ctop',html:'<div class="h1">New break<br><span class="gold">for the band?</span></div>'},

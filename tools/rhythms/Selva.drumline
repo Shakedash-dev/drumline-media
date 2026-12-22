@@ -1,0 +1,3878 @@
+{
+ "id": "1797000000010",
+ "name": "Selva",
+ "tempo": 110.0,
+ "swing": 0.0,
+ "timeSignature": {
+  "numerator": 4,
+  "denominator": 4
+ },
+ "basePattern": {
+  "id": "1797000000010_base",
+  "name": "Base Pattern",
+  "bars": 2,
+  "events": [
+   {
+    "instrumentId": "fundu",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "fundu",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "fundu",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "fundu",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "fundu",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "dobrada1",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "dobrada1",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "dobrada1",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 3,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "dobrada2",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "dobrada2",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "dobrada2",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "dobrada2",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 3,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 1,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 3,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 3,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 1,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 3,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 3,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 1,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 3,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 3,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 1,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "snare",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 3,
+    "velocity": 0.4,
+    "articulationId": "ghost"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default",
+    "isFlam": true
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 0.95,
+    "articulationId": "rim"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default",
+    "isFlam": true
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 0.95,
+    "articulationId": "rim"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default",
+    "isFlam": true
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 0.95,
+    "articulationId": "rim"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default",
+    "isFlam": true
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 0.95,
+    "articulationId": "rim"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "repiki",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 3,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 3,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 3,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 3,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 3,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "tamborim",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 0.95,
+    "articulationId": "low"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 0.95,
+    "articulationId": "low"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 2,
+    "velocity": 0.95,
+    "articulationId": "low"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 0.95,
+    "articulationId": "low"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 0.95,
+    "articulationId": "low"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 0.95,
+    "articulationId": "low"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "agogo1",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 0.95,
+    "articulationId": "low"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 0,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 1,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 2,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 0,
+    "beat": 3,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 0,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 1,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 2,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 0,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 1,
+    "velocity": 0.7,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 2,
+    "velocity": 1.0,
+    "articulationId": "default"
+   },
+   {
+    "instrumentId": "shaker",
+    "bar": 1,
+    "beat": 3,
+    "subdivisionIndex": 3,
+    "velocity": 0.7,
+    "articulationId": "default"
+   }
+  ],
+  "timeSignature": {
+   "numerator": 4,
+   "denominator": 4
+  },
+  "defaultSubdivisionsPerBeat": 4,
+  "subdivisionOverrides": []
+ },
+ "breaks": [
+  {
+   "id": "1797000000010_break_0",
+   "name": "Raiz",
+   "pattern": {
+    "id": "1797000000010_break_0_pattern",
+    "name": "Raiz Break Pattern",
+    "bars": 4,
+    "events": [
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 2,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 2,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 2,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 2,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 2,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 2,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 3,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     }
+    ],
+    "timeSignature": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "defaultSubdivisionsPerBeat": 4,
+    "subdivisionOverrides": []
+   },
+   "weight": 1.0,
+   "enabled": true,
+   "callingAudioPath": null,
+   "countInBars": 1,
+   "breakType": "opening",
+   "details": "Bass and backbeat first, shaker joins, caixa builds into the drop."
+  },
+  {
+   "id": "1797000000010_break_1",
+   "name": "Amen Corte",
+   "pattern": {
+    "id": "1797000000010_break_1_pattern",
+    "name": "Amen Corte Break Pattern",
+    "bars": 2,
+    "events": [
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     }
+    ],
+    "timeSignature": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "defaultSubdivisionsPerBeat": 4,
+    "subdivisionOverrides": []
+   },
+   "weight": 1.0,
+   "enabled": true,
+   "callingAudioPath": "audio/callings/batucada/Amen_Corte.mp3",
+   "countInBars": 1,
+   "breakType": "regular",
+   "details": "A chopped breakbeat figure on surdos and caixa."
+  },
+  {
+   "id": "1797000000010_break_2",
+   "name": "Half Time",
+   "pattern": {
+    "id": "1797000000010_break_2_pattern",
+    "name": "Half Time Break Pattern",
+    "bars": 2,
+    "events": [
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     }
+    ],
+    "timeSignature": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "defaultSubdivisionsPerBeat": 4,
+    "subdivisionOverrides": []
+   },
+   "weight": 1.0,
+   "enabled": true,
+   "callingAudioPath": "audio/callings/batucada/Half_Time.mp3",
+   "countInBars": 1,
+   "breakType": "regular",
+   "details": "Half-time breakdown, caixa sixteenths to bring the tempo back."
+  },
+  {
+   "id": "1797000000010_break_3",
+   "name": "Rolagem",
+   "pattern": {
+    "id": "1797000000010_break_3_pattern",
+    "name": "Rolagem Break Pattern",
+    "bars": 2,
+    "events": [
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     }
+    ],
+    "timeSignature": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "defaultSubdivisionsPerBeat": 4,
+    "subdivisionOverrides": []
+   },
+   "weight": 1.0,
+   "enabled": true,
+   "callingAudioPath": "audio/callings/batucada/Rolagem.mp3",
+   "countInBars": 1,
+   "breakType": "regular",
+   "details": "Roll-up into a big unison landing."
+  },
+  {
+   "id": "1797000000010_break_4",
+   "name": "Bass Wobble",
+   "pattern": {
+    "id": "1797000000010_break_4_pattern",
+    "name": "Bass Wobble Break Pattern",
+    "bars": 2,
+    "events": [
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     }
+    ],
+    "timeSignature": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "defaultSubdivisionsPerBeat": 4,
+    "subdivisionOverrides": []
+   },
+   "weight": 1.0,
+   "enabled": true,
+   "callingAudioPath": "audio/callings/batucada/Bass_Wobble.mp3",
+   "countInBars": 1,
+   "breakType": "regular",
+   "details": "Surdos alternate like a wobble bass, then hit the 3-3-2."
+  },
+  {
+   "id": "1797000000010_break_5",
+   "name": "Fim da Selva",
+   "pattern": {
+    "id": "1797000000010_break_5_pattern",
+    "name": "Fim da Selva Break Pattern",
+    "bars": 2,
+    "events": [
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "fundu",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada1",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "dobrada2",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.4,
+      "articulationId": "ghost"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "snare",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isFlam": true
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 0.95,
+      "articulationId": "rim"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 1.0,
+      "articulationId": "default",
+      "isRoll": true,
+      "rollNotesPerStep": 2
+     },
+     {
+      "instrumentId": "repiki",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "tamborim",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "agogo1",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 0,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 1,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 2,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 1,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 2,
+      "velocity": 1.0,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 0,
+      "beat": 3,
+      "subdivisionIndex": 3,
+      "velocity": 0.7,
+      "articulationId": "default"
+     },
+     {
+      "instrumentId": "shaker",
+      "bar": 1,
+      "beat": 0,
+      "subdivisionIndex": 0,
+      "velocity": 1.0,
+      "articulationId": "default"
+     }
+    ],
+    "timeSignature": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "defaultSubdivisionsPerBeat": 4,
+    "subdivisionOverrides": []
+   },
+   "weight": 1.0,
+   "enabled": true,
+   "callingAudioPath": "audio/callings/batucada/Fim_da_Selva.mp3",
+   "countInBars": 1,
+   "breakType": "closing"
+  }
+ ],
+ "instrumentIds": [
+  "fundu",
+  "dobrada1",
+  "dobrada2",
+  "snare",
+  "repiki",
+  "tamborim",
+  "agogo1",
+  "shaker"
+ ],
+ "instrumentVolumes": {
+  "dobrada2": 0.7,
+  "agogo1": 1.6,
+  "shaker": 1.8,
+  "snare": 1.15
+ },
+ "drumlineFileVersion": 2
+}

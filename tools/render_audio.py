@@ -130,6 +130,8 @@ def render(spec):
                 extra.append((t, b["callingAudioPath"], s.get("callingGain", DEFAULT_CALLING_GAIN))); t += d
             if s.get("countin", b["breakType"] == "regular"):
                 h, d = pattern_hits(base, t, beat, "countin", mute)
+                if s.get("callingInCountin") and b.get("callingAudioPath"):  # 2-bar base: voice on bar 1, whistle on bar 2 (as in the app)
+                    extra.append((t, b["callingAudioPath"], s.get("callingGain", DEFAULT_CALLING_GAIN)))
                 markers.append(dict(type="countin", t=t, dur=d, name=b["name"], bd=beat)); hits += h
                 if not b.get("muteWhistle"):
                     for i in range(4):
