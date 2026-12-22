@@ -1,0 +1,24 @@
+{
+  "type": "REELS",
+  "pin": null,
+  "video": "drafts/16-reel-teaser/reel.mp4",
+  "cover": "drafts/16-reel-teaser/cover.jpg",
+  "planned": null,
+  "why": "Coming-soon teaser: the whistle counts in and the break never lands. Loops seamlessly. Reveals no feature.",
+  "caption": "1, 2, 3, 4… 🥁\n\nSorry. Not yet.\n\nSomething big is coming to Drumline.\nWhat do you think it is? 👇\n\n🇧🇷 1, 2, 3, 4… ainda não! Vem coisa grande por aí no Drumline. O que você acha que é? 👇",
+  "hashtags": [
+    "#batucada",
+    "#bateria",
+    "#samba",
+    "#percussion",
+    "#drummers"
+  ],
+  "alt_text": "A drum seen from above with sand on its skin. On each hit the sand jumps and lands as words: Here comes the break, 1, 2, 3, 4. The screen goes black and silent. Then single low drum hits spell: Not yet. Something big. Coming soon.",
+  "first_comment": "Wrong answers only 👇",
+  "status": "draft",
+  "media_urls": {
+    "video": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/16-reel-teaser/reel.mp4",
+    "cover": "https://raw.githubusercontent.com/Shakedash-dev/drumline-media/main/drafts/16-reel-teaser/cover.jpg"
+  },
+  "full_caption": "1, 2, 3, 4… 🥁\n\nSorry. Not yet.\n\nSomething big is coming to Drumline.\nWhat do you think it is? 👇\n\n🇧🇷 1, 2, 3, 4… ainda não! Vem coisa grande por aí no Drumline. O que você acha que é? 👇\n\n#batucada #bateria #samba #percussion #drummers"
+}
